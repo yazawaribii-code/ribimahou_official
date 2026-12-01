@@ -553,6 +553,12 @@
     #site-header.hdr-float.hdr-show { transform: translateY(0); }
     #site-header.hdr-float.no-anim { transition: none; }
     @media (prefers-reduced-motion: reduce) { #site-header.hdr-float { transition: none; } }
+    /* 平板（直式）：LOGO 跟選單排不下一行時會換行，選單會擠在左邊、右邊空一大塊 → LOGO 維持在左上，選單那排置中 */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #site-header > nav { flex-direction: column; align-items: center; align-items: safe center; row-gap: .35rem; }
+      #site-header > nav > a:first-child { align-self: flex-start; }
+      #site-header #nav-menu { max-width: 100%; justify-content: center; justify-content: safe center; }
+    }
     /* 頁面最上緣的進度線：電腦／平板不使用（不要像「載入中」），只保留手機版的可愛進度條 */
     #scroll-progress { display: none !important; position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 48; pointer-events: none;
       background: linear-gradient(90deg, #FFA8BE, #E85A7F); border-radius: 0 3px 3px 0;
