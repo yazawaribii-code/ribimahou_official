@@ -850,6 +850,12 @@
     /* 編輯模式才會出現的「換圖」按鈕 */
     .img-edit-btn { display: none; }
     body.edit-mode-active .img-edit-btn { display: inline-flex; }
+    /* ➕ 新增連結按鈕：只在編輯模式出現 */
+    .social-add-wrap { display: none; }
+    body.edit-mode-active .social-add-wrap { display: flex; justify-content: center; margin-top: .9rem; }
+    /* 編輯模式：連結膠囊撐寬、拉開間距，讓上面的控制鈕不會疊在一起（一般瀏覽不受影響） */
+    body.edit-mode-active #social-pills-container { row-gap: 1.75rem; padding-top: .9rem; }
+    body.edit-mode-active #social-pills-container > .subcard-item { min-width: 12.5rem; justify-content: center; }
     /* 全站圖片防下載：停用手機長按儲存、拖曳圖片到桌面（只作用在 img，不影響其他元素） */
     img { -webkit-touch-callout: none; -webkit-user-drag: none; }
   </style>
@@ -1736,6 +1742,9 @@
         </div>
       </div>
         <div id="social-scrollbar" class="tag-scrollbar" aria-hidden="true"><span></span></div>
+        <div class="social-add-wrap">
+          <button type="button" data-social-add="1" class="bg-white text-sakura-deep border border-sakura text-xs font-black px-4 py-2.5 rounded-full shadow-sm hover:opacity-90 transition cursor-pointer">➕ 新增連結</button>
+        </div>
       </div>
     </section><section id="block-sheet" class="modular-block" data-block-id="sheet" data-block-name="角色設定＆三視圖">
       <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
@@ -3003,6 +3012,16 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "sideChannels": [
     {
+      "id": "ch-commission",
+      "title": "圖奇指令一覽表",
+      "desc": "收錄各式音效、互動指令的地方！",
+      "url": "https://yazawaribii-code.github.io/ribi-commands/",
+      "badgeText": "ARTWORK",
+      "iconClass": "fa-solid fa-palette",
+      "gradientClass": "from-[#FFB3C6] to-[#FF85A4]",
+      "iconImage": "https://github.com/yazawaribii-code/RibiPortfolio/blob/main/official/other.png?raw=true"
+    },
+    {
       "id": "ch-youtube",
       "title": "莉比醬的YT頻道",
       "desc": "雙開直播/企劃 • 翻唱Cover • 短影音Shorts • 實況精華",
@@ -3021,16 +3040,6 @@ const CUSTOM_SITE_CONFIG = {
       "iconClass": "fa-brands fa-youtube",
       "gradientClass": "from-[#FF5E7E] to-[#E85A7F]",
       "iconImage": "https://github.com/yazawaribii-code/RibiPortfolio/blob/main/official/YT.png?raw=true"
-    },
-    {
-      "id": "ch-commission",
-      "title": "繪圖委託作品集／排單資訊",
-      "desc": "歡迎參考作品集，委託詢問可透過DC、Gmail",
-      "url": "https://illustration.ribimahou.com/",
-      "badgeText": "ARTWORK",
-      "iconClass": "fa-solid fa-palette",
-      "gradientClass": "from-[#FFB3C6] to-[#FF85A4]",
-      "iconImage": "https://github.com/yazawaribii-code/RibiPortfolio/blob/main/official/other.png?raw=true"
     },
     {
       "id": "ch-goods",
@@ -3068,22 +3077,28 @@ const CUSTOM_SITE_CONFIG = {
       "iconClass": "fa-brands fa-discord"
     },
     {
+      "id": "soc-mx7gg6y6m",
+      "label": "點歌專區",
+      "url": "https://songlist.ribimahou.com/",
+      "iconClass": "fa fa-music"
+    },
+    {
       "id": "soc-nekolive",
       "label": "補充魔法能量",
       "url": "https://nekolive.net/RibiMahou",
       "iconClass": "fa fa-heart"
     },
     {
-      "id": "soc-clusters-copy-mwstw01ah",
-      "label": "匿名棉花糖",
-      "url": "https://forms.gle/TpzxvfUMJdZdXiDf6",
-      "iconClass": "fa fa-comments"
-    },
-    {
       "id": "soc-dc-copy-mwstvvj2x",
       "label": "Discord粉絲群",
       "url": "https://discord.com/invite/hTgBmrS7fx",
       "iconClass": "fa-brands fa-discord"
+    },
+    {
+      "id": "soc-clusters-copy-mwstw01ah",
+      "label": "匿名棉花糖",
+      "url": "https://forms.gle/TpzxvfUMJdZdXiDf6",
+      "iconClass": "fa fa-comments"
     }
   ],
   "sheetNotes": [
@@ -4713,6 +4728,44 @@ const CUSTOM_SITE_CONFIG = {
       showToast('🔗 已更新連結');
     }
 
+    // 🎨 更換圖示：輸入 Font Awesome 的 class，例如 fa-brands fa-youtube、fa-solid fa-heart
+    function cleanIconClass(v) {
+      return String(v || '').replace(/[^\w\s-]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function editSubcardIcon(listName, itemId) {
+      const arr = getArrayRefByName(listName);
+      const item = arr && arr.find(entry => entry.id === itemId);
+      if (!item) return;
+      const next = prompt('請輸入圖示的 iconClass（Font Awesome）\n例如：fa-brands fa-youtube、fa-brands fa-twitch、fa-solid fa-heart\n圖示可以到 fontawesome.com/icons 搜尋喔！', item.iconClass || '');
+      if (next === null) return;
+      const clean = cleanIconClass(next);
+      if (!clean) { showToast('⚠️ 圖示 class 不能是空的'); return; }
+      item.iconClass = clean;
+      persistConfig(false);
+      renderSubcards();
+      showToast('🎨 已更換圖示');
+    }
+
+    // ➕ 新增一顆社群連結按鈕（加在最後面）
+    function addSocialPill() {
+      const url = prompt('請輸入連結網址（https://… 或 #區塊id）：', 'https://');
+      if (url === null) return;
+      const cleanUrl = safeUrl(url);
+      if (!cleanUrl) { showToast('⚠️ 網址需以 https:// 或 # 開頭'); return; }
+      const icon = prompt('請輸入圖示的 iconClass（Font Awesome）\n例如：fa-brands fa-youtube、fa-brands fa-twitch、fa-solid fa-heart', 'fa-solid fa-link');
+      if (icon === null) return;
+      siteConfig.socialPills.push({
+        id: `soc-${Date.now().toString(36)}${Math.floor(Math.random() * 36).toString(36)}`,
+        label: '新連結',
+        url: cleanUrl,
+        iconClass: cleanIconClass(icon) || 'fa-solid fa-link'
+      });
+      persistConfig(false);
+      renderSubcards();
+      showToast('➕ 已新增連結，點文字就能改名字囉！');
+    }
+
     function createSubcardControlsHtml(listName, itemId, weekKey = '') {
       const wk = weekKey ? ` data-week-key="${weekKey}"` : '';
       const b = 'hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer';
@@ -4724,6 +4777,7 @@ const CUSTOM_SITE_CONFIG = {
           <button type="button" data-subcard-dup="${listName}" data-item-id="${itemId}"${wk} title="複製這張小卡片" class="${b}">📄</button>
           ${listName === 'scheduleDays' ? `<button type="button" data-subcard-rest="${itemId}"${wk} title="切換「全天休息」樣式（再按一次恢復）" class="${b}">😴</button>` : ''}
           ${hasUrl ? `<button type="button" data-subcard-link="${listName}" data-item-id="${itemId}" title="編輯連結" class="${b}">🔗</button>` : ''}
+          ${['socialPills', 'sideChannels'].includes(listName) ? `<button type="button" data-subcard-icon="${listName}" data-item-id="${itemId}" title="更換圖示（Font Awesome iconClass）" class="${b}">🎨</button>` : ''}
           <button type="button" data-subcard-delete="${itemId}" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
         </div>
       `;
@@ -6008,6 +6062,20 @@ const CUSTOM_SITE_CONFIG = {
         if (linkBtn) {
           e.preventDefault(); e.stopPropagation();
           editSubcardLink(linkBtn.dataset.subcardLink, linkBtn.dataset.itemId);
+          return;
+        }
+
+        const iconBtn = e.target.closest('[data-subcard-icon]');
+        if (iconBtn) {
+          e.preventDefault(); e.stopPropagation();
+          editSubcardIcon(iconBtn.dataset.subcardIcon, iconBtn.dataset.itemId);
+          return;
+        }
+
+        const addSocialBtn = e.target.closest('[data-social-add]');
+        if (addSocialBtn) {
+          e.preventDefault(); e.stopPropagation();
+          addSocialPill();
           return;
         }
 
