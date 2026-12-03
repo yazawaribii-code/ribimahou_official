@@ -2895,7 +2895,9 @@ const CUSTOM_SITE_CONFIG = {
     "adsCoverHint": "翻開看看 →",
     "footerFanartPrefix": "莉比的自發文會使用",
     "footerCopyright": "© 魔法少女莉比醬 VTuber・Illustrator",
-    "footerHint": "Made with Claude•點擊右下角「排版與內容編輯模式」可移動卡片、刪除小區塊與編輯文字♡"
+    "footerHint": "Made with Claude•點擊右下角「排版與內容編輯模式」可移動卡片、刪除小區塊與編輯文字♡",
+    "sheetClickMode": "link",
+    "sheetLinkUrl": "https://drive.google.com/drive/folders/1y75PGZr_vC2po2_DguHSdFBBzbmGvM_4?usp=sharing"
   },
   "images": {
     "favicon": "https://github.com/yazawaribii-code/RibiPortfolio/blob/main/portfolio/Favicon.png?raw=true",
@@ -3154,6 +3156,7 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "schedules": {
     "this": {
+      "range": "11/30 – 12/6 2026",
       "days": [
         {
           "id": "csv-this-1",
@@ -3225,8 +3228,7 @@ const CUSTOM_SITE_CONFIG = {
           "highlight": false,
           "isRest": false
         }
-      ],
-      "range": "11/30 – 12/6 2026"
+      ]
     },
     "next": {
       "range": "11/30 – 12/06 <span class=\"text-sm font-bold opacity-90\">2026</span>",
@@ -6418,6 +6420,30 @@ const CUSTOM_SITE_CONFIG = {
     body:not(.edit-mode-active) .xp-chibi.is-empty { display: none; }
     .xp-img-btns { display: none; }
     body.edit-mode-active .xp-img-btns { display: inline-flex; }
+    /* 🖱️ 三視圖點擊方式（燈箱／連結）：編輯模式的按鈕＋選擇視窗 */
+    .xpc-btns { position: absolute; top: .5rem; left: .5rem; z-index: 30; gap: .25rem; }
+    .xpc-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(90, 62, 70, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .xpc-modal.is-hidden { display: none; }
+    .xpc-panel { background: #FFF9FB; border: 2px solid #FFB8D0; border-radius: 1.5rem; width: 100%; max-width: 28rem; padding: 1.4rem; box-shadow: 0 25px 50px -12px rgba(232, 90, 127, .35); display: flex; flex-direction: column; gap: .9rem; color: #5A3E46; }
+    .xpc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .xpc-head h3 { font-size: 1.05rem; font-weight: 900; color: #E85A7F; margin: 0; }
+    .xpc-x { width: 2rem; height: 2rem; border-radius: 999px; border: 0; background: #FFE4EE; color: #E85A7F; font-weight: 900; cursor: pointer; }
+    .xpc-opt { display: flex; align-items: flex-start; gap: .7rem; padding: .8rem .95rem; border-radius: 1rem; border: 2px solid #FFD3E1; background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
+    .xpc-opt:hover { border-color: #FF8FB1; }
+    .xpc-opt:has(input:checked) { border-color: #E85A7F; background: #FFF0F5; }
+    .xpc-opt input { margin-top: .2rem; accent-color: #E85A7F; }
+    .xpc-opt b { display: block; font-size: .92rem; font-weight: 900; }
+    .xpc-opt small { display: block; font-size: .75rem; color: #8A6A73; margin-top: .15rem; line-height: 1.45; }
+    .xpc-url { display: flex; flex-direction: column; gap: .35rem; }
+    .xpc-url.is-hidden { display: none; }
+    .xpc-url label { font-size: .8rem; font-weight: 900; }
+    .xpc-url input { width: 100%; border: 2px solid #FFD3E1; border-radius: .8rem; padding: .55rem .75rem; font-size: .9rem; background: #fff; color: #5A3E46; outline: none; }
+    .xpc-url input:focus { border-color: #E85A7F; }
+    .xpc-url small { font-size: .72rem; color: #8A6A73; line-height: 1.5; }
+    .xpc-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+    .xpc-actions button { border: 0; border-radius: 999px; padding: .5rem 1.2rem; font-weight: 900; font-size: .85rem; cursor: pointer; }
+    .xpc-cancel { background: #FFE4EE; color: #E85A7F; }
+    .xpc-save { background: #E85A7F; color: #fff; box-shadow: 0 4px 10px -4px rgba(232, 90, 127, .6); }
     /* 右邊沒有說明文字也沒有Q版立繪時：藏起右邊白框，三視圖置中（編輯模式照常顯示，方便輸入） */
     body:not(.edit-mode-active) .xp-slide.xp-no-notes > .xp-notes { display: none; }
     @media (min-width: 1024px) {
@@ -6435,6 +6461,123 @@ const CUSTOM_SITE_CONFIG = {
         return siteConfig.extraProfiles;
       }
       function total() { return 1 + profiles().length; }
+
+      // ---- 🖱️ 點三視圖時：打開燈箱，或前往連結（p ＝ null 代表莉比醬那頁，設定存在 texts 裡） ----
+      function cleanLinkUrl(u) {
+        u = String(u || '').trim();
+        if (/^(https?:\/\/|mailto:|#)/i.test(u)) return u;
+        if (/^\.{0,2}\/[^\s"'<>]*$/.test(u)) return u;   // 相對路徑，例如 ./images/sheet.png
+        return '';
+      }
+      function getClick(p) {
+        const src = p || siteConfig.texts || {};
+        const mode = p ? p.clickMode : src.sheetClickMode;
+        const url = cleanLinkUrl(p ? p.linkUrl : src.sheetLinkUrl);
+        return { mode: (mode === 'link' && url) ? 'link' : 'lightbox', url, savedMode: mode === 'link' ? 'link' : 'lightbox' };
+      }
+      function setClick(p, mode, url) {
+        if (p) { p.clickMode = mode; p.linkUrl = url; }
+        else { siteConfig.texts.sheetClickMode = mode; siteConfig.texts.sheetLinkUrl = url; }
+        persistConfig(false);
+      }
+      function clickBtnLabel(p) { return getClick(p).mode === 'link' ? '🔗 點擊：連結' : '🔍 點擊：燈箱'; }
+      function openClickLink(url) {
+        if (url.startsWith('#')) {
+          let el = null;
+          try { el = document.querySelector(url); } catch (err) { el = null; }
+          if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', url); }
+          else location.hash = url;
+          return;
+        }
+        window.open(url, '_blank', 'noopener');
+      }
+
+      let clickModalTarget = undefined;   // undefined ＝ 沒開；null ＝ 莉比醬；物件 ＝ 其他角色
+      function clickModal() {
+        let m = document.getElementById('xp-click-modal');
+        if (m) return m;
+        m = document.createElement('div');
+        m.id = 'xp-click-modal';
+        m.className = 'xpc-modal is-hidden';
+        m.setAttribute('role', 'dialog');
+        m.setAttribute('aria-modal', 'true');
+        m.setAttribute('aria-labelledby', 'xpc-title');
+        m.innerHTML =
+          '<div class="xpc-panel">' +
+            '<div class="xpc-head"><h3 id="xpc-title">🖱️ 大家點三視圖的時候…</h3><button type="button" class="xpc-x" data-xpc="close" aria-label="關閉">✕</button></div>' +
+            '<label class="xpc-opt"><input type="radio" name="xpc-mode" value="lightbox"><span><b>🔍 打開燈箱</b><small>在網站裡把圖片放大給大家看</small></span></label>' +
+            '<label class="xpc-opt"><input type="radio" name="xpc-mode" value="link"><span><b>🔗 前往連結</b><small>帶大家去別的地方，例如 Pixiv、雲端高解析大圖</small></span></label>' +
+            '<div class="xpc-url"><label for="xpc-url-input">連結網址</label>' +
+              '<input id="xpc-url-input" type="text" inputmode="url" placeholder="https://…" autocomplete="off" spellcheck="false">' +
+              '<small>https:// 開頭 → 開新分頁打開<br>#block-sheet 這種 # 開頭 → 跳到網站裡的區塊</small></div>' +
+            '<div class="xpc-actions"><button type="button" class="xpc-cancel" data-xpc="close">取消</button><button type="button" class="xpc-save" data-xpc="save">儲存 ✨</button></div>' +
+          '</div>';
+        document.body.appendChild(m);
+        const urlBox = m.querySelector('.xpc-url');
+        const syncUrlBox = () => {
+          const v = (m.querySelector('input[name="xpc-mode"]:checked') || {}).value;
+          urlBox.classList.toggle('is-hidden', v !== 'link');
+        };
+        m.addEventListener('change', (e) => { if (e.target.name === 'xpc-mode') { syncUrlBox(); if (e.target.value === 'link') m.querySelector('#xpc-url-input').focus(); } });
+        m.addEventListener('click', (e) => {
+          if (e.target === m) return closeClickModal();
+          const b = e.target.closest('[data-xpc]');
+          if (!b) return;
+          if (b.dataset.xpc === 'close') return closeClickModal();
+          saveClickModal();
+        });
+        m.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeClickModal();
+          else if (e.key === 'Enter' && e.target.id === 'xpc-url-input') { e.preventDefault(); saveClickModal(); }
+        });
+        m._sync = syncUrlBox;
+        return m;
+      }
+      function openClickModal(p) {
+        const m = clickModal();
+        const c = getClick(p);
+        clickModalTarget = p;
+        const name = p ? (String(p.title || '').replace(/^\s*關於\s*/, '').trim() || '這位角色') : '莉比醬';
+        m.querySelector('#xpc-title').textContent = '🖱️ 大家點「' + name + '」的三視圖時…';
+        m.querySelector('input[value="' + c.savedMode + '"]').checked = true;
+        m.querySelector('#xpc-url-input').value = p ? (p.linkUrl || '') : (siteConfig.texts.sheetLinkUrl || '');
+        m._sync();
+        m.classList.remove('is-hidden');
+        m.querySelector('input[name="xpc-mode"]:checked').focus();
+      }
+      function closeClickModal() {
+        const m = document.getElementById('xp-click-modal');
+        if (m) m.classList.add('is-hidden');
+        clickModalTarget = undefined;
+      }
+      function saveClickModal() {
+        const m = clickModal();
+        if (clickModalTarget === undefined) return closeClickModal();
+        const mode = (m.querySelector('input[name="xpc-mode"]:checked') || {}).value === 'link' ? 'link' : 'lightbox';
+        const raw = m.querySelector('#xpc-url-input').value.trim();
+        const url = cleanLinkUrl(raw);
+        if (mode === 'link' && !url) {
+          showToast(raw ? '⚠️ 連結要用 https:// 或 # 開頭喔' : '⚠️ 請先填入連結網址');
+          m.querySelector('#xpc-url-input').focus();
+          return;
+        }
+        setClick(clickModalTarget, mode, mode === 'link' ? url : (raw && url ? url : ''));
+        closeClickModal();
+        render();
+        showToast(mode === 'link' ? '🔗 點三視圖會前往連結囉（記得匯出才會讓所有訪客看到）' : '🔍 點三視圖會打開燈箱囉（記得匯出才會讓所有訪客看到）');
+      }
+      // 莉比醬那頁：按鈕文字、卡片的說明文字
+      function refreshRibiClickUi() {
+        const card = document.getElementById('character-sheet-card');
+        if (!card) return;
+        const btn = card.querySelector('[data-xp-click]');
+        if (btn) btn.textContent = clickBtnLabel(null);
+        const c = getClick(null);
+        card.setAttribute('aria-label', c.mode === 'link' ? '點擊前往角色三視圖連結' : '點擊放大檢視橫式角色三視圖');
+        card.removeAttribute('title');
+        if (c.mode === 'link') { card.setAttribute('data-tip', '點我看更多🩷'); card.setAttribute('data-tip-fast', ''); }
+        else { card.removeAttribute('data-tip'); card.removeAttribute('data-tip-fast'); }
+      }
       function ribiGrid() { return document.querySelector('#block-sheet .kawaii-card > .grid'); }
 
       function buildOnce() {
@@ -6496,7 +6639,7 @@ const CUSTOM_SITE_CONFIG = {
 
         // 其他角色頁：換圖／大小、點圖放大
         extra.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-xp-img], [data-xp-size], [data-xp-lbtitle], [data-xp-crop]');
+          const btn = e.target.closest('[data-xp-img], [data-xp-size], [data-xp-lbtitle], [data-xp-crop], [data-xp-click]');
           const slide = e.target.closest('[data-xp-id]');
           if (!slide) return;
           const p = profiles().find(x => x.id === slide.dataset.xpId);
@@ -6505,11 +6648,13 @@ const CUSTOM_SITE_CONFIG = {
             e.preventDefault(); e.stopPropagation();
             if (btn.dataset.xpImg) editImage(p, btn.dataset.xpImg);
             else if (btn.dataset.xpLbtitle) editLightboxTitle(p);
+            else if (btn.dataset.xpClick) openClickModal(p);
             else if (btn.dataset.xpCrop) cropChibi(p, slide);
             else editSize(p);
             return;
           }
           const card = e.target.closest('.xp-sheet-card');
+          if (card && !isEditMode && getClick(p).mode === 'link') { openClickLink(getClick(p).url); return; }
           if (card && !isEditMode && p.image) {
             const img = card.querySelector('img');
             if (!img || !img.src) return;
@@ -6529,6 +6674,13 @@ const CUSTOM_SITE_CONFIG = {
           }
         });
 
+        extra.addEventListener('keydown', (e) => {
+          if (isEditMode || !(e.key === 'Enter' || e.key === ' ')) return;
+          if (!e.target.classList || !e.target.classList.contains('xp-sheet-card')) return;
+          e.preventDefault();
+          e.target.click();
+        });
+
         // 燈箱：點莉比醬的三視圖時，換回莉比醬原本的燈箱標題
         const lbTitle = document.getElementById('lightbox-title');
         const lbImg = document.getElementById('lightbox-img');
@@ -6543,6 +6695,27 @@ const CUSTOM_SITE_CONFIG = {
         if (ribiCard) {
           ribiCard.addEventListener('click', resetLb, true);
           ribiCard.addEventListener('keydown', resetLb, true);
+          // 🖱️ 編輯模式：「點擊：燈箱／連結」按鈕（放在三視圖左上角）
+          const imgBox = ribiCard.firstElementChild;
+          if (imgBox) imgBox.insertAdjacentHTML('beforeend',
+            '<div class="xp-img-btns xpc-btns"><button type="button" data-xp-click="1" class="' + BTN + '" title="大家點這張圖時：打開燈箱，或前往連結">' + clickBtnLabel(null) + '</button></div>');
+          const ribiClick = (e) => {
+            if (e.target.closest && e.target.closest('[data-xp-click]')) {
+              if (e.type !== 'click') return;
+              e.preventDefault(); e.stopImmediatePropagation();
+              openClickModal(null);
+              return;
+            }
+            if (isEditMode) return;
+            if (e.type === 'keydown' && !(e.target === ribiCard && (e.key === 'Enter' || e.key === ' '))) return;
+            const c = getClick(null);
+            if (c.mode !== 'link') return;           // 燈箱：交給原本的程式
+            e.preventDefault(); e.stopImmediatePropagation();
+            openClickLink(c.url);
+          };
+          ribiCard.addEventListener('click', ribiClick, true);
+          ribiCard.addEventListener('keydown', ribiClick, true);
+          refreshRibiClickUi();
         }
 
         // 編輯文字
@@ -6598,6 +6771,7 @@ const CUSTOM_SITE_CONFIG = {
       }
 
       function slideHtml(p) {
+        const clickInfo = getClick(p);
         const ed = isEditMode ? ' contenteditable="true" spellcheck="false"' : '';
         const size = Math.min(400, Math.max(60, Number(p.chibiSize) || Number(siteConfig.chibiSize) || 120));
         const sheet = p.image
@@ -6610,12 +6784,13 @@ const CUSTOM_SITE_CONFIG = {
         return `
         <div class="xp-slide grid grid-cols-1 lg:grid-cols-12 gap-6 items-start${xpHasNotes(p) ? '' : ' xp-no-notes'}" data-xp-id="${escapeAttr(p.id)}">
           <div class="lg:col-span-7">
-            <div class="xp-sheet-card group cursor-pointer bg-white rounded-2xl border-2 border-sakura/60 hover:border-sakura-deep p-3 sm:p-4 transition shadow-sm hover:shadow-md">
+            <div class="xp-sheet-card group cursor-pointer bg-white rounded-2xl border-2 border-sakura/60 hover:border-sakura-deep p-3 sm:p-4 transition shadow-sm hover:shadow-md" role="button" tabindex="0" aria-label="${clickInfo.mode === 'link' ? '點擊前往角色三視圖連結' : '點擊放大檢視角色三視圖'}"${clickInfo.mode === 'link' ? ' data-tip="點我看更多🩷" data-tip-fast' : ''}>
               <div class="aspect-[16/9] w-full rounded-xl ${p.image ? '' : 'bg-sakura-light/65 '}flex items-center justify-center relative overflow-hidden">
                 ${sheet}
                 <div class="xp-img-btns absolute top-2 right-2 z-30 items-center gap-1">
                   <button type="button" data-xp-img="image" class="${BTN}">🖼️ 換圖</button>
-                  <button type="button" data-xp-lbtitle="1" class="${BTN}" title="點圖片放大時，上面顯示的標題">🔍 燈箱標題</button>
+                  <button type="button" data-xp-click="1" class="${BTN}" title="大家點這張圖時：打開燈箱，或前往連結">${clickBtnLabel(p)}</button>
+                  ${clickInfo.mode === 'link' ? '' : `<button type="button" data-xp-lbtitle="1" class="${BTN}" title="點圖片放大時，上面顯示的標題">🔍 燈箱標題</button>`}
                 </div>
               </div>
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
@@ -6656,6 +6831,7 @@ const CUSTOM_SITE_CONFIG = {
           shown.classList.add(dir > 0 ? 'xp-in-r' : 'xp-in-l');
         }
         if (xpIndex === 0 && typeof scheduleChibiFlow === 'function') scheduleChibiFlow();
+        refreshRibiClickUi();
         const ribiHead = document.querySelector('#block-sheet .xp-ribi-head');
         const xpHead = document.getElementById('xp-head');
         if (xpIndex === 0) {
@@ -7405,13 +7581,14 @@ const CUSTOM_SITE_CONFIG = {
 </style>
 <script>
 (function(){
-  var tip,cur=null,timer=null;
+  var tip,cur=null,timer=null,mx=0,my=0;
   function el(){ if(!tip){ tip=document.createElement('div'); tip.id='pink-tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);} return tip; }
   function hide(){ clearTimeout(timer); timer=null; cur=null; if(tip) tip.classList.remove('on'); }
   function show(t){
     var text=t.getAttribute('data-tip'); if(!text) return;
     var b=el(); b.textContent=text; b.classList.remove('below'); b.classList.add('on');
     var r=t.getBoundingClientRect(), w=b.offsetWidth, h=b.offsetHeight;
+    if(t.hasAttribute('data-tip-fast')) r={left:mx,top:my-6,width:0,bottom:my+22};   // 大圖卡：提示跟著滑鼠，不用跑到圖片最上面
     var x=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2)), y=r.top-h-10;
     if(y<8){ y=r.bottom+10; b.classList.add('below'); }
     b.style.left=x+'px'; b.style.top=y+'px';
@@ -7420,8 +7597,13 @@ const CUSTOM_SITE_CONFIG = {
   document.addEventListener('mouseover',function(e){
     var t=e.target.closest&&e.target.closest('[data-tip]');
     if(t===cur) return; hide(); if(!t||document.body.classList.contains('edit-mode-active')) return;
-    cur=t; timer=setTimeout(function(){ if(cur===t) show(t); },400);
+    cur=t; mx=e.clientX; my=e.clientY;
+    timer=setTimeout(function(){ if(cur===t) show(t); }, t.hasAttribute('data-tip-fast') ? 250 : 400);
   });
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    if(cur&&cur.hasAttribute('data-tip-fast')&&tip&&tip.classList.contains('on')) show(cur);
+  },{passive:true});
   document.addEventListener('mouseout',function(e){ if(cur&&!cur.contains(e.relatedTarget)) hide(); });
   window.addEventListener('scroll',hide,{passive:true});
   document.addEventListener('mousedown',hide);
