@@ -341,7 +341,7 @@
     body.edit-mode-active #block-channels [data-item-field]:empty { display: inline-block; min-width: 4rem; min-height: 1.2em; }
     body.edit-mode-active #block-channels [data-item-field]:empty::before { content: '（空白，點此輸入）'; opacity: .45; font-weight: 400; font-size: 11px; }
     /* 「關於莉比醬」標題與內文、週表下方備註：2px 圓角白色外框 + 白色光暈 */
-    #notes-heading, #sheet-notes-container, [data-editable-field="scheduleDisclaimer"] {
+    #notes-heading, #sheet-notes-container, [data-editable-field="scheduleDisclaimer"], #xp-extra-slides .xp-heading, #xp-extra-slides .xp-body {
       /* 用一圈圈白色陰影疊出 2px 的圓角外框（text-stroke 的轉角是尖的，所以不用它） */
       text-shadow:
         2.00px 0.00px 0 #fff,
@@ -1368,7 +1368,7 @@
 
       <div id="nav-menu" class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-0 sm:gap-2 text-xs sm:text-sm font-bold">
         <!-- 繪圖委託網站（另開新分頁）：網址改這裡就好 -->
-        <a href="https://illustration.ribimahou.com/" target="_blank" rel="noopener" class="nav-art low" aria-label="繪圖委託（另開新分頁）" title="繪圖委託"><span class="nav-art-text">繪圖委託</span><span class="nav-art-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://illustration.ribimahou.com/" target="_blank" rel="noopener" class="nav-art low" aria-label="繪圖委託：作品集、委託說明、排單資訊（另開新分頁）" title="作品集・委託・排單資訊"><span class="nav-art-text">繪圖委託</span><span class="nav-art-arrow" aria-hidden="true">↗</span></a>
         <span class="nav-sep" aria-hidden="true"></span>
         <a href="#block-channels" class="px-1 sm:px-3 py-1.5 whitespace-nowrap text-cocoa hover:text-sakura-deep underline-offset-[6px] decoration-2 decoration-sakura hover:underline transition">魔法傳送門</a>
         <a href="#block-sheet" class="px-1 sm:px-3 py-1.5 whitespace-nowrap text-cocoa hover:text-sakura-deep underline-offset-[6px] decoration-2 decoration-sakura hover:underline transition">關於莉比醬</a>
@@ -2797,7 +2797,7 @@ const CUSTOM_SITE_CONFIG = {
       "chibiSize": 120,
       "caption": "",
       "heading": "莉息的小檔案(๑' '๑)",
-      "body": "\n名字｜莉息\n身高｜一個手掌大小\n喜歡｜陪伴在莉比醬身邊歡笑嬉鬧\n創作靈感｜錢包、麻糬糰子\n至於SA的莉息為什麼穿蛋糕裝...？\n你知道得太多了wwww\n"
+      "body": "名字｜莉息\n身高｜一個手掌大小\n喜歡｜陪伴在莉比醬身邊歡笑嬉鬧\n創作靈感｜錢包、麻糬糰子\n\n至於SA的莉息為什麼穿蛋糕裝...？\n你知道得太多了wwww\n\n\n"
     },
     {
       "id": "xp-mwx1fpu3",
@@ -3090,7 +3090,7 @@ const CUSTOM_SITE_CONFIG = {
     {
       "id": "note-hair",
       "title": "",
-      "desc": "\n名字｜ 莉比醬 (Ribi)\n生日｜ 6/18 雙子座\n年齡｜ ？\n身高｜ 150cm\n出身｜ 魔法童話星\n粉絲名｜ 莉息\nMarks｜ 🩷🌟\n\n繪圖系魔法少女！\n頭上的麻糬糰子是本體～\n(少了會很奇怪wwwww)\n還有我不會吃貓貓！"
+      "desc": "名字｜ 莉比醬 (Ribi)\n生日｜ 6/18 雙子座\n年齡｜ ？\n身高｜ 150cm\n出身｜ 魔法童話星\n粉絲名｜ 莉息\nMarks｜ 🩷🌟\n\n繪圖系魔法少女！\n頭上的麻糬糰子是本體～\n(少了會很奇怪wwwww)\n還有我不會吃貓貓！"
     },
     {
       "id": "note-outfit",
@@ -3156,6 +3156,7 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "schedules": {
     "this": {
+      "range": "11/30 – 12/6 2026",
       "days": [
         {
           "id": "csv-this-1",
@@ -3227,8 +3228,7 @@ const CUSTOM_SITE_CONFIG = {
           "highlight": false,
           "isRest": false
         }
-      ],
-      "range": "11/30 – 12/6 2026"
+      ]
     },
     "next": {
       "range": "11/30 – 12/06 <span class=\"text-sm font-bold opacity-90\">2026</span>",
@@ -4815,7 +4815,7 @@ const CUSTOM_SITE_CONFIG = {
       container.innerHTML = items.map(item => `
         <div class="subcard-item px-1 py-2 text-left [&:not(:first-child)]:border-t [&:not(:first-child)]:border-sakura/30 [&:not(:first-child)]:pt-4">
           ${createSubcardControlsHtml('sheetNotes', item.id)}
-          <div${editableAttr('sheetNotes', item.id, 'title')} class="font-black text-sakura-deep mb-1 text-left">${escapeHtml(item.title)}</div>
+          <div${editableAttr('sheetNotes', item.id, 'title')} class="font-black text-sakura-deep mb-1 text-left${String(item.title || '').trim() ? '' : ' note-title-empty'}">${escapeHtml(item.title)}</div>
           <p${editableAttr('sheetNotes', item.id, 'desc')} class="text-xs sm:text-sm text-cocoa-light leading-relaxed text-left">${escapeHtml(item.desc)}</p>
         </div>
       `).join('');
@@ -6408,6 +6408,15 @@ const CUSTOM_SITE_CONFIG = {
         0 0 6px #fff, 0 0 12px rgba(255,255,255,.95), 0 0 20px rgba(255,255,255,.8);
     }
     .xp-notes { padding: 1.5rem; row-gap: 1.25rem; }
+    /* 所有角色頁統一成第一頁（莉比醬）的樣子：「小檔案」標題比內文往左一點（內文往右縮 4px），標題和內文的距離也一樣 */
+    #xp-extra-slides .xp-body { padding: 12px 4px 8px; }
+    @media (max-width: 639px) {
+      /* 手機：跟莉比醬那頁一樣，標題和內文都靠左、標題下面不多留空 */
+      body:not(.edit-mode-active) #xp-extra-slides .xp-notes { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+      body:not(.edit-mode-active) #xp-extra-slides .xp-notes .xp-heading,
+      body:not(.edit-mode-active) #xp-extra-slides .xp-notes .xp-body { grid-column: 1; }
+      body:not(.edit-mode-active) #xp-extra-slides .xp-notes .xp-chibi { grid-column: 1; }
+    }
     body:not(.edit-mode-active) [data-xp-field]:empty { display: none; }
     body.edit-mode-active [data-xp-field] { border-radius: 6px; padding: 0 4px; cursor: text; box-shadow: 0 0 0 1.5px rgba(232,90,127,.75), 0 0 0 3px rgba(255,255,255,.55); }
     body.edit-mode-active [data-xp-field]:focus { outline: none; box-shadow: 0 0 0 2.5px #E85A7F, 0 0 0 4.5px #fff; }
@@ -6420,6 +6429,8 @@ const CUSTOM_SITE_CONFIG = {
     body:not(.edit-mode-active) .xp-chibi.is-empty { display: none; }
     .xp-img-btns { display: none; }
     body.edit-mode-active .xp-img-btns { display: inline-flex; }
+    /* 小檔案上面沒填字的小標題：編輯模式不顯示空白框（一般瀏覽本來就看不到，位置也不變） */
+    body.edit-mode-active #sheet-notes-container .note-title-empty { display: none !important; }
     /* 🖱️ 三視圖點擊方式（燈箱／連結）：編輯模式的按鈕＋選擇視窗 */
     .xpc-btns { position: absolute; top: .5rem; left: .5rem; z-index: 30; gap: .25rem; }
     .xpc-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(90, 62, 70, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -7570,10 +7581,10 @@ const CUSTOM_SITE_CONFIG = {
 </script>
 
 
-<!-- 🎀 粉色小提示（滑鼠停在 Hashtag、合作實績圖片上時出現，取代瀏覽器預設的黑色提示） -->
+<!-- 🎀 粉色小提示（滑鼠停在 Hashtag、合作實績圖片、繪圖委託…等有說明的地方時出現，全站統一取代瀏覽器預設的提示） -->
 <style>
-  #pink-tip{position:fixed;z-index:10000;pointer-events:none;max-width:240px;padding:6px 12px;border-radius:12px;
-    background:#FF8DAA;color:#fff;font-size:12px;font-weight:700;line-height:1.45;white-space:pre-line;text-align:center;
+  #pink-tip{position:fixed;z-index:10000;pointer-events:none;max-width:calc(100vw - 16px);padding:6px 12px;border-radius:12px;
+    background:#FF8DAA;color:#fff;font-size:12px;font-weight:700;line-height:1.45;white-space:pre;text-align:center;
     box-shadow:0 4px 14px rgba(232,90,127,.28);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
   #pink-tip.on{opacity:1;transform:translateY(0)}
   #pink-tip::after{content:"";position:absolute;left:var(--ax,50%);top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#FF8DAA}
@@ -7594,9 +7605,21 @@ const CUSTOM_SITE_CONFIG = {
     b.style.left=x+'px'; b.style.top=y+'px';
     b.style.setProperty('--ax',Math.max(12,Math.min(w-12,r.left+r.width/2-x))+'px');
   }
+  // 全站統一：有 title（瀏覽器預設的灰色提示）的地方，滑鼠移上去時改成粉色提示框
+  function fromTitle(node){
+    var tt=node.closest&&node.closest('[title]');
+    if(!tt||tt.tagName==='IFRAME'||tt.closest('svg')) return;
+    var v=(tt.getAttribute('title')||'').trim();
+    tt.removeAttribute('title');
+    if(!v) return;
+    tt.setAttribute('data-tip',v); tt.setAttribute('data-tip-title','');
+    if(!tt.hasAttribute('aria-label')&&(tt.textContent||'').trim().length<=2) tt.setAttribute('aria-label',v);   // 只有圖示的按鈕：保留給螢幕閱讀器的說明
+  }
   document.addEventListener('mouseover',function(e){
+    fromTitle(e.target);
     var t=e.target.closest&&e.target.closest('[data-tip]');
-    if(t===cur) return; hide(); if(!t||document.body.classList.contains('edit-mode-active')) return;
+    if(t===cur) return; hide();
+    if(!t||(document.body.classList.contains('edit-mode-active')&&!t.hasAttribute('data-tip-title'))) return;   // 編輯模式：工具按鈕的說明照樣顯示
     cur=t; mx=e.clientX; my=e.clientY;
     timer=setTimeout(function(){ if(cur===t) show(t); }, t.hasAttribute('data-tip-fast') ? 250 : 400);
   });
