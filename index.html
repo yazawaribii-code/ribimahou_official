@@ -779,6 +779,20 @@
       }
       #schedule-mascot-card [data-editable-field="scheduleMascotKaomoji"] { text-align: right; margin-top: .3rem; }
     }
+    /* 🖼️ 電腦版／平板：週表吉祥物框不漂浮，固定成「方形」（手機版便籤不受影響） */
+    @media (min-width: 640px) {
+      #schedule-mascot-card {
+        animation: none; transform: none;
+        align-self: center; aspect-ratio: 1 / 1; min-height: 0;
+        width: 12.5rem; border-radius: 1.75rem;
+        margin-bottom: .9rem;   /* 留位置給一半露在框外的留言 */
+      }
+      /* 一圈淡粉色外框 */
+      #schedule-mascot-card { border: 4px solid #FFD6E5; box-shadow: 0 0 0 1.5px rgba(255,255,255,.75), 0 6px 18px -6px rgba(214,69,112,.35); }
+      #schedule-mascot-card .sch-mascot-clip { border-radius: calc(1.75rem - 4px); }   /* 內層圖片跟著外框內緣的圓角裁切 */
+      /* 留言白框：可以比圖框寬一點，短短一句就不會被擠成兩行 */
+      #schedule-mascot-card .sch-mascot-caption { left: 50%; right: auto; width: max-content; max-width: 17rem; transform: translate(-50%, 50%); }
+    }
     .sch-pf { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .sch-pf-icon { font-size: 13px; line-height: 1; }
     .sch-pf-text { margin-left: 1px; }
