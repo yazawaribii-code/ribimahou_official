@@ -743,6 +743,42 @@
       #schedule-mascot-card { align-self: stretch; aspect-ratio: auto; min-height: 200px; width: 14rem; }
     }
     @media (min-width: 1024px) { #schedule-mascot-card { width: 15rem; } }
+    /* 📝 手機版：週表吉祥物的小留言改成「膠帶便籤」出現在橫幅裡（只改外觀，不動結構；電腦版不受影響） */
+    @media (max-width: 639px) {
+      #schedule-mascot-card {
+        display: block; align-self: flex-end; width: auto; max-width: 80%;
+        margin: .35rem .25rem .15rem 0;
+        background: none; border: 0; border-radius: 0; overflow: visible;
+        -webkit-backdrop-filter: none; backdrop-filter: none; text-align: left;
+        animation: none; transform: none;   /* 手機版便籤乖乖貼著，不漂浮 */
+      }
+      #schedule-mascot-card .sch-mascot-clip { display: none; }          /* 手機只留留言，不放圖 */
+      #schedule-mascot-card .sch-mascot-caption { position: relative; transform: rotate(-3deg); }
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] {
+        position: relative; display: block;
+        background:
+          repeating-linear-gradient(transparent 0 1.45em, rgba(255,143,177,.28) 1.45em calc(1.45em + 1px)),
+          linear-gradient(170deg, #FFFDF5 0%, #FFF6E4 100%);
+        background-position: 0 .55rem;
+        color: #D9487A; font-size: 12.5px; line-height: 1.45em;
+        padding: .7rem .95rem .65rem 1.05rem;
+        border-radius: 4px 4px 14px 4px;
+        box-shadow: 0 6px 14px -4px rgba(176, 52, 96, .35), 0 1px 0 rgba(255,255,255,.8) inset;
+      }
+      /* 頂端的粉紅紙膠帶 */
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::before {
+        content: ''; position: absolute; left: 50%; top: -9px; width: 54px; height: 17px;
+        transform: translateX(-50%) rotate(4deg);
+        background: repeating-linear-gradient(45deg, rgba(255,170,198,.85) 0 6px, rgba(255,214,228,.85) 6px 12px);
+        border-left: 2px dotted rgba(255,255,255,.7); border-right: 2px dotted rgba(255,255,255,.7);
+        box-shadow: 0 1px 2px rgba(176,52,96,.15);
+      }
+      /* 右下角小愛心 */
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::after {
+        content: '♡'; position: absolute; right: 6px; bottom: 2px; font-size: 11px; color: #FF8DB0; line-height: 1;
+      }
+      #schedule-mascot-card [data-editable-field="scheduleMascotKaomoji"] { text-align: right; margin-top: .3rem; }
+    }
     .sch-pf { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .sch-pf-icon { font-size: 13px; line-height: 1; }
     .sch-pf-text { margin-left: 1px; }
