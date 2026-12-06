@@ -736,7 +736,7 @@
         transform: translateY(50%);   /* 白框一半壓在圖片上、一半露在框外，像被夾住 */
         display: flex; flex-direction: column; align-items: center; }
       #schedule-mascot-card { overflow: visible; }
-      #schedule-mascot-card #img-schedule-mascot { border-radius: calc(1.5rem - 2px); }
+      #schedule-mascot-card .sch-mascot-clip { border-radius: calc(1.5rem - 2px); }   /* 圖片放大／移動時只在這層裡面，不會跑出框外 */
       #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { border: 2px solid rgba(255,255,255,.9); box-shadow: 0 4px 12px rgba(214,69,112,.22); }
     }
     @media (min-width: 768px) {   /* 電腦版：框跟著橫幅高度拉滿，圖片滿版 */
@@ -1875,7 +1875,7 @@
 
             <div id="schedule-mascot-card" class="hidden relative bg-white/25 backdrop-blur-md border-2 border-white/60 rounded-3xl shrink-0 text-center animate-float overflow-hidden">
               <!-- 圖片：整個框滿版 -->
-              <img id="img-schedule-mascot" loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="莉比醬週表吉祥物" class="absolute inset-0 w-full h-full object-cover">
+              <div class="sch-mascot-clip absolute inset-0 overflow-hidden"><img id="img-schedule-mascot" loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="莉比醬週表吉祥物" class="absolute inset-0 w-full h-full object-cover"></div>
               <!-- 白框文字：疊在圖片下半部，不再擠到圖片底下 -->
               <div class="sch-mascot-caption">
                 <div data-editable-field="scheduleMascotBubble" class="text-xs font-black leading-snug bg-white/95 text-sakura-deep px-3 py-1.5 rounded-2xl shadow-md" contenteditable="true" spellcheck="false">本週也請多指教！</div>
