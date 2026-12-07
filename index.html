@@ -1363,6 +1363,7 @@
   <style id="sch-radius-css">
     /* 📐 週表：圓角收小，部分小元件直接做成方形，看起來比較俐落 */
     #block-schedule > .space-y-5 > div:first-child { border-radius: 18px !important; }
+    #block-schedule > .space-y-5 > div:first-child { box-shadow: none !important; background-origin: border-box; }   /* 粉色大卡片：不要外面的陰影；漸層鋪滿到邊框，右邊才不會多一條深粉色 */
     #schedule-grid > .subcard-item { border-radius: 10px !important; }
     @media (max-width: 639px) { #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { border-radius: 4px !important; } }
     @media (min-width: 640px) {
