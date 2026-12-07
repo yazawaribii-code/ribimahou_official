@@ -1366,6 +1366,8 @@
     #block-schedule > .space-y-5 > div:first-child { box-shadow: none !important; background-origin: border-box; }   /* 粉色大卡片：不要外面的陰影；漸層鋪滿到邊框，右邊才不會多一條深粉色 */
     #schedule-grid > .subcard-item { border-radius: 10px !important; }
     @media (max-width: 639px) { #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { border-radius: 4px !important; } }
+    /* 手機版留言框：原本 overflow:hidden 把框外的星光切掉了，改成可以露出來（字太長仍會由程式自動縮小） */
+    @media (max-width: 639px) { body:not(.edit-mode-active) #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { overflow: visible !important; } }
     @media (min-width: 640px) {
       #block-schedule #schedule-mascot-card { border-radius: 6px; }
       #block-schedule #schedule-mascot-card .sch-mascot-clip { border-radius: 2px; }
@@ -1391,6 +1393,14 @@
     .tag-scrollbar::before { content: ''; position: absolute; inset: -12px -6px; }   /* 手指比較好按到 */
     .tag-scrollbar > span { top: 50%; bottom: auto; width: 20px; height: 20px; margin-top: -10px; border-radius: 0; background: none; transition: none; will-change: transform; }
     .tag-scrollbar > span svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #FFB3C8; filter: drop-shadow(0 1px 3px rgba(214,69,112,.4)); }
+  </style>
+  <style id="sch-mascot-round-css">
+    /* 🌙 電腦版週表吉祥物：圖片改成圓形，固定不動（手機版不受影響） */
+    @media (min-width: 768px) {
+      #block-schedule #schedule-mascot-card .sch-mascot-clip { border-radius: 50% !important; }
+      /* 「換圖／裁切」按鈕移到圓形下方中間，才不會被圓角切掉 */
+      #block-schedule #schedule-mascot-card .sch-mascot-clip > .img-edit-btn { top: auto; bottom: 1rem; right: 50%; transform: translateX(50%); }
+    }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura selection:text-white">
