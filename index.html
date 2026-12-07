@@ -778,6 +778,43 @@
         text-shadow: 0 0 6px rgba(255,255,255,.9);
       }
     }
+    /* ✨ 週表小標籤：沒打字（或只打空白）就整個隱藏，連背景框一起不見；編輯模式下還是會顯示，方便再打字 */
+    body:not(.edit-mode-active) [data-editable-field="scheduleBadge"].is-blank { display: none !important; }
+    body.edit-mode-active [data-editable-field="scheduleBadge"].is-blank { min-width: 6rem; min-height: 1.6rem; }
+    /* 🐰 手機版：圓形莉比頭貼＋對話泡泡（覆蓋上面的水晶卡樣式，電腦版不受影響） */
+    @media (max-width: 639px) {
+      #schedule-mascot-card {
+        display: flex; align-items: center; gap: .6rem;
+        align-self: flex-start; max-width: 100%;
+        margin: .75rem 0 .1rem 0;
+      }
+      #schedule-mascot-card .sch-mascot-clip {
+        display: block; position: relative; inset: auto;
+        flex: 0 0 auto; width: 58px; height: 58px;
+        border-radius: 50%; overflow: hidden;
+        border: 2.5px solid #fff;
+        box-shadow: 0 3px 10px rgba(214,69,112,.25);
+        background: #fff;
+      }
+      #schedule-mascot-card .sch-mascot-caption { flex: 1 1 auto; min-width: 0; }
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] {
+        background: rgba(255,255,255,.9);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        border: 0; border-radius: 14px;
+        color: #d64570; font-size: 12px; font-weight: 700; line-height: 1.55;
+        padding: .5rem .8rem;
+        box-shadow: 0 2px 8px rgba(214,69,112,.15);
+      }
+      /* 泡泡的小尾巴，指向左邊的莉比 */
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::before {
+        content: ''; left: -6px; top: 50%; transform: translateY(-50%);
+        width: 0; height: 0; text-shadow: none;
+        border-style: solid; border-width: 6px 7px 6px 0;
+        border-color: transparent rgba(255,255,255,.9) transparent transparent;
+      }
+      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::after { content: none; }
+      #schedule-mascot-card [data-editable-field="scheduleMascotKaomoji"] { text-align: left; margin-top: .2rem; }
+    }
     /* 🖼️ 電腦版／平板：週表吉祥物框不漂浮，固定成「方形」（手機版便籤不受影響） */
     @media (min-width: 640px) {
       #schedule-mascot-card {
@@ -2938,7 +2975,7 @@ const CUSTOM_SITE_CONFIG = {
     "hashtagsEyebrow": "OFFICIAL HASHTAGS",
     "hashtagsTitle": "TAG一覽",
     "hashtagsHint": " ",
-    "scheduleBadge": "✨ 直播與活動預告",
+    "scheduleBadge": "",
     "scheduleTitle": "莉比醬本週行程",
     "scheduleTimezoneNote": "台灣時間UTC+8 • 週表可能在星期一才更新！",
     "scheduleMascotBubble": "這週比較忙～～٩(*' ' *)✨\n最近天氣溫差大要好好照顧自己喔！",
@@ -4522,6 +4559,7 @@ const CUSTOM_SITE_CONFIG = {
         }
         el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
         el.setAttribute('spellcheck', 'false');
+        if (key === 'scheduleBadge') el.classList.toggle('is-blank', !(el.textContent || '').trim());
       });
       updateContactMail();
       fitIntroText();
@@ -8922,4 +8960,10 @@ const CUSTOM_SITE_CONFIG = {
     }
     @media (prefers-reduced-motion: reduce) { #block-channels #live-status[data-live="on"] .live-dot { animation: none; } }
   </style>
+<script>
+document.addEventListener('input', e => {
+  const el = e.target.closest && e.target.closest('[data-editable-field="scheduleBadge"]');
+  if (el) el.classList.toggle('is-blank', !(el.textContent || '').trim());
+});
+</script>
 </body></html>
