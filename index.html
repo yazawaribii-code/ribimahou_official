@@ -1326,6 +1326,71 @@
     #site-header #nav-menu a.nav-cta { box-shadow: 0 4px 12px -2px rgba(255,127,166,.45); }
     @media (hover: hover) and (pointer: fine) { #site-header #nav-menu a.nav-cta:hover { transform: translateY(-1px); } }
   </style>
+  <style id="sch-unified-css">
+    /* 🎀 週表一體化「魔法卡匣」：7 天小卡直接收進粉色卡片裡（不另外加外框） */
+    #block-schedule #schedule-grid { position: relative; z-index: 10; margin-top: 1rem; }
+    @media (min-width: 640px) { #block-schedule #schedule-grid { margin-top: 1.4rem; } }
+    @media (max-width: 639px) {
+      /* 手機：小卡滑到粉色卡片邊緣自然切掉，露出半張卡就知道可以滑 */
+      #block-schedule #schedule-grid { margin-left: -1rem !important; margin-right: -1rem !important;
+        padding: .25rem 1rem .5rem !important; scroll-padding-inline: 1rem; }
+    }
+    /* 🐰 電腦版：圖案和小留言移到中間空位——留言變成大大的對話泡泡，從圖案旁邊冒出來 */
+    @media (min-width: 768px) {
+      #block-schedule #schedule-mascot-card { flex: 1 1 auto; min-width: 0; width: auto; aspect-ratio: auto; align-self: center;
+        display: flex; align-items: center; justify-content: flex-end; gap: 1.1rem; margin: 0 0 0 1.5rem;
+        background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible;
+        -webkit-backdrop-filter: none; backdrop-filter: none; }
+      #block-schedule #schedule-mascot-card .sch-mascot-clip { position: relative; inset: auto; order: 2; flex: 0 0 auto; width: 11.5rem; aspect-ratio: 1 / 1;
+        border-radius: 1.75rem; border: 4px solid #FFD6E5; box-shadow: 0 0 0 1.5px rgba(255,255,255,.75), 0 8px 20px -8px rgba(214,69,112,.45); }
+      #block-schedule #schedule-mascot-card .sch-mascot-caption { position: relative; order: 1; left: auto; right: auto; bottom: auto; transform: none;
+        width: auto; max-width: 24rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; }
+      /* 留言泡泡：跟手機版一樣的「魔法水晶卡」——半透明霧面＋白字＋星光 */
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { position: relative; text-align: left;
+        font-size: .98rem; line-height: 1.65; padding: .95rem 1.35rem; border-radius: 1.4rem; color: #fff;
+        background: linear-gradient(135deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.12) 100%);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        border: 1.5px solid rgba(255,255,255,.75);
+        box-shadow: 0 0 16px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6); }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::before { content: '✦'; position: absolute; left: -8px; top: -12px;
+        font-size: 20px; line-height: 1; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.95), 0 0 14px rgba(255,182,214,.9); }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::after { content: '✧'; position: absolute; right: -6px; bottom: -10px;
+        font-size: 14px; line-height: 1; color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.9); }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotKaomoji"] { margin-top: .35rem; padding-right: .4rem; font-size: 13px; }
+    }
+    @media (min-width: 1024px) { #block-schedule #schedule-mascot-card .sch-mascot-clip { width: 12.5rem; } }
+  </style>
+  <style id="sch-radius-css">
+    /* 📐 週表：圓角收小，部分小元件直接做成方形，看起來比較俐落 */
+    #block-schedule > .space-y-5 > div:first-child { border-radius: 18px !important; }
+    #schedule-grid > .subcard-item { border-radius: 10px !important; }
+    @media (max-width: 639px) { #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { border-radius: 4px !important; } }
+    @media (min-width: 640px) {
+      #block-schedule #schedule-mascot-card { border-radius: 6px; }
+      #block-schedule #schedule-mascot-card .sch-mascot-clip { border-radius: 2px; }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { border-radius: 4px; }
+    }
+    @media (min-width: 768px) { #block-schedule #schedule-mascot-card .sch-mascot-clip { border-radius: 6px; } }
+  </style>
+  <style id="sch-scroll-css">
+    /* 🎀 手機版週表滾動條：半透明白色軌道＋一顆白色小星星 */
+    #sch-scroll { display: none; }
+    @media (max-width: 639px) {
+      #sch-scroll.is-on { display: block; position: relative; width: 40%; max-width: 150px; height: 6px; margin: .6rem auto .2rem;
+        border-radius: 99px; background: linear-gradient(90deg, #fff var(--p, 10px), rgba(255,255,255,.45) var(--p, 10px)); touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+      #sch-scroll::before { content: ''; position: absolute; inset: -12px -6px; }   /* 手指比較好按到 */
+      #sch-scroll .ss-thumb { position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; will-change: transform; }
+      #sch-scroll .ss-thumb svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 3px rgba(214,69,112,.45)); }
+    }
+  </style>
+  <style id="star-scrollbar-css">
+    /* ⭐ 手機版左右滑動列（TAG一覽、各式連結）：跟週表一樣的「短軌道＋白色星星」 */
+    .tag-scrollbar { overflow: visible; height: 6px; width: 40%; max-width: 150px; margin-left: auto; margin-right: auto;
+      background: linear-gradient(90deg, #FF8DAA var(--p, 10px), rgba(255,168,190,.32) var(--p, 10px)); touch-action: none; -webkit-tap-highlight-color: transparent; }
+    .tag-scrollbar::before { content: ''; position: absolute; inset: -12px -6px; }   /* 手指比較好按到 */
+    .tag-scrollbar > span { top: 50%; bottom: auto; width: 20px; height: 20px; margin-top: -10px; border-radius: 0; background: none; transition: none; will-change: transform; }
+    .tag-scrollbar > span svg { display: block; width: 100%; height: 100%; fill: #fff; stroke: #FFB3C8; filter: drop-shadow(0 1px 3px rgba(214,69,112,.4)); }
+  </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura selection:text-white">
 
@@ -1831,7 +1896,7 @@
           </a>
         </div>
       </div>
-        <div id="social-scrollbar" class="tag-scrollbar" aria-hidden="true"><span></span></div>
+        <div id="social-scrollbar" class="tag-scrollbar" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17l-6.2 3.6 1.5-6.9L2.1 9l7-.8z" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
         <div class="social-add-wrap">
           <button type="button" data-social-add="1" class="bg-white text-sakura-deep border border-sakura text-xs font-black px-4 py-2.5 rounded-full shadow-sm hover:opacity-90 transition cursor-pointer">➕ 新增連結</button>
         </div>
@@ -1931,7 +1996,7 @@
           <h2 class="tag-title"><span data-editable-field="hashtagsTitle">TAG一覽</span></h2>
           <p data-editable-field="hashtagsHint" class="tag-hint"></p>
           <div id="hashtags-container" class="tag-list" role="list"></div>
-          <div id="tag-scrollbar" class="tag-scrollbar" aria-hidden="true"><span></span></div>
+          <div id="tag-scrollbar" class="tag-scrollbar" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17l-6.2 3.6 1.5-6.9L2.1 9l7-.8z" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
         </div>
       </div>
     </section><section id="block-schedule" class="modular-block" data-block-id="schedule" data-block-name="本週魔法行程週表">
@@ -1973,190 +2038,192 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- 7 天橫向行程小卡片（可上下移動、刪除、編輯文字；含週六無莉日） -->
-        <div id="schedule-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pt-1 pb-2 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:grid sm:overflow-visible sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 sm:gap-3">
-          <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-mon" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
-      
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="day" data-item-week="this">週一</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="date" data-item-week="this">11/23</span>
-              </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="tag" data-item-week="this">
-                🎨 繪圖實況
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="title" data-item-week="this">
-                委託稿件作業台＋聊天
-              </p>
-            </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="time" data-item-week="this">20:30 - 23:00</span>
-            </div>
-          </div>
-        
-          <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-tue" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
-      
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="day" data-item-week="this">週二</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="date" data-item-week="this">11/24</span>
-              </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="tag" data-item-week="this">
-                🎮 遊戲實況
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="title" data-item-week="this">
-                和莉息一起玩派對遊戲！
-              </p>
-            </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="time" data-item-week="this">21:00 - 23:30</span>
-            </div>
-          </div>
-        
-          <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-wed" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
-      
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="day" data-item-week="this">週三</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="date" data-item-week="this">11/25</span>
-              </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="tag" data-item-week="this">
-                🎤 歌回／雜談
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="title" data-item-week="this">
-                日系動漫歌回練習台
-              </p>
-            </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="time" data-item-week="this">21:00 - 23:00</span>
-            </div>
-          </div>
-        
-          <div class="subcard-item rounded-2xl bg-gradient-to-b from-white to-sakura-light border-sakura-deep ring-2 ring-sakura/40 border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-thu" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
-      
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="day" data-item-week="this">週四</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="date" data-item-week="this">11/26</span>
-              </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="tag" data-item-week="this">
-                💖 連動企劃
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="title" data-item-week="this">
-                魔法少女好友連動茶會
-              </p>
-            </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="time" data-item-week="this">20:30 - 22:30</span>
-            </div>
-          </div>
-        
-          <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-fri" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
-      
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="day" data-item-week="this">週五</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="date" data-item-week="this">11/27</span>
-              </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="tag" data-item-week="this">
-                🎨 繪圖實況
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="title" data-item-week="this">
-                新衣裝草圖設計小塗鴉
-              </p>
-            </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="time" data-item-week="this">21:00 - 23:30</span>
-            </div>
-          </div>
-        
-            <div class="subcard-item rounded-2xl bg-sakura-light/90 border-2 border-dashed border-sakura p-4 flex flex-col justify-between min-h-[168px] text-cocoa">
+          <!-- 7 天橫向行程小卡片（可上下移動、刪除、編輯文字；含週六無莉日） -->
+          <div id="schedule-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pt-1 pb-2 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:grid sm:overflow-visible sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 sm:gap-3">
+            <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-sat" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-mon" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
-                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="day" data-item-week="this">週六</span>
-                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="date" data-item-week="this">11/28</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="day" data-item-week="this">週一</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="date" data-item-week="this">11/23</span>
                 </div>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="tag" data-item-week="this">
-                  💤 無莉日
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="tag" data-item-week="this">
+                  🎨 繪圖實況
                 </span>
-                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="title" data-item-week="this">
-                  固定休息日 • 補充魔力中
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="title" data-item-week="this">
+                  委託稿件作業台＋聊天
                 </p>
               </div>
-              <div class="mt-3 pt-2 border-t border-sakura/30 text-[11px] font-black text-sakura-medium">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="time" data-item-week="this">全天休息</span>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-mon" data-item-field="time" data-item-week="this">20:30 - 23:00</span>
               </div>
             </div>
           
-          <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
-            
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="this-sun" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
+            <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
+              
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-tue" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
       
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="day" data-item-week="this">週日</span>
-                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="date" data-item-week="this">11/29</span>
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="day" data-item-week="this">週二</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="date" data-item-week="this">11/24</span>
+                </div>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="tag" data-item-week="this">
+                  🎮 遊戲實況
+                </span>
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="title" data-item-week="this">
+                  和莉息一起玩派對遊戲！
+                </p>
               </div>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="tag" data-item-week="this">
-                🎤 歌回／雜談
-              </span>
-              <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="title" data-item-week="this">
-                週末晚安睡前小雜談
-              </p>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-tue" data-item-field="time" data-item-week="this">21:00 - 23:30</span>
+              </div>
             </div>
-            <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
-              <span class="sch-clock">⏰</span>
-              <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="time" data-item-week="this">21:30 - 23:30</span>
+          
+            <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
+              
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-wed" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
+      
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="day" data-item-week="this">週三</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="date" data-item-week="this">11/25</span>
+                </div>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="tag" data-item-week="this">
+                  🎤 歌回／雜談
+                </span>
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="title" data-item-week="this">
+                  日系動漫歌回練習台
+                </p>
+              </div>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-wed" data-item-field="time" data-item-week="this">21:00 - 23:00</span>
+              </div>
+            </div>
+          
+            <div class="subcard-item rounded-2xl bg-gradient-to-b from-white to-sakura-light border-sakura-deep ring-2 ring-sakura/40 border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
+              
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-thu" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
+      
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="day" data-item-week="this">週四</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="date" data-item-week="this">11/26</span>
+                </div>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="tag" data-item-week="this">
+                  💖 連動企劃
+                </span>
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="title" data-item-week="this">
+                  魔法少女好友連動茶會
+                </p>
+              </div>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-thu" data-item-field="time" data-item-week="this">20:30 - 22:30</span>
+              </div>
+            </div>
+          
+            <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
+              
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-fri" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
+      
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="day" data-item-week="this">週五</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="date" data-item-week="this">11/27</span>
+                </div>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="tag" data-item-week="this">
+                  🎨 繪圖實況
+                </span>
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="title" data-item-week="this">
+                  新衣裝草圖設計小塗鴉
+                </p>
+              </div>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-fri" data-item-field="time" data-item-week="this">21:00 - 23:30</span>
+              </div>
+            </div>
+          
+              <div class="subcard-item rounded-2xl bg-sakura-light/90 border-2 border-dashed border-sakura p-4 flex flex-col justify-between min-h-[168px] text-cocoa">
+                
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-sat" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
+      
+                <div>
+                  <div class="flex items-center justify-between gap-1">
+                    <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="day" data-item-week="this">週六</span>
+                    <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="date" data-item-week="this">11/28</span>
+                  </div>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="tag" data-item-week="this">
+                    💤 無莉日
+                  </span>
+                  <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="title" data-item-week="this">
+                    固定休息日 • 補充魔力中
+                  </p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-sakura/30 text-[11px] font-black text-sakura-medium">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sat" data-item-field="time" data-item-week="this">全天休息</span>
+                </div>
+              </div>
+            
+            <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
+              
+          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
+            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
+            <button type="button" data-subcard-delete="this-sun" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
+          </div>
+      
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="day" data-item-week="this">週日</span>
+                  <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="date" data-item-week="this">11/29</span>
+                </div>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="tag" data-item-week="this">
+                  🎤 歌回／雜談
+                </span>
+                <p contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="title" data-item-week="this">
+                  週末晚安睡前小雜談
+                </p>
+              </div>
+              <div class="sch-time-row mt-3 pt-2 border-t border-sakura/30 text-xs font-black text-sakura-deep flex items-center gap-1">
+                <span class="sch-clock">⏰</span>
+                <span contenteditable="true" spellcheck="false" data-item-list="scheduleDays" data-item-id="this-sun" data-item-field="time" data-item-week="this">21:30 - 23:30</span>
+              </div>
             </div>
           </div>
+          <!-- 🎀 手機版：小小滾動條（白色星星），可以拖 -->
+          <div id="sch-scroll" aria-hidden="true"><div class="ss-thumb"><svg viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17l-6.2 3.6 1.5-6.9L2.1 9l7-.8z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
         </div>
 
         <p data-editable-field="scheduleDisclaimer" class="text-xs text-cocoa-light pl-1" contenteditable="true" spellcheck="false">※ 行程若有臨時變動，以莉比醬的推特與DC公告為準喔！</p>
@@ -8267,24 +8334,23 @@ const CUSTOM_SITE_CONFIG = {
   })();
   </script>
   <script id="tag-scrollbar-js">
-  // 手機版左右滑動列（TAG一覽、各式連結）的粉色進度條：滑到哪裡，粉色條就跟到哪裡
+  // 手機版左右滑動列（TAG一覽、各式連結）的星星滾動條：滑到哪裡，白色星星就跟到哪裡；也可以直接拖星星
   (function () {
     function attach(listId, barId) {
       const list = document.getElementById(listId);
       const bar = document.getElementById(barId);
       if (!list || !bar) return;
       const thumb = bar.firstElementChild;
-      let raf = 0;
+      let raf = 0, max = 0, drag = false;
       function update() {
         raf = 0;
-        const max = list.scrollWidth - list.clientWidth;
+        max = list.scrollWidth - list.clientWidth;
         const on = max > 4 && getComputedStyle(list).overflowX !== 'visible';
         bar.classList.toggle('is-on', on);
         if (!on) return;
-        const ratio = Math.min(1, list.clientWidth / list.scrollWidth);
-        const pos = Math.min(1, Math.max(0, list.scrollLeft / max));
-        thumb.style.width = (ratio * 100) + '%';
-        thumb.style.transform = `translateX(${pos * (1 - ratio) / ratio * 100}%)`;
+        const pos = Math.min(1, Math.max(0, list.scrollLeft / max)), w = thumb.offsetWidth, x = pos * (bar.clientWidth - w);
+        thumb.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        bar.style.setProperty('--p', (x + w / 2).toFixed(1) + 'px');   // 滑過的地方變深粉色
       }
       const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
       list.addEventListener('scroll', schedule, { passive: true });
@@ -8293,6 +8359,14 @@ const CUSTOM_SITE_CONFIG = {
       new MutationObserver(schedule).observe(list, { childList: true });                                        // 內容重新產生時
       new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });   // 進出編輯模式
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+      function seek(x) {
+        const rc = bar.getBoundingClientRect(), w = thumb.offsetWidth;
+        list.scrollLeft = Math.min(1, Math.max(0, (x - rc.left - w / 2) / (rc.width - w))) * max;
+      }
+      bar.addEventListener('pointerdown', e => { if (!bar.classList.contains('is-on')) return; drag = true; list.style.scrollSnapType = 'none'; try { bar.setPointerCapture(e.pointerId); } catch (_) {} seek(e.clientX); });
+      bar.addEventListener('pointermove', e => { if (drag) seek(e.clientX); });
+      const end = () => { if (!drag) return; drag = false; list.style.scrollSnapType = ''; };
+      bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
       schedule();
     }
     attach('hashtags-container', 'tag-scrollbar');
@@ -9004,4 +9078,49 @@ document.addEventListener('input', e => {
   if (el) el.classList.toggle('is-blank', !(el.textContent || '').trim());
 });
 </script>
+
+  <script id="sch-scroll-js">
+  /* 🎀 手機版週表滾動條：passive 監聽＋每幀最多更新一次、只改 transform，不會卡 */
+  (function () {
+    function setup() {
+      const grid = document.getElementById('schedule-grid');
+      const bar = document.getElementById('sch-scroll');
+      if (!grid || !bar) return;
+      const thumb = bar.querySelector('.ss-thumb');
+      let max = 0, barW = 0, thumbW = 0, raf = 0, drag = false;
+      function measure() {
+        max = grid.scrollWidth - grid.clientWidth;
+        const on = window.innerWidth < 640 && max > 4;
+        bar.classList.toggle('is-on', on);
+        if (!on) return;
+        barW = bar.clientWidth;
+        thumbW = thumb.offsetWidth || 20;
+        paint();
+      }
+      function paint() {
+        raf = 0;
+        const r = max > 0 ? Math.min(1, Math.max(0, grid.scrollLeft / max)) : 0;
+        const x = r * (barW - thumbW);
+        thumb.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        bar.style.setProperty('--p', (x + thumbW / 2).toFixed(1) + 'px');   // 滑過的地方變比較深
+      }
+      grid.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+      let lastW = window.innerWidth;
+      window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; measure(); } }, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(grid);
+      new MutationObserver(() => requestAnimationFrame(measure)).observe(grid, { childList: true });
+      window.addEventListener('load', measure);
+      function seek(x) {
+        const rc = bar.getBoundingClientRect();
+        grid.scrollLeft = Math.min(1, Math.max(0, (x - rc.left - thumbW / 2) / (rc.width - thumbW))) * max;
+      }
+      bar.addEventListener('pointerdown', e => { if (!bar.classList.contains('is-on')) return; drag = true; grid.style.scrollSnapType = 'none'; try { bar.setPointerCapture(e.pointerId); } catch (_) {} seek(e.clientX); });
+      bar.addEventListener('pointermove', e => { if (drag) seek(e.clientX); });
+      const end = () => { if (!drag) return; drag = false; grid.style.scrollSnapType = ''; };
+      bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+      measure();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+  })();
+  </script>
 </body></html>
