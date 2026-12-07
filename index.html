@@ -260,6 +260,17 @@
     .speech-bubble { position: relative; }
     /* 自我介紹對話框：不跟著區塊的白底透明度，永遠保持白底 */
     #block-profile .speech-bubble { --bgo: 1; }
+    /* 「前往頻道」按鈕：不跟著區塊白底透明度，永遠是實心白底＋粉色柔光（電腦版／手機版都一樣） */
+    #main-stream-cta { --bgo: 1; }
+    @media (min-width: 640px) { #main-stream-cta { padding-top: calc(.5rem - 1px); padding-bottom: calc(.5rem + 1px); } }
+    #main-stream-cta { padding-right: calc(1rem - 2px);
+      transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    /* 滑鼠移到按鈕上（手機按下時）：反成淺粉底＋白字，跟底下的連結膠囊同一個粉色 */
+    #main-stream-cta:hover, #main-stream-cta:focus-visible, #main-stream-cta:active {
+      background-color: #FFA8BE; color: #fff;
+      transform: translateY(-1px);
+    }
+    #main-stream-cta:active { transform: translateY(0) scale(.97); }   /* 小箭頭比文字細，右邊收緊一點，左右看起來才平均 */   /* 電腦版文字視覺置中：往上微調 1px */
     /* 個人檔案白底關閉（0）時：卡片不再裁切，右上角的旋轉魔法陣可以完整跑出來 */
     #block-profile.bg-clear > .kawaii-card { overflow: visible; }
     .speech-bubble::after {
@@ -778,10 +789,16 @@
         text-shadow: 0 0 6px rgba(255,255,255,.9);
       }
     }
-    /* ✨ 週表小標籤：沒打字（或只打空白）就整個隱藏，連背景框一起不見；編輯模式下還是會顯示，方便再打字 */
-    body:not(.edit-mode-active) [data-editable-field="scheduleBadge"].is-blank { display: none !important; }
+    /* ✨ 週表小標籤：沒打字（或只打空白）就隱藏，連背景框一起不見，但位置保留；編輯模式下還是會顯示，方便再打字 */
+    body:not(.edit-mode-active) [data-editable-field="scheduleBadge"].is-blank { visibility: hidden; }   /* 隱藏但保留原本的位置，標題不會往上移 */
+    [data-editable-field="scheduleBadge"].is-blank::before { content: '\200b'; }
+    /* 電腦版：標籤沒字時直接拿掉，讓「莉比醬本週行程」整組文字在粉色橫幅裡上下置中（手機版維持保留位置） */
+    @media (min-width: 768px) {
+      body:not(.edit-mode-active) [data-editable-field="scheduleBadge"].is-blank { display: none; }
+      body:not(.edit-mode-active) [data-editable-field="scheduleBadge"].is-blank + [data-editable-field="scheduleTitle"] { margin-top: 0 !important; }
+    }   /* 沒字時也撐出一行的高度，跟有字時一樣高 */
     body.edit-mode-active [data-editable-field="scheduleBadge"].is-blank { min-width: 6rem; min-height: 1.6rem; }
-    /* 🐰 手機版：圓形莉比頭貼＋對話泡泡（覆蓋上面的水晶卡樣式，電腦版不受影響） */
+    /* 🐰 手機版：圓形莉比頭貼＋水晶卡字條（電腦版不受影響） */
     @media (max-width: 639px) {
       #schedule-mascot-card {
         display: flex; align-items: center; gap: .6rem;
@@ -797,22 +814,9 @@
         background: #fff;
       }
       #schedule-mascot-card .sch-mascot-caption { flex: 1 1 auto; min-width: 0; }
-      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] {
-        background: rgba(255,255,255,.9);
-        -webkit-backdrop-filter: none; backdrop-filter: none;
-        border: 0; border-radius: 14px;
-        color: #d64570; font-size: 12px; font-weight: 700; line-height: 1.55;
-        padding: .5rem .8rem;
-        box-shadow: 0 2px 8px rgba(214,69,112,.15);
-      }
-      /* 泡泡的小尾巴，指向左邊的莉比 */
-      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::before {
-        content: ''; left: -6px; top: 50%; transform: translateY(-50%);
-        width: 0; height: 0; text-shadow: none;
-        border-style: solid; border-width: 6px 7px 6px 0;
-        border-color: transparent rgba(255,255,255,.9) transparent transparent;
-      }
-      #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::after { content: none; }
+      /* 字條沿用上面的「魔法水晶卡」：白色外框＋半透明霧面＋星星點綴 */
+      /* 只在自己按 Enter 的地方換行，不自動折行（太長會由程式自動縮小字） */
+      body:not(.edit-mode-active) #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { white-space: pre; overflow: hidden; }
       #schedule-mascot-card [data-editable-field="scheduleMascotKaomoji"] { text-align: left; margin-top: .2rem; }
     }
     /* 🖼️ 電腦版／平板：週表吉祥物框不漂浮，固定成「方形」（手機版便籤不受影響） */
@@ -1638,8 +1642,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- 左側寬版主打頻道卡片 -->
-          <div class="lg:col-span-6 kawaii-card p-6 sm:p-8 shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-1 flex flex-col justify-between min-h-[260px] relative overflow-hidden group bg-gradient-to-br from-[#FF85A4] via-[#FFA8BE] to-[#FFD6E0] text-white border-white">
-            <img id="img-main-channel-banner" loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="主打頻道橫幅" class="hidden absolute inset-0 w-full h-full object-cover z-0 group-hover:scale-105 transition-transform duration-500">
+          <div id="main-stream-card" class="lg:col-span-6 kawaii-card p-6 sm:p-8 shadow-kawaii flex flex-col justify-between min-h-[260px] relative overflow-hidden group bg-gradient-to-br from-[#FF85A4] via-[#FFA8BE] to-[#FFD6E0] text-white border-white">
+            <img id="img-main-channel-banner" loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="主打頻道橫幅" class="hidden absolute inset-0 w-full h-full object-cover z-0">
             <div id="overlay-main-channel-banner" class="hidden absolute inset-0 bg-gradient-to-t from-cocoa/75 via-cocoa/25 to-transparent z-[1]"></div>
             <div id="fallback-main-channel-decor" class="absolute -right-8 -bottom-8 text-[130px] opacity-20 group-hover:scale-110 group-hover:rotate-6 transition-transform select-none z-0">
               🎀
@@ -1656,7 +1660,7 @@
 
             <div class="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-2">
               <div data-editable-field="mainStreamScheduleNote" class="text-xs sm:text-sm font-bold bg-black/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full" contenteditable="true" spellcheck="false">⏰ 每週六固定「無莉日」休息</div>
-              <a href="https://www.twitch.tv/yazawaribii" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1.5 font-black text-sm sm:text-base bg-white text-sakura-deep px-4 py-2 rounded-full shadow-md group-hover:translate-x-1 transition-transform">
+              <a id="main-stream-cta" href="https://www.twitch.tv/yazawaribii" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-1.5 font-black text-sm sm:text-base bg-white text-sakura-deep px-4 py-2 rounded-full shadow-md">
                 <span data-editable-field="mainStreamCta" contenteditable="true" spellcheck="false">前往頻道</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
               </a>
             </div>
@@ -4563,6 +4567,7 @@ const CUSTOM_SITE_CONFIG = {
       });
       updateContactMail();
       fitIntroText();
+      fitScheduleBubble();
     }
 
     // 手機／平板：自我介紹每一行如果超出白底寬度，就把整段字稍微縮小，讓每行都排在同一行不換行
@@ -4589,6 +4594,34 @@ const CUSTOM_SITE_CONFIG = {
     });
     window.addEventListener('load', fitIntroText);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitIntroText);
+
+    // 📱 手機版週表留言：只在自己按 Enter 的地方換行；某一行太長就把整段字縮小到放得下（不自動折行）
+    function fitScheduleBubble() {
+      const el = document.querySelector('#schedule-mascot-card [data-editable-field="scheduleMascotBubble"]');
+      if (!el) return;
+      el.style.fontSize = '';
+      if (isEditMode || window.innerWidth >= 640) return;
+      const cs = getComputedStyle(el);
+      const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const textW = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };   // 只量文字（最長那一行），不受星星裝飾影響
+      if (!(avail > 0) || textW() <= avail + 0.5) return;
+      let size = parseFloat(cs.fontSize) || 12.5;
+      size = Math.floor(size * (avail / textW()) * 2) / 2;   // 先按比例縮一次
+      el.style.fontSize = size + 'px';
+      while (textW() > avail + 0.5 && size > 8) {             // 還超出就再每次縮 0.5px
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+      }
+    }
+    let fitBubbleLastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === fitBubbleLastW) return;
+      fitBubbleLastW = window.innerWidth;
+      fitScheduleBubble();
+    });
+    window.addEventListener('load', fitScheduleBubble);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScheduleBubble);
+    if (document.fonts) document.fonts.addEventListener('loadingdone', fitScheduleBubble);
 
     function toggleEditMode() {
       isEditMode = !isEditMode;
@@ -8918,15 +8951,20 @@ const CUSTOM_SITE_CONFIG = {
     #side-channel-cards-container > .kawaii-card { box-shadow: 4px 4px 0 rgba(255, 241, 245, var(--bgo, 1)); }
     #block-channels .grid > .kawaii-card:hover { box-shadow: 6px 6px 0 rgba(255, 232, 239, var(--bgo, 1)); }
     #side-channel-cards-container > .kawaii-card:hover { box-shadow: 6px 6px 0 rgba(255, 236, 242, var(--bgo, 1)); }
-    /* 「前往頻道」按鈕、MAIN STREAM 小標：黑色陰影 → 粉色貼紙邊 */
-    #block-channels .grid > .kawaii-card a.shadow-md { box-shadow: 2px 2px 0 #FFE2EB; }
-    #block-channels [data-editable-field="mainStreamBadge"] { box-shadow: 2px 2px 0 #FFE2EB; }
+    /* 主打頻道大卡片：本身不能點，所以滑鼠靠近時不浮起、陰影和邊框都不變（只有「前往頻道」按鈕有動畫） */
+    #block-channels .grid > #main-stream-card:hover { transform: none; box-shadow: 4px 4px 0 rgba(255, 238, 243, var(--bgo, 1)); border-color: rgb(255 255 255 / var(--bo, 1)); }
+    /* 「前往頻道」按鈕、MAIN STREAM 小標：不做立體貼紙邊（扁平膠囊） */
+    #block-channels .grid > .kawaii-card a.shadow-md { box-shadow: 0 2px 10px rgba(214,69,112,.18); }
+    #block-channels .grid > .kawaii-card a.shadow-md:hover,
+    #block-channels .grid > .kawaii-card a.shadow-md:focus-visible,
+    #block-channels .grid > .kawaii-card a.shadow-md:active { box-shadow: 0 3px 12px rgba(232,90,127,.22); }
+    #block-channels [data-editable-field="mainStreamBadge"] { box-shadow: none; }
     /* 大標題：淡莓果色描邊影 */
     #block-channels [data-editable-field="mainStreamTitle"] { filter: drop-shadow(0 1px 2px rgba(214, 69, 112, .22)); }
     /* 右側小卡圖示方塊 */
     #side-channel-cards-container .sc-icon { box-shadow: 2px 2px 0 #FFF3F6; }
-    /* 底部社群膠囊（電腦版；手機版本來就沒有陰影） */
-    #social-pills-container > .subcard-item { box-shadow: 2px 2px 0 #FFF0F4; }
+    /* 底部社群膠囊：不做立體貼紙邊（扁平膠囊，電腦版／手機版都一樣） */
+    #social-pills-container > .subcard-item { box-shadow: none; }
     /* 離線中／開台時段小膠囊：黑底 → 淡粉色毛玻璃＋白字 */
     #block-channels #live-status,
     #block-channels [data-editable-field="mainStreamScheduleNote"] {
