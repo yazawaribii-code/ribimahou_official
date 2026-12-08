@@ -1445,6 +1445,44 @@
     /* 🎯 不要任何焦點框（瀏覽器的黑框、網站原本的粉色虛線都拿掉）；輸入框不受影響 */
     a:focus, a:focus-visible, button:focus, button:focus-visible, [tabindex]:focus, [tabindex]:focus-visible { outline: none !important; }
   </style>
+  <style id="sch-desktop-seam-css">
+    /* 🖥️ 電腦版週表：照參考圖，分隔線拉到圓形吉祥物的下緣（吉祥物稍微壓在分隔線上），拿掉中間多餘的粉色空白；小卡、吉祥物大小都不變 */
+    @media (min-width: 1024px) {
+      #block-schedule > .space-y-5 > div:first-child > .z-10 { z-index: 11; }   /* 吉祥物蓋在下半段上面 */
+      #block-schedule #schedule-grid { margin-top: -.45rem !important; }
+    }
+  </style>
+  <style id="about-tablet-css">
+    /* 📱 平板（640–1023px）：「關於莉比醬／莉息」排成跟電腦版一樣——左邊三視圖、右邊小檔案；小檔案裡文字在左、立繪在右 */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      /* 三視圖那欄寬一點（約 1.3：1），三視圖卡片對齊小檔案的上下正中間，不會全部空在底下 */
+      #block-sheet .grid.lg\:grid-cols-12, #xp-extra-slides .xp-slide { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important; gap: 1.25rem !important; align-items: center !important; }
+      #block-sheet .grid.lg\:grid-cols-12 > *, #xp-extra-slides .xp-slide > * { grid-column: auto !important; }
+      /* 小檔案：取消原本「文字放卡片正中間、立繪丟右下角」的平板排法，回到電腦版的兩欄 */
+      #notes-card, #xp-extra-slides .xp-notes { grid-template-columns: minmax(0, 1fr) var(--tab-chibi-col, 5.5rem) !important; column-gap: .5rem; padding: 1.25rem !important; }
+      #notes-card #notes-heading, #xp-extra-slides .xp-notes .xp-heading { grid-column: 1 / -1 !important; grid-row: 1; }
+      #notes-card #sheet-notes-container, #xp-extra-slides .xp-notes .xp-body { grid-column: 1 !important; grid-row: 2; }
+      #notes-card #chibi-wrap, #xp-extra-slides .xp-notes .xp-chibi { grid-column: 2 !important; grid-row: 2; align-self: end; justify-self: end; width: var(--tab-chibi-col, 5.5rem) !important; }
+      #notes-card:has(#chibi-wrap[data-side="left"]) { grid-template-columns: var(--tab-chibi-col, 5.5rem) minmax(0, 1fr) !important; }
+      #notes-card:has(#chibi-wrap[data-side="left"]) #sheet-notes-container { grid-column: 2 !important; }
+      #notes-card:has(#chibi-wrap[data-side="left"]) #chibi-wrap { grid-column: 1 !important; justify-self: start; }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      /* 莉息那頁：文字可以延伸到立繪那一欄，才不會一句話被拆成兩行；文字疊在立繪上面 */
+      #xp-extra-slides .xp-notes .xp-body { grid-column: 1 / -1 !important; position: relative; z-index: 2; }
+      #xp-extra-slides .xp-notes .xp-chibi, #notes-card #chibi-wrap { position: relative; z-index: 1; }
+      #notes-card #sheet-notes-container { position: relative; z-index: 2; }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      /* 沒有說明文字的那頁（例如「莉息蛋糕大家族」）：圖片是主角，撐滿整個寬度（跟原本一樣） */
+      body:not(.edit-mode-active) #xp-extra-slides .xp-slide.xp-no-notes > :first-child { grid-column: 1 / -1 !important; width: 100% !important; justify-self: stretch; }
+    }
+    /* 比較窄的平板（iPad mini 直式）：字小一號，兩欄才放得下 */
+    @media (min-width: 640px) and (max-width: 767px) {
+      #notes-card #sheet-notes-container, #xp-extra-slides .xp-notes .xp-body { font-size: 13px; }
+      #notes-card, #xp-extra-slides .xp-notes { --tab-chibi-col: 4.5rem; padding: 1rem !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura selection:text-white">
 
@@ -3066,7 +3104,8 @@ const CUSTOM_SITE_CONFIG = {
   "blockBorderOpacity": {
     "hashtags": 0,
     "profile": 0,
-    "collab": 0
+    "collab": 0,
+    "schedule": 0
   },
   "borderOpacity": 0,
   "texts": {
@@ -3103,7 +3142,7 @@ const CUSTOM_SITE_CONFIG = {
     "scheduleBadge": "",
     "scheduleTitle": "莉比醬本週行程",
     "scheduleTimezoneNote": "台灣時間UTC+8 • 週表可能在星期一才更新！",
-    "scheduleMascotBubble": "這週比較忙～～٩(*' ' *)✨\n最近天氣溫差大要好好照顧自己喔！",
+    "scheduleMascotBubble": "本週莉比醬比較忙～～٩(*' ' *)✨\n最近天氣溫差大要好好照顧自己喔！",
     "scheduleMascotKaomoji": "",
     "scheduleDisclaimer": "※ 行程若有臨時變動，以推特與DC公告為準喔！",
     "videosEyebrow": "FEATURED COVERS & CLIPS",
