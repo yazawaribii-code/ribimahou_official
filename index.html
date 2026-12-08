@@ -191,7 +191,7 @@
     /* 🐢→🐇 彈窗防卡頓：全螢幕毛玻璃（backdrop-blur）在背後有動畫時，每一幀都要把整個畫面重新模糊一次，
        打字、捲動就會卡。彈窗背景改成不模糊（深色遮罩還在），並在彈窗開著時暫停背後的 CSS 動畫。 */
     #announce-modal, #export-modal, #lightbox-modal, #img-adjust-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgba(90, 62, 70, .72) !important; }
-    body:has(#announce-modal:not(.hidden), #export-modal:not(.hidden), #img-adjust-modal:not(.hidden)) *:not(#announce-modal *, #export-modal *, #img-adjust-modal *) { animation-play-state: paused !important; }
+    html.modal-open * { animation-play-state: paused !important; }   /* 彈窗開著時暫停所有 CSS 動畫（用 JS 切換 class，不用 :has，手機才不會變慢） */
     /* 手機版週表／標籤：橫向滑動時隱藏卷軸 */
     #schedule-grid, #hashtags-container { scrollbar-width: none; }
     #schedule-grid::-webkit-scrollbar, #hashtags-container::-webkit-scrollbar { display: none; }
@@ -5425,7 +5425,7 @@ const CUSTOM_SITE_CONFIG = {
       vidMarquee.last = t;
       // 循環寬度只在需要時量一次（以前每一幀都讀 offsetLeft，會逼瀏覽器一直重算排版，手機上下滑動時就卡卡的）
       const active = !document.hidden && vidMarquee.visible
-        && !document.querySelector('#announce-modal:not(.hidden), #export-modal:not(.hidden), #img-adjust-modal:not(.hidden)');   // 彈窗開著時先停，不跟彈窗搶效能
+        && !document.documentElement.classList.contains('modal-open');   // 彈窗開著時先停，不跟彈窗搶效能
       if (active && !vidMarquee.loopW) {
         const first = c.querySelector('[data-video-card-id]:not(.vid-clone)');
         const firstClone = c.querySelector('.vid-clone');
@@ -9297,6 +9297,21 @@ document.addEventListener('input', e => {
         keep(c, t);
       }, 450);
     }, true);
+  })();
+  </script>
+
+  <script id="modal-open-flag">
+  /* 公告／匯出／圖片調整彈窗打開時，在 <html> 加上 modal-open，讓背景動畫先暫停 */
+  (function () {
+    var ids = ['announce-modal', 'export-modal', 'img-adjust-modal'];
+    var mods = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function sync() {
+      var open = mods.some(function (m) { return !m.classList.contains('hidden'); });
+      document.documentElement.classList.toggle('modal-open', open);
+    }
+    var mo = new MutationObserver(sync);
+    mods.forEach(function (m) { mo.observe(m, { attributes: true, attributeFilter: ['class'] }); });
+    sync();
   })();
   </script>
   <!-- ✨ 魔法少女發光漸顯：滑到哪個區塊，區塊就帶著粉色光芒和星星浮上來 -->
