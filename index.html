@@ -188,6 +188,10 @@
     body.edit-mode-active [data-editable-field]:empty::before { content: '（空白，點此輸入）'; opacity: .45; font-weight: 400; font-size: 11px; }
     /* 編輯模式：公告列可直接點擊編輯 */
     body.edit-mode-active #announce-bar > div { outline: 2px dashed rgba(232, 90, 127, .7); outline-offset: 3px; cursor: pointer; }
+    /* 🐢→🐇 彈窗防卡頓：全螢幕毛玻璃（backdrop-blur）在背後有動畫時，每一幀都要把整個畫面重新模糊一次，
+       打字、捲動就會卡。彈窗背景改成不模糊（深色遮罩還在），並在彈窗開著時暫停背後的 CSS 動畫。 */
+    #announce-modal, #export-modal, #lightbox-modal, #img-adjust-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgba(90, 62, 70, .72) !important; }
+    body:has(#announce-modal:not(.hidden), #export-modal:not(.hidden), #img-adjust-modal:not(.hidden)) *:not(#announce-modal *, #export-modal *, #img-adjust-modal *) { animation-play-state: paused !important; }
     /* 手機版週表／標籤：橫向滑動時隱藏卷軸 */
     #schedule-grid, #hashtags-container { scrollbar-width: none; }
     #schedule-grid::-webkit-scrollbar, #hashtags-container::-webkit-scrollbar { display: none; }
@@ -5420,7 +5424,8 @@ const CUSTOM_SITE_CONFIG = {
       const dt = vidMarquee.last ? Math.min(64, t - vidMarquee.last) : 0;
       vidMarquee.last = t;
       // 循環寬度只在需要時量一次（以前每一幀都讀 offsetLeft，會逼瀏覽器一直重算排版，手機上下滑動時就卡卡的）
-      const active = !document.hidden && vidMarquee.visible;
+      const active = !document.hidden && vidMarquee.visible
+        && !document.querySelector('#announce-modal:not(.hidden), #export-modal:not(.hidden), #img-adjust-modal:not(.hidden)');   // 彈窗開著時先停，不跟彈窗搶效能
       if (active && !vidMarquee.loopW) {
         const first = c.querySelector('[data-video-card-id]:not(.vid-clone)');
         const firstClone = c.querySelector('.vid-clone');
