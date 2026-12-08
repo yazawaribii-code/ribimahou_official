@@ -9330,9 +9330,15 @@ document.addEventListener('input', e => {
   <script id="magic-reveal-js">
   (function () {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) return;   // 減少動態或舊瀏覽器：直接正常顯示
+    // 手機／平板（窄螢幕或觸控為主）不做登場特效，區塊直接顯示，省效能
+    var mobile = window.matchMedia && (matchMedia('(max-width: 767px)').matches || matchMedia('(hover: none) and (pointer: coarse)').matches);
+    if (reduce || mobile || !('IntersectionObserver' in window)) return;   // 減少動態、手機、舊瀏覽器：直接正常顯示
     var root = document.documentElement;
     root.classList.add('rv-on');
+
+    // 第一個區塊（個人檔案）不做登場效果，直接出現
+    var firstBlock = Array.prototype.find.call(document.querySelectorAll('.modular-block'), function (s) { return s.offsetParent !== null; });
+    if (firstBlock) firstBlock.classList.add('rv-done');
 
     var STARS = ['♡', '✦', '♥', '✧', '♡'];
     var COLORS = ['#FF8FB8', '#FFB3CF', '#F7A1C4', '#FFC4DA', '#FF9EC0'];
