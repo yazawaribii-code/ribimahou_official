@@ -9298,4 +9298,119 @@ document.addEventListener('input', e => {
       }, 450);
     }, true);
   })();
-  </script></body></html>
+  </script>
+  <!-- ✨ 魔法少女發光漸顯：滑到哪個區塊，區塊就帶著粉色光芒和星星浮上來 -->
+  <style id="magic-reveal-css">
+    /* 只有 JS 確定能跑時（html.rv-on）才先藏起來；編輯模式一律顯示，不影響編輯 */
+    html.rv-on body:not(.edit-mode-active) .modular-block:not(.rv-in):not(.rv-done) { opacity: 0; }
+    /* 可愛登場：慢慢浮上來，最後像果凍一樣「啵～」輕輕彈一下 */
+    .modular-block.rv-in { animation: rvRise 1.25s ease-out var(--rv-delay, 0s) both; }
+    @keyframes rvRise {
+      0%   { opacity: 0; transform: translateY(30px) scale(.97); }
+      45%  { opacity: 1; transform: translateY(-5px) scale(1.008, .995); }
+      65%  { transform: translateY(2px) scale(.997, 1.004); }
+      82%  { transform: translateY(-1px) scale(1); }
+      100% { opacity: 1; transform: none; }
+    }
+    /* 不用光：粉色愛心和星星在原地輕輕亮一下再淡掉（不飄、不晃） */
+    .rv-glow { display: none; }
+    .rv-star {
+      position: absolute; pointer-events: none; z-index: 31; line-height: 1;
+      color: var(--c, #FF8FB8); font-size: var(--s, 16px);
+      text-shadow: 0 0 2px #fff, 0 1px 0 #fff, 0 0 6px rgba(255, 255, 255, .9);
+      animation: rvTwinkle 1.4s ease-in-out var(--d, 0s) both;
+    }
+    @keyframes rvTwinkle {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+      35%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      65%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+    }
+  </style>
+  <script id="magic-reveal-js">
+  (function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;   // 減少動態或舊瀏覽器：直接正常顯示
+    var root = document.documentElement;
+    root.classList.add('rv-on');
+
+    var STARS = ['♡', '✦', '♥', '✧', '♡'];
+    var COLORS = ['#FF8FB8', '#FFB3CF', '#F7A1C4', '#FFC4DA', '#FF9EC0'];
+    var queue = [], flushTimer = 0;
+
+    function finish(sec) {
+      if (sec.classList.contains('rv-done')) return;
+      sec.classList.add('rv-done');
+      sec.classList.remove('rv-in');
+      sec.style.removeProperty('--rv-delay');
+      sec.querySelectorAll(':scope > .rv-fx').forEach(function (el) { el.remove(); });
+    }
+
+    function play(sec, delay) {
+      if (document.body.classList.contains('edit-mode-active')) { finish(sec); return; }
+      sec.style.setProperty('--rv-delay', delay + 's');
+      var glow = document.createElement('div');
+      glow.className = 'rv-glow rv-fx';
+      glow.setAttribute('aria-hidden', 'true');
+      sec.appendChild(glow);
+      for (var i = 0; i < STARS.length; i++) {
+        var s = document.createElement('span');
+        s.className = 'rv-star rv-fx';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = STARS[i];
+        s.style.setProperty('--c', COLORS[i]);
+        s.style.left = (6 + Math.random() * 88) + '%';
+        s.style.top = (8 + Math.random() * 84) + '%';
+        s.style.setProperty('--s', (13 + Math.random() * 10).toFixed(0) + 'px');
+        s.style.setProperty('--d', (delay + .25 + Math.random() * .7).toFixed(2) + 's');
+        sec.appendChild(s);
+      }
+      sec.classList.add('rv-in');
+      sec.addEventListener('animationend', function onEnd(e) {
+        if (e.target !== sec || e.animationName !== 'rvRise') return;
+        sec.removeEventListener('animationend', onEnd);
+        setTimeout(function () { finish(sec); }, 1300);   // 等愛心星星閃完再收
+      });
+      setTimeout(function () { finish(sec); }, (delay + 3.5) * 1000);   // 保險：動畫被暫停也一定會顯示
+    }
+
+    // 同時進入畫面的區塊（例如第一屏）依序登場，一個接一個
+    function flush() {
+      flushTimer = 0;
+      queue.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+      queue.forEach(function (sec, i) { play(sec, i * .14); });
+      queue = [];
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        queue.push(en.target);
+      });
+      if (queue.length && !flushTimer) flushTimer = setTimeout(flush, 30);
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+
+    function start() {
+      document.querySelectorAll('.modular-block').forEach(function (sec) {
+        if (!sec.classList.contains('rv-done')) io.observe(sec);
+      });
+    }
+
+    // 進入編輯模式時，全部區塊立刻顯示
+    new MutationObserver(function () {
+      if (document.body.classList.contains('edit-mode-active')) {
+        document.querySelectorAll('.modular-block:not(.rv-done)').forEach(function (sec) { io.unobserve(sec); finish(sec); });
+      }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+    // 等魔法棒開場動畫開始淡出，再讓第一屏的區塊登場
+    var t0 = Date.now();
+    (function waitLoader() {
+      var L = document.getElementById('magic-loader');
+      if (!L || L.classList.contains('ml-out') || Date.now() - t0 > 7000) start();
+      else setTimeout(waitLoader, 80);
+    })();
+  })();
+  </script>
+</body></html>
