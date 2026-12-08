@@ -1402,6 +1402,49 @@
       #block-schedule #schedule-mascot-card .sch-mascot-clip > .img-edit-btn { top: auto; bottom: 1rem; right: 50%; transform: translateX(50%); }
     }
   </style>
+  <style id="sch-desktop-tablet-css">
+    /* 🖥️ 電腦版／平板：粉色卡片分成上下兩段——上面粉色漸層標題區，下面一整片單色粉放 7 天小卡 */
+    @media (min-width: 640px) {
+      #block-schedule #schedule-grid { margin: 1.75rem -2rem -2rem !important; padding: 1.75rem 2rem 2rem !important;
+        background: rgba(255, 201, 215, .42); }   /* 下半段：半透明粉（#FFC9D7），看得到後面的飄浮物 */
+      /* 上半段的粉色漸層只鋪到分隔線為止（高度由下面的小程式量好），下半段才能真的透出背景 */
+      #block-schedule > .space-y-5 > div:first-child { background-repeat: no-repeat; background-size: 100% var(--sch-top, 100%); }
+      #block-schedule [data-editable-field="scheduleTitle"] { white-space: nowrap; }   /* 標題不要被擠成兩行 */
+      #block-schedule > .space-y-5 > div:first-child { background-clip: padding-box; border-color: transparent !important; }   /* 外圍那圈邊不要露出粉色細線 */
+      /* 換圖／裁切按鈕：放在圖片下方中間，圓形也不會切到 */
+      #block-schedule #schedule-mascot-card .sch-mascot-clip > .img-edit-btn { top: auto; bottom: .6rem; right: 50%; transform: translateX(50%); }
+    }
+    /* 📱 平板（640–1023px）：標題一整行在上面；下面是「圓形圖案＋留言」橫排，像放大版的手機排法，留言就不會被擠到亂換行 */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #block-schedule > .space-y-5 > div:first-child > .z-10 { flex-direction: column !important; align-items: stretch !important; gap: 1.1rem !important; }
+      #block-schedule #schedule-mascot-card { display: flex !important; flex-direction: row; align-items: center; gap: 1.25rem; width: 100% !important; min-height: 0 !important;
+        aspect-ratio: auto !important; margin: 0 !important; padding: 0 !important; align-self: stretch !important; animation: none !important; transform: none !important;
+        background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important;
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+      #block-schedule #schedule-mascot-card .sch-mascot-clip { position: relative !important; inset: auto !important; order: 1; flex: 0 0 auto;
+        width: 6.5rem !important; height: 6.5rem !important; aspect-ratio: 1 / 1; border-radius: 50% !important;
+        border: 4px solid #FFD6E5; box-shadow: 0 0 0 1.5px rgba(255,255,255,.75); }
+      #block-schedule #schedule-mascot-card .sch-mascot-caption { position: relative !important; order: 2; flex: 1 1 auto; min-width: 0;
+        left: auto !important; right: auto !important; bottom: auto !important; transform: none !important; width: auto !important; max-width: none !important;
+        display: flex; flex-direction: column; align-items: flex-start; }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"] { position: relative; text-align: left; white-space: pre-line;
+        font-size: .98rem; line-height: 1.65; padding: .85rem 1.25rem; border-radius: 4px; color: #fff;
+        background: linear-gradient(135deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.12) 100%);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1.5px solid rgba(255,255,255,.75);
+        box-shadow: 0 0 16px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6); overflow: visible; }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::before { content: '✦'; position: absolute; left: -8px; top: -12px;
+        font-size: 20px; line-height: 1; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.95), 0 0 14px rgba(255,182,214,.9); }
+      #block-schedule #schedule-mascot-card [data-editable-field="scheduleMascotBubble"]::after { content: '✧'; position: absolute; right: -6px; bottom: -10px; top: auto; left: auto;
+        width: auto; height: auto; margin: 0; background: none; transform: none; font-size: 14px; line-height: 1; color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.9); }
+      /* 7 天小卡：每排 4 張、第二排 3 張置中，不會留一個空格 */
+      #block-schedule #schedule-grid { display: flex !important; flex-wrap: wrap; justify-content: center; gap: .75rem !important; }
+      #block-schedule #schedule-grid > * { flex: 0 0 calc((100% - 2.25rem) / 4); min-width: 0; }
+    }
+  </style>
+  <style id="focus-ring-css">
+    /* 🎯 不要任何焦點框（瀏覽器的黑框、網站原本的粉色虛線都拿掉）；輸入框不受影響 */
+    a:focus, a:focus-visible, button:focus, button:focus-visible, [tabindex]:focus, [tabindex]:focus-visible { outline: none !important; }
+  </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura selection:text-white">
 
@@ -1529,7 +1572,7 @@
   <div id="hdr-spacer" aria-hidden="true"></div>
   <header id="site-header" class="relative z-20 pt-5 pb-2 px-4">
     <nav class="max-w-6xl mx-auto px-1 sm:px-2 py-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-3 group" draggable="false">
         <!-- LOGO 區：在 SITE_IMAGES.logo 填網址，或在 ?edit 編輯模式對 LOGO 按「換圖」；載入前只會保留空位，不顯示任何替代圖示 -->
         <div id="logo-wrap" class="relative shrink-0 flex items-center" oncontextmenu="return false;">
           <img id="img-logo" alt="網站 LOGO" decoding="async" draggable="false" oncontextmenu="return false;" ondragstart="return false;" class="hidden object-contain">
@@ -9129,6 +9172,45 @@ document.addEventListener('input', e => {
       bar.addEventListener('pointermove', e => { if (drag) seek(e.clientX); });
       const end = () => { if (!drag) return; drag = false; grid.style.scrollSnapType = ''; };
       bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+      measure();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+  })();
+  </script>
+  <script id="click-blur-js">
+  // 🎯 用滑鼠／手指點完連結或按鈕後，就取消它的「選中」狀態
+  //    （不然之後按方向鍵、空白鍵捲頁時，瀏覽器會在剛剛點過的東西外面畫一圈框，例如左上角的 LOGO）
+  //    只處理「滑鼠／觸控」的點擊；用鍵盤操作的人，焦點完全不受影響
+  // 🚫 整個網頁的連結、圖片、文字都不能拖曳：拖曳時不會再跑出網址、藏起來的「換圖／裁切」字樣等提示
+  //    （例外：編輯模式下正在打字的欄位、輸入框；「把檔案拖進來上傳」是從電腦拖進來的，不受影響）
+  document.addEventListener('dragstart', function (e) {
+    const t = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+    if (t && t.closest && t.closest('input, textarea, [contenteditable="true"]') && document.body.classList.contains('edit-mode-active')) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (!e.detail) return;   // detail = 0 代表是鍵盤觸發的點擊
+    const el = e.target.closest && e.target.closest('a, button');
+    if (!el || el.isContentEditable || document.body.classList.contains('edit-mode-active')) return;
+    setTimeout(function () { if (document.activeElement === el) el.blur(); }, 0);
+  });
+  </script>
+  <script id="sch-top-size-js">
+  // 🖥️ 量出週表「上半段」的高度，讓粉色漸層只鋪到分隔線（電腦版／平板）；尺寸改變時才重新量，很輕量
+  (function () {
+    function setup() {
+      const grid = document.getElementById('schedule-grid');
+      const card = grid && grid.closest('#block-schedule > .space-y-5 > div');
+      if (!card) return;
+      function measure() {
+        if (window.innerWidth < 640) { card.style.removeProperty('--sch-top'); return; }
+        const top = grid.getBoundingClientRect().top - card.getBoundingClientRect().top;
+        card.style.setProperty('--sch-top', Math.max(0, Math.round(top)) + 'px');
+      }
+      if ('ResizeObserver' in window) { const ro = new ResizeObserver(measure); ro.observe(card); ro.observe(grid); }
+      window.addEventListener('resize', measure, { passive: true });
+      window.addEventListener('load', measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
       measure();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
