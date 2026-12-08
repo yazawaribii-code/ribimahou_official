@@ -9262,4 +9262,31 @@ document.addEventListener('input', e => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
   })();
   </script>
-</body></html>
+  <script id="xp-stable-height-js">
+  // 📌 「關於莉比醬／莉息…」換頁時，畫面不要亂跳：
+  //   各頁高度不一樣（平板差最多 150px），換頁瞬間區塊忽高忽矮，iPad 的 Safari 會把畫面帶到別的地方。
+  //   做法：換頁的那一下先把區塊高度撐住，等換頁動畫結束再慢慢放開，而且每一步都把區塊對齊回原本在畫面上的位置。
+  //   （放開後區塊就是新那頁自己的高度，不會多出空白）
+  (function () {
+    const card = () => document.querySelector('#block-sheet .kawaii-card');
+    let timer = 0;
+    function keep(c, top0) {
+      const moved = c.getBoundingClientRect().top - top0;
+      if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+    }
+    document.addEventListener('click', function (e) {
+      const b = e.target.closest && e.target.closest('#block-sheet [data-xp-act="prev"], #block-sheet [data-xp-act="next"], #block-sheet [data-xp-go]');
+      const c = card();
+      if (!b || !c) return;
+      const top0 = c.getBoundingClientRect().top;
+      c.style.minHeight = c.offsetHeight + 'px';                 // ① 換頁瞬間高度不變
+      requestAnimationFrame(function () { keep(c, top0); });
+      clearTimeout(timer);
+      timer = setTimeout(function () {                           // ② 換頁動畫（約 0.4 秒）結束後放開
+        const t = c.getBoundingClientRect().top;
+        c.style.minHeight = '';
+        keep(c, t);
+      }, 450);
+    }, true);
+  })();
+  </script></body></html>
