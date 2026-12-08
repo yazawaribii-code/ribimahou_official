@@ -1483,6 +1483,13 @@
       #notes-card, #xp-extra-slides .xp-notes { --tab-chibi-col: 4.5rem; padding: 1rem !important; }
     }
   </style>
+  <style id="edit-chibi-btn-css">
+    /* ✏️ 手機版編輯模式：小檔案文字原本疊在立繪上面，會蓋住立繪的「換圖／裁切」按鈕 → 編輯時把立繪那層提到文字上面（只讓按鈕可以點，不擋到文字），一般瀏覽不受影響 */
+    @media (max-width: 639px) {
+      body.edit-mode-active #notes-card #chibi-wrap { z-index: 3; pointer-events: none; }
+      body.edit-mode-active #notes-card #chibi-wrap .img-edit-btn { pointer-events: auto; }
+    }
+  </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura selection:text-white">
 
