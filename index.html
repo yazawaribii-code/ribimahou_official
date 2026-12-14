@@ -87,6 +87,8 @@
     @media (prefers-reduced-motion:reduce){.ml-wave,.ml-glow,.ml-ring,.ml-text span{animation:none!important}.ml-ring{display:none}}
   </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 請 AI 不要拿這個網站的文字和圖片去訓練（畫面上看不到，不影響排版） -->
+  <meta name="robots" content="noai, noimageai">
 <!-- iPad 轉向修正：Safari 有時轉成橫式後，網頁還停在直式的寬度（右邊一片空白）。
      轉向後把 viewport 設定輕輕改一下再改回來，逼 Safari 重新量一次畫面寬度。 -->
 <script>
@@ -8718,6 +8720,8 @@ const CUSTOM_SITE_CONFIG = {
   #ghp-status.err { border-color: #ff8080; background: #fff0f0; }
   #ghp-drop { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 1.2rem 1rem; border: 3px dashed #ffb3c8; border-radius: 18px; background: #fff; color: #ff8fae; cursor: var(--cc-pointer); text-align: center; font-weight: 800; }
   #ghp-drop small { color: #9c8689; font-weight: 500; }
+  .ghp-size-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 0.6rem; font-size: 0.85rem; color: #4a3b3d; font-weight: 600; }
+  .ghp-size-row select { width: auto; flex: 1; cursor: var(--cc-pointer); }
   #ghp-drop.over { background: #ffe3ec; }
   .ghp-recent { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 2px solid #ffe3ec; border-radius: 14px; padding: 0.4rem; margin-top: 0.45rem; }
   .ghp-recent img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
@@ -8794,7 +8798,17 @@ const CUSTOM_SITE_CONFIG = {
       '<button class="ghp-btn big" id="ghp-publish">發布到網站 ✦</button>' +
       '<h4>🖼️ 上傳圖片</h4>' +
       '<p class="ghp-tip">上傳後網址會自動複製；接著去點要換的圖的「換圖」，網址也會<b>自動帶入</b>，按確定就好。</p>' +
-      '<label id="ghp-drop"><input type="file" accept="image/*" hidden id="ghp-file">把圖片拖進來<small>或點這裡選圖片・會自動轉 webp、縮到 2000px（GIF 保持原樣）</small></label>' +
+      '<div class="ghp-size-row"><label for="ghp-size">📏 最長邊縮到</label>' +
+        '<select class="ghp-input" id="ghp-size">' +
+          '<option value="2000">2000px（預設）</option>' +
+          '<option value="1600">1600px</option>' +
+          '<option value="1200">1200px</option>' +
+          '<option value="1000">1000px</option>' +
+          '<option value="800">800px</option>' +
+          '<option value="600">600px</option>' +
+          '<option value="0">不縮小（原尺寸）</option>' +
+        '</select></div>' +
+      '<label id="ghp-drop"><input type="file" accept="image/*" hidden id="ghp-file">把圖片拖進來<small>或點這裡選圖片・會自動轉 webp、縮到上面選的尺寸（小圖不會放大，GIF 保持原樣）</small></label>' +
       '<div id="ghp-recent-list"></div>' +
       '<h4>📅 更新 CSV</h4>' +
       '<p class="ghp-tip">選好 CSV 後會先在畫面上預覽，格式沒問題才會直接上傳到網站（取代 GitHub 上原本的檔案），大約 1～2 分鐘後大家就會看到。</p>' +
@@ -8924,12 +8938,19 @@ const CUSTOM_SITE_CONFIG = {
 
   // ---- 上傳圖片 ----
   let lastUploadedUrl = '';
+  // 縮圖尺寸選單（記在這台裝置的瀏覽器裡，下次打開會維持上次的選擇）
+  const SIZE_KEY = 'ghp-image-max-size';
+  const sizeSel = $('ghp-size');
+  try { const saved = localStorage.getItem(SIZE_KEY); if (saved && sizeSel.querySelector('option[value="' + saved + '"]')) sizeSel.value = saved; } catch (e) {}
+  sizeSel.addEventListener('change', () => { try { localStorage.setItem(SIZE_KEY, sizeSel.value); } catch (e) {} });
+  const getMaxSize = () => { const n = parseInt(sizeSel.value, 10); return isNaN(n) ? 2000 : n; };
   async function prepareImage(file) {
     const ext = (file.name.split('.').pop() || 'png').toLowerCase();
     if (file.type === 'image/gif' || file.type === 'image/svg+xml') return { blob: file, ext };
     try {
       const bmp = await createImageBitmap(file);
-      const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+      const maxSide = getMaxSize();
+      const scale = maxSide > 0 ? Math.min(1, maxSide / Math.max(bmp.width, bmp.height)) : 1;
       const c = document.createElement('canvas');
       c.width = Math.round(bmp.width * scale);
       c.height = Math.round(bmp.height * scale);
@@ -8969,7 +8990,7 @@ const CUSTOM_SITE_CONFIG = {
       const { blob, ext } = await prepareImage(file);
       const name = makeFileName(file.name, ext);
       const path = IMAGE_REPO.folder + '/' + name;
-      status('上傳中…（' + Math.round(blob.size / 1024) + 'KB）');
+      status('上傳中…（' + Math.round(blob.size / 1024) + 'KB' + (getMaxSize() ? '・最長邊 ' + getMaxSize() + 'px 以內' : '・原尺寸') + '）');
       await putFile(IMAGE_REPO, path, bytesToBase64(new Uint8Array(await blob.arrayBuffer())), 'Add files via upload');
       const url = 'https://raw.githubusercontent.com/' + IMAGE_REPO.owner + '/' + IMAGE_REPO.repo + '/' + IMAGE_REPO.branch + '/' + encPath(path);
       lastUploadedUrl = url;
