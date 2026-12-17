@@ -1694,14 +1694,13 @@
         <button type="button" class="et-btn" data-et-menu="more" aria-expanded="false" aria-controls="et-more"><span>⚙️</span>更多</button>
         <div class="et-pop" id="et-more">
           <button id="btn-restore-deleted" type="button">
-          <i class="fa-solid fa-trash-can-arrow-up"></i> 還原已刪除小卡片
+          ♻️ 還原已刪除小卡片
         </button>
           <button id="btn-reset-layout" type="button">
-          <i class="fa-solid fa-rotate-left"></i> 重設預設全部
+          ↩️ 重設預設全部
         </button>
-          <button id="btn-export-layout" type="button">
-          <i class="fa-solid fa-code"></i> 匯出完整設定碼
-        </button>
+          <button id="btn-download-direct" type="button">⬇️ 下載完整 HTML</button>
+          <button id="btn-export-layout" type="button">📋 複製設定碼</button>
         </div>
       </div>
       <span class="et-space"></span>
@@ -3246,19 +3245,19 @@ const CUSTOM_SITE_CONFIG = {
   "magicCircleOn": false,
   "particlesOn": false,
   "pageBg": {
-    "image": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/_2000B_Desktop-20261217-234618.webp",
-    "tabletImage": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/bg-_2000B2_Mobile-20261217-235800.webp",
-    "mobileImage": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/bg-_2000B2_Mobile-20261217-235800.webp",
+    "image": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/bg--3-20261218-015156.webp",
+    "tabletImage": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/bg--2-20261218-014825.webp",
+    "mobileImage": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/bg--2-20261218-014825.webp",
     "view": {
       "tablet": {
         "zoom": 100,
         "x": 0,
-        "y": 63
+        "y": 29
       },
       "desktop": {
-        "zoom": 108,
+        "zoom": 100,
         "x": 50,
-        "y": 19
+        "y": 50
       },
       "mobile": {
         "zoom": 100,
@@ -6743,6 +6742,7 @@ const CUSTOM_SITE_CONFIG = {
       document.getElementById('toggle-edit-btn').addEventListener('click', toggleEditMode);
       document.getElementById('btn-restore-deleted').addEventListener('click', restoreDeletedSubcards);
       document.getElementById('btn-reset-layout').addEventListener('click', resetAllDefaults);
+      document.getElementById('btn-download-direct').addEventListener('click', downloadFullHtml);
       document.getElementById('btn-export-layout').addEventListener('click', openExportModal);
       document.getElementById('btn-circle-toggle').addEventListener('click', toggleMagicCircle);
       document.getElementById('btn-particles-toggle').addEventListener('click', toggleParticles);
@@ -9770,19 +9770,23 @@ document.addEventListener('input', e => {
   <style id="mobile-text-css">
     /* 📱 手機版文字光暈：不加底框，只讓文字自己發光。在 ?edit「🌄 設定背景」調整（只在手機版、有背景圖時作用） */
     @media (max-width: 639px) {
-      /* 用整組的 drop-shadow：光暈一定在整組文字的最底下，不會蓋到隔壁的字 */
-      html.page-mtext { --halo-c: rgba(255, 253, 254, var(--mtext));
-        --halo: drop-shadow(0 0 1px var(--halo-c)) drop-shadow(0 0 2px var(--halo-c)) drop-shadow(0 0 3px var(--halo-c)) drop-shadow(0 0 5px var(--halo-c)) drop-shadow(0 0 8px var(--halo-c)) drop-shadow(0 0 12px var(--halo-c)); }
+      html.page-mtext { --halo-c: rgba(255, 253, 254, var(--mtext)); --halo-d: rgba(255, 253, 254, calc(var(--mtext) * 1.4));
+        --halo: drop-shadow(0 0 1px var(--halo-d)) drop-shadow(0 0 3px var(--halo-d)) drop-shadow(0 0 7px var(--halo-d)) drop-shadow(0 0 12px var(--halo-c));
+        --halo-t: 0 0 1px var(--halo-d), 0 0 2px var(--halo-d), 0 0 4px var(--halo-d), 0 0 4px var(--halo-d), 0 0 8px var(--halo-d), 0 0 8px var(--halo-c), 0 0 14px var(--halo-c), 0 0 20px var(--halo-c); }
+      /* 上下緊貼的兩行標題：用整組的 drop-shadow，光暈才不會蓋到隔壁的字。
+         ⚠️ drop-shadow 很吃手機效能，只能用在這三個小標題，不要加到大範圍的區塊（滑動會卡） */
       html.page-mtext #block-profile.bg-clear .pf-title,
-      html.page-mtext body:not(.edit-mode-active) #block-profile .speech-bubble,
       html.page-mtext #block-channels > .space-y-5 > div:first-child > div,
+      html.page-mtext #block-collab.bg-clear > .kawaii-card > div:first-child { filter: var(--halo); }
+      html.page-mtext #block-profile.bg-clear .pf-title * { text-shadow: none !important; }
+      /* 只有一行的字：用便宜很多的 text-shadow */
+      html.page-mtext body:not(.edit-mode-active) #block-profile .intro-toggle,
       html.page-mtext #social-pills-container > .subcard-item > a,
       html.page-mtext #block-schedule [data-editable-field="scheduleDisclaimer"],
-      html.page-mtext #block-collab.bg-clear > .kawaii-card > div:first-child,
       html.page-mtext #block-collab.bg-clear .msb-latest-head,
-      html.page-mtext #block-collab.bg-clear .msb-latest-body { filter: var(--halo); }
-      html.page-mtext #block-profile.bg-clear .pf-title *,
-      html.page-mtext body:not(.edit-mode-active) #block-profile .speech-bubble * { text-shadow: none !important; }
+      html.page-mtext #block-collab.bg-clear .msb-latest .ms-state { text-shadow: var(--halo-t) !important; }
+      /* 最新莉程碑的小卡片：不用光暈，白底調實一點就清楚 */
+      html.page-mtext #block-collab.bg-clear .msb-latest .ms-item:not(.is-big) { background: rgba(255, 248, 251, .78); }
       /* 小資訊卡：字小又靠得近，用貼著字的細光暈 */
       html.page-mtext #block-profile.bg-clear #profile-mini-cards-container [data-item-field] { text-shadow: 0 0 1px #fff, 0 0 2px var(--halo-c), 0 0 3px var(--halo-c); }
       html.page-mtext #block-profile.bg-clear .pf-title p, html.page-mtext #block-profile.bg-clear .pf-title p * { color: #E85A7F; }   /* 淺粉字疊在粉色圖上會看不清，換成同色系深一點的粉 */
