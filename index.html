@@ -1776,12 +1776,12 @@
     
 
   <section id="block-profile" class="modular-block" data-block-id="profile" data-block-name="個人檔案＋大頭貼展示">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：個人檔案</span>
         <button type="button" data-move-block="profile" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="profile" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="profile" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="kawaii-card p-6 sm:p-10 shadow-kawaii relative overflow-hidden">
         <!-- 背景旋轉魔法陣 -->
@@ -1822,11 +1822,6 @@
             <div id="profile-mini-cards-container" class="grid grid-cols-4 gap-1.5 sm:gap-3 max-lg:order-5">
         <div class="subcard-item bg-sakura-light/80 border border-sakura/50 rounded-2xl p-3 text-center">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-debut" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-debut" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="mini-debut" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-debut" data-item-field="label">🎂 出道紀念日</div>
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-debut" data-item-field="value">2023.11.08</div>
@@ -1834,11 +1829,6 @@
       
         <div class="subcard-item bg-sakura-light/80 border border-sakura/50 rounded-2xl p-3 text-center">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-fans" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-fans" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="mini-fans" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-fans" data-item-field="label">💖 專屬粉絲名</div>
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-fans" data-item-field="value">莉息</div>
@@ -1846,11 +1836,6 @@
       
         <div class="subcard-item bg-sakura-light/80 border border-sakura/50 rounded-2xl p-3 text-center">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-rest" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-rest" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="mini-rest" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-rest" data-item-field="label">💤 固定休息日</div>
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-rest" data-item-field="value">每週六 無莉日</div>
@@ -1858,11 +1843,6 @@
       
         <div class="subcard-item bg-sakura-light/80 border border-sakura/50 rounded-2xl p-3 text-center">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-comm" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="profileMiniCards" data-item-id="mini-comm" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="mini-comm" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-comm" data-item-field="label">🎨 繪師委託</div>
           <div contenteditable="true" spellcheck="false" data-item-list="profileMiniCards" data-item-id="mini-comm" data-item-field="value">2027.01 排單</div>
@@ -1888,12 +1868,12 @@
         </div>
       </div>
     </section><section id="block-channels" class="modular-block" data-block-id="channels" data-block-name="主要頻道與社群傳送門">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：主要頻道</span>
         <button type="button" data-move-block="channels" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="channels" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="channels" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-2 px-1">
@@ -1936,11 +1916,6 @@
           <div id="side-channel-cards-container" class="lg:col-span-6 flex flex-col justify-between gap-3.5">
         <div class="subcard-item kawaii-card p-3.5 sm:p-4 shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-0.5 flex items-center justify-between gap-4 group">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-youtube" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-youtube" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="ch-youtube" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 w-full">
             <div class="flex items-center gap-4">
@@ -1961,11 +1936,6 @@
       
         <div class="subcard-item kawaii-card p-3.5 sm:p-4 shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-0.5 flex items-center justify-between gap-4 group">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-commission" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-commission" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="ch-commission" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="#block-sheet" class="flex items-center justify-between gap-4 w-full">
             <div class="flex items-center gap-4">
@@ -1986,11 +1956,6 @@
       
         <div class="subcard-item kawaii-card p-3.5 sm:p-4 shadow-kawaii hover:shadow-kawaii-hover hover:-translate-y-0.5 flex items-center justify-between gap-4 group">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-goods" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sideChannels" data-item-id="ch-goods" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="ch-goods" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="#block-hashtags" class="flex items-center justify-between gap-4 w-full">
             <div class="flex items-center gap-4">
@@ -2015,11 +1980,6 @@
         <div id="social-pills-container" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-x" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-x" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-x" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-brands fa-x-twitter text-sakura-deep"></i>
@@ -2029,11 +1989,6 @@
       
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-ig" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-ig" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-ig" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-brands fa-instagram text-sakura-deep"></i>
@@ -2043,11 +1998,6 @@
       
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-pixiv" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-pixiv" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-pixiv" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://www.pixiv.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-solid fa-paintbrush text-sakura-deep"></i>
@@ -2057,11 +2007,6 @@
       
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-clusters" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-clusters" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-clusters" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://cluster.mu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-solid fa-sparkles text-sakura-deep"></i>
@@ -2071,11 +2016,6 @@
       
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-gank" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-gank" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-gank" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://www.ganknow.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-solid fa-wand-sparkles text-sakura-deep"></i>
@@ -2085,11 +2025,6 @@
       
         <div class="subcard-item inline-flex items-center bg-white hover:bg-sakura hover:text-white text-cocoa border-2 border-sakura/60 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-pill transition">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-dc" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="socialPills" data-item-id="soc-dc" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="soc-dc" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
             <i class="fa-brands fa-discord text-sakura-deep"></i>
@@ -2098,17 +2033,17 @@
         </div>
       </div>
         <div id="social-scrollbar" class="tag-scrollbar" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.4 7 .8-5.2 4.7 1.5 6.9L12 17l-6.2 3.6 1.5-6.9L2.1 9l7-.8z" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
-        <div class="social-add-wrap">
+        <template data-edit-only><div class="social-add-wrap">
           <button type="button" data-social-add="1" class="bg-white text-sakura-deep border border-sakura text-xs font-black px-4 py-2.5 rounded-full shadow-sm hover:opacity-90 transition cursor-pointer">➕ 新增連結</button>
-        </div>
+        </div></template>
       </div>
     </section><section id="block-sheet" class="modular-block" data-block-id="sheet" data-block-name="角色設定＆三視圖">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：三視圖設定</span>
         <button type="button" data-move-block="sheet" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="sheet" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="sheet" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="kawaii-card p-6 sm:p-8 shadow-kawaii">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
@@ -2144,11 +2079,6 @@
             <div id="sheet-notes-container" class="col-start-1 row-start-2 min-w-0 space-y-3 text-xs sm:text-sm text-cocoa leading-relaxed">
         <div class="subcard-item p-3 rounded-xl bg-sakura-light/60 border border-sakura/40">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-hair" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-hair" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="note-hair" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-hair" data-item-field="title">🎀 髮型與魔法星飾</div>
           <p contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-hair" data-item-field="desc">櫻花粉雙馬尾搭配金色魔法星飾與草莓髮夾，動作時會跟著輕輕搖晃喔！</p>
@@ -2156,11 +2086,6 @@
       
         <div class="subcard-item p-3 rounded-xl bg-sakura-light/60 border border-sakura/40">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-outfit" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-outfit" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="note-outfit" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-outfit" data-item-field="title">👗 魔法服裝細節</div>
           <p contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-outfit" data-item-field="desc">以粉嫩草莓、蕾絲荷葉邊與蝴蝶結為核心元素，兼具可愛與元氣魔法感。</p>
@@ -2168,11 +2093,6 @@
       
         <div class="subcard-item p-3 rounded-xl bg-sakura-light/60 border border-sakura/40">
           
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-fanart" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="sheetNotes" data-item-id="note-fanart" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="note-fanart" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
           <div contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-fanart" data-item-field="title">💖 莉息與二創歡迎</div>
           <p contenteditable="true" spellcheck="false" data-item-list="sheetNotes" data-item-id="note-fanart" data-item-field="desc">粉絲「莉息」是莉比最珍惜的夥伴，歡迎大家繪製 #莉筆 作品分享！</p>
@@ -2182,12 +2102,12 @@
         </div>
       </div>
     </section><section id="block-hashtags" class="modular-block" data-block-id="hashtags" data-block-name="Hashtags">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：Hashtags</span>
         <button type="button" data-move-block="hashtags" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="hashtags" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="hashtags" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="tagrow">
 
@@ -2201,12 +2121,12 @@
         </div>
       </div>
     </section><section id="block-schedule" class="modular-block" data-block-id="schedule" data-block-name="本週魔法行程週表">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：魔法週表</span>
         <button type="button" data-move-block="schedule" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="schedule" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="schedule" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="space-y-5">
         <div class="rounded-[28px] bg-gradient-to-r from-[#FF85A4] via-[#FFA8BE] to-[#FFC4D4] p-4 sm:p-8 text-white shadow-kawaii relative overflow-hidden border-2 border-white">
@@ -2244,11 +2164,6 @@
           <div id="schedule-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pt-1 pb-2 -mx-1 px-1 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:grid sm:overflow-visible sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 sm:gap-3">
             <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-mon" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-mon" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2270,11 +2185,6 @@
           
             <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-tue" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-tue" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2296,11 +2206,6 @@
           
             <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-wed" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-wed" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2322,11 +2227,6 @@
           
             <div class="subcard-item rounded-2xl bg-gradient-to-b from-white to-sakura-light border-sakura-deep ring-2 ring-sakura/40 border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-thu" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-thu" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2348,11 +2248,6 @@
           
             <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-fri" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-fri" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2374,11 +2269,6 @@
           
               <div class="subcard-item rounded-2xl bg-sakura-light/90 border-2 border-dashed border-sakura p-4 flex flex-col justify-between min-h-[168px] text-cocoa">
                 
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sat" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-sat" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
                 <div>
                   <div class="flex items-center justify-between gap-1">
@@ -2399,11 +2289,6 @@
             
             <div class="subcard-item rounded-2xl bg-white/95 border-sakura/60 hover:border-sakura-deep border-2 p-4 flex flex-col justify-between min-h-[168px] shadow-sm hover:-translate-y-1 transition">
               
-          <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="-1" data-week-key="this" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-            <button type="button" data-subcard-move="scheduleDays" data-item-id="this-sun" data-dir="1" data-week-key="this" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-            <button type="button" data-subcard-delete="this-sun" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-          </div>
       
               <div>
                 <div class="flex items-center justify-between gap-1">
@@ -2430,12 +2315,12 @@
         <p data-editable-field="scheduleDisclaimer" class="text-xs text-cocoa-light pl-1" contenteditable="true" spellcheck="false">※ 行程若有臨時變動，以莉比醬的推特與DC公告為準喔！</p>
       </div>
     </section><section id="block-videos" class="modular-block" data-block-id="videos" data-block-name="YouTube 主打影片">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：YT主打影片</span>
         <button type="button" data-move-block="videos" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="videos" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="videos" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <div class="kawaii-card p-6 sm:p-8 shadow-kawaii space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-2" data-fit-frame>
@@ -2490,11 +2375,6 @@
         <div id="video-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="subcard-item text-left bg-white hover:bg-sakura-light/50 rounded-2xl border-2 border-sakura/50 hover:border-sakura-deep p-3.5 transition shadow-sm group" data-video-card-id="vid-0">
             
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="videos" data-item-id="vid-0" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="videos" data-item-id="vid-0" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="vid-0" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
             <div class="aspect-video rounded-xl bg-gradient-to-tr from-[#FFA8BE] to-[#FFD6E0] flex items-center justify-center relative overflow-hidden mb-3 cursor-pointer">
               <img src="data:image/svg+xml;charset=utf-8,%0A%20%20%20%20%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23FFF0F5%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22145%22%20r%3D%2264%22%20fill%3D%22%23FFA8BE%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22168%22%20text-anchor%3D%22middle%22%20font-size%3D%2268%22%3E%F0%9F%8E%80%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23E85A7F%22%3E%E3%83%84%E3%82%A4%E3%83%B3%E3%83%86%E3%83%BC%E3%83%AB%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22288%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%238A6A73%22%3E%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E8%8E%89%E6%AF%94%E9%86%AC%20Cover%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E%0A%20%20%20%20%20%20" alt="【歌ってみた】ツインテール魔法少女" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
@@ -2505,11 +2385,6 @@
         
           <div class="subcard-item text-left bg-white hover:bg-sakura-light/50 rounded-2xl border-2 border-sakura/50 hover:border-sakura-deep p-3.5 transition shadow-sm group" data-video-card-id="vid-1">
             
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="videos" data-item-id="vid-1" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="videos" data-item-id="vid-1" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="vid-1" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
             <div class="aspect-video rounded-xl bg-gradient-to-tr from-[#FFA8BE] to-[#FFD6E0] flex items-center justify-center relative overflow-hidden mb-3 cursor-pointer">
               <img src="data:image/svg+xml;charset=utf-8,%0A%20%20%20%20%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23FFF0F5%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22145%22%20r%3D%2264%22%20fill%3D%22%23FFA8BE%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22168%22%20text-anchor%3D%22middle%22%20font-size%3D%2268%22%3E%F0%9F%8C%99%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23E85A7F%22%3EZzz%20%E6%99%9A%E5%AE%89%E7%BF%BB%E5%94%B1%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22288%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%238A6A73%22%3E%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E8%8E%89%E6%AF%94%E9%86%AC%20Cover%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E%0A%20%20%20%20%20%20" alt="【歌ってみた】Zzz / 魔法少女莉比醬" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
@@ -2520,11 +2395,6 @@
         
           <div class="subcard-item text-left bg-white hover:bg-sakura-light/50 rounded-2xl border-2 border-sakura/50 hover:border-sakura-deep p-3.5 transition shadow-sm group" data-video-card-id="vid-2">
             
-        <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
-          <button type="button" data-subcard-move="videos" data-item-id="vid-2" data-dir="-1" title="上移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬆️</button>
-          <button type="button" data-subcard-move="videos" data-item-id="vid-2" data-dir="1" title="下移小卡片" class="hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer">⬇️</button>
-          <button type="button" data-subcard-delete="vid-2" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
-        </div>
       
             <div class="aspect-video rounded-xl bg-gradient-to-tr from-[#FFA8BE] to-[#FFD6E0] flex items-center justify-center relative overflow-hidden mb-3 cursor-pointer">
               <img src="data:image/svg+xml;charset=utf-8,%0A%20%20%20%20%20%20%20%20%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23FFF0F5%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22145%22%20r%3D%2264%22%20fill%3D%22%23FFA8BE%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22168%22%20text-anchor%3D%22middle%22%20font-size%3D%2268%22%3E%F0%9F%8D%93%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23E85A7F%22%3E%E5%BF%83%E4%BA%88%E5%A0%B1%20%E7%94%9C%E6%AD%8C%E7%BF%BB%E5%94%B1%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22320%22%20y%3D%22288%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20fill%3D%22%238A6A73%22%3E%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E8%8E%89%E6%AF%94%E9%86%AC%20Cover%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3C%2Fsvg%3E%0A%20%20%20%20%20%20" alt="【歌ってみた】心予報 / 魔法少女莉比醬" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
@@ -2535,13 +2405,13 @@
         </div>
       </div>
     </section><section id="block-collab" class="modular-block cw-none" data-block-id="collab" data-block-name="莉程碑＋合作實績">
-      <div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
+      <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
         <span class="bg-white/20 px-2 py-0.5 rounded-full">積木：莉程碑＋合作實績</span>
         <button type="button" data-cw-open="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">🎀 編輯合作實績</button>
         <button type="button" data-move-block="collab" data-dir="-1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬆️ 上移</button>
         <button type="button" data-move-block="collab" data-dir="1" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">⬇️ 下移</button>
         <button type="button" data-toggle-block="collab" class="hover:bg-white/25 px-2 py-1 rounded-full transition cursor-pointer">👁️ 顯示/隱藏</button>
-      </div>
+      </div></template>
 
       <!-- ♡ 莉程碑：左＝合作實績筆記本、右＝最新莉程碑（手機版上下堆疊）；資料來自 milestones.csv -->
       <div class="kawaii-card p-6 sm:p-8 shadow-kawaii space-y-6">
@@ -2558,7 +2428,7 @@
                 <span class="cw-eb" data-editable-field="adsEyebrow">♡ COLLABORATIONS</span>
                 <span class="cw-tt" data-editable-field="adsTitle">合作實績</span>
               </div>
-              <button type="button" data-cw-open="1" class="cw-edit-btn">🎀 編輯合作實績</button>
+              <template data-edit-only><button type="button" data-cw-open="1" class="cw-edit-btn">🎀 編輯合作實績</button></template>
             </div>
             <div class="cw-frame" role="region" aria-roledescription="carousel" aria-label="合作實績">
               <div id="cw-viewport" class="cw-viewport">
@@ -2581,6 +2451,10 @@
 
 
     </main>
+  <script>
+    // 編輯用的控制列放在 <template> 裡，只有網址帶 ?edit 才會展開；訪客（和手機的閱讀模式）不會讀到
+    if (new URLSearchParams(location.search).has('edit')) document.querySelectorAll('template[data-edit-only]').forEach(t => t.replaceWith(t.content));
+  </script>
 
   <!-- 合作詢問區塊（文字可在 ?edit 編輯模式直接修改；按鈕會自動使用下方 email） -->
   <section id="contact" class="relative z-10 max-w-6xl mx-auto px-4 pt-4 pb-10">
@@ -4497,7 +4371,7 @@ const CUSTOM_SITE_CONFIG = {
         else setPageBgMsg('⚠️ 這張圖片讀不到，請確認是圖片直連網址');
       });
     }
-    function setPageBgMsg(t) { const m = document.getElementById('bgp-msg'); if (m) m.textContent = t; }
+    function setPageBgMsg(t) { const m = document.getElementById('bgp-msg'); if (m && CAN_EDIT) m.textContent = t; }
     function syncPageBgPanel() {
       const c = siteConfig.pageBg || {};
       ['blur', 'mobileText'].forEach(k => { document.getElementById('bgp-' + k + '-val').textContent = Number(c[k]) > 0 ? c[k] : '關閉'; });
@@ -4717,6 +4591,7 @@ const CUSTOM_SITE_CONFIG = {
         const parent = img && img.parentElement;
         if (!parent || parent.querySelector('[data-img-edit="' + key + '"]')) return;
         if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+        if (!CAN_EDIT) return;   // 訪客不需要換圖按鈕
         const grp = document.createElement('div');
         grp.className = key === 'logo'
           ? 'img-edit-btn absolute left-0 top-full mt-1 z-40 items-center gap-1 whitespace-nowrap'
@@ -5195,6 +5070,18 @@ const CUSTOM_SITE_CONFIG = {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScheduleBubble);
     if (document.fonts) document.fonts.addEventListener('loadingdone', fitScheduleBubble);
 
+    // 訪客：把編輯面板裡的文字清空，手機的「閱讀模式」才不會把它們當成文章內容
+    function clearEditTextForVisitors() {
+      if (CAN_EDIT) return;
+      document.querySelectorAll('#edit-toolbar, #bg-panel, #announce-modal, #export-modal, #img-adjust-modal, #cw-modal, #toggle-edit-btn, #ghp-modal, .xp-tools, .chibi-placeholder, [data-editable-field="footerHint"], #toast-message').forEach(box => {
+        const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), list = [];
+        while (w.nextNode()) list.push(w.currentNode);
+        list.forEach(n => { n.nodeValue = ''; });
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(clearEditTextForVisitors, 0));
+    window.addEventListener('load', () => setTimeout(clearEditTextForVisitors, 500));
+
     // 編輯工具列的選單：一次只開一個；CSV 按鈕收進「📝 內容」
     function openEditMenu(key) {
       document.querySelectorAll('#edit-toolbar .et-group').forEach(g => {
@@ -5483,6 +5370,7 @@ const CUSTOM_SITE_CONFIG = {
     }
 
     function createSubcardControlsHtml(listName, itemId, weekKey = '') {
+      if (!CAN_EDIT) return '';   // 訪客不需要編輯按鈕
       const wk = weekKey ? ` data-week-key="${weekKey}"` : '';
       const b = 'hover:bg-white/25 px-1.5 py-0.5 rounded-full cursor-pointer';
       const hasUrl = ['sideChannels', 'socialPills', 'videos'].includes(listName);
@@ -5540,7 +5428,7 @@ const CUSTOM_SITE_CONFIG = {
                 <i class="${item.iconClass} text-2xl"></i>
                 <span${editableAttr('sideChannels', item.id, 'badgeText')} class="text-[10px] font-black mt-0.5 tracking-wider">${escapeHtml(item.badgeText)}</span>
               </div>`;
-      return `<div class="sc-icon-wrap">${box}<div class="img-edit-btn absolute left-0 top-full mt-1 z-40 items-center whitespace-nowrap"><button type="button" data-img-edit="sideIcon" data-item-id="${escapeAttr(item.id)}" title="換成自己的圖示（建議正方形圖片）" class="${IMG_BTN_CLASS}">🖼️ 換圖示</button></div></div>`;
+      return `<div class="sc-icon-wrap">${box}${CAN_EDIT ? `<div class="img-edit-btn absolute left-0 top-full mt-1 z-40 items-center whitespace-nowrap"><button type="button" data-img-edit="sideIcon" data-item-id="${escapeAttr(item.id)}" title="換成自己的圖示（建議正方形圖片）" class="${IMG_BTN_CLASS}">🖼️ 換圖示</button></div>` : ''}</div>`;
     }
 
     function renderSideChannels() {
@@ -5774,7 +5662,7 @@ const CUSTOM_SITE_CONFIG = {
             ${createSubcardControlsHtml('videos', item.id)}
             <div class="aspect-video rounded-xl bg-gradient-to-tr from-[#FFA8BE] to-[#FFD6E0] flex items-center justify-center relative overflow-hidden mb-3 cursor-pointer">
               <img src="${escapeAttr(optimizeImageUrl(thumbSrc))}" data-orig="${escapeAttr(thumbSrc)}" data-fb="${escapeAttr(fbSrc)}" loading="lazy" decoding="async" onerror="imgFallback(this)"${adjustStyleAttr(item.thumbAdjust)} alt="${escapeAttr(item.cardTitle)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              <div class="img-edit-btn absolute top-2 left-2 z-30 items-center gap-1">${imageEditButtonsHtml('video', item.id)}</div>
+              ${CAN_EDIT ? `<div class="img-edit-btn absolute top-2 left-2 z-30 items-center gap-1">${imageEditButtonsHtml('video', item.id)}</div>` : ''}
             </div>
             <div${editableAttr('videos', item.id, 'category')} class="text-xs font-black text-sakura-deep">${escapeHtml(item.category)}</div>
             <div${editableAttr('videos', item.id, 'cardTitle')} class="font-black text-sm text-cocoa mt-0.5 line-clamp-1 cursor-pointer">${escapeHtml(item.cardTitle)}</div>
@@ -5873,6 +5761,7 @@ const CUSTOM_SITE_CONFIG = {
       syncEditableFieldsMode();
       renderSubcards();
       renderAds();
+      clearEditTextForVisitors();
     }
 
     // =========================================================================
@@ -6027,7 +5916,7 @@ const CUSTOM_SITE_CONFIG = {
     function applyMagicCircle() {
       const b = document.getElementById('btn-circle-toggle'), on = siteConfig.magicCircleOn === true;
       document.documentElement.classList.toggle('magic-circle-on', on);
-      b.textContent = on ? '🔮 魔法陣：開啟' : '🔮 魔法陣：關閉';
+      if (CAN_EDIT) b.textContent = on ? '🔮 魔法陣：開啟' : '🔮 魔法陣：關閉';
       b.setAttribute('aria-pressed', String(on));
       b.style.opacity = on ? '' : '.7';
     }
@@ -6039,7 +5928,7 @@ const CUSTOM_SITE_CONFIG = {
     }
     function syncParticlesToggle() {
       const b = document.getElementById('btn-particles-toggle'), on = siteConfig.particlesOn !== false;
-      b.textContent = on ? '🎈 漂浮物：開啟' : '🎈 漂浮物：關閉';
+      if (CAN_EDIT) b.textContent = on ? '🎈 漂浮物：開啟' : '🎈 漂浮物：關閉';
       b.setAttribute('aria-pressed', String(on));
       b.style.opacity = on ? '' : '.7';
     }
@@ -7324,7 +7213,7 @@ const CUSTOM_SITE_CONFIG = {
         else { siteConfig.texts.sheetClickMode = mode; siteConfig.texts.sheetLinkUrl = url; }
         persistConfig(false);
       }
-      function clickBtnLabel(p) { return getClick(p).mode === 'link' ? '🔗 點擊：連結' : '🔍 點擊：燈箱'; }
+      function clickBtnLabel(p) { if (!CAN_EDIT) return ''; return getClick(p).mode === 'link' ? '🔗 點擊：連結' : '🔍 點擊：燈箱'; }
       function openClickLink(url) {
         if (url.startsWith('#')) {
           let el = null;
@@ -7631,11 +7520,11 @@ const CUSTOM_SITE_CONFIG = {
             <div class="xp-sheet-card group cursor-pointer bg-white rounded-2xl border-2 border-sakura/60 hover:border-sakura-deep p-3 sm:p-4 transition shadow-sm hover:shadow-md" role="button" tabindex="0" aria-label="${clickInfo.mode === 'link' ? '點擊前往角色三視圖連結' : '點擊放大檢視角色三視圖'}"${clickInfo.mode === 'link' ? ' data-tip="點我看更多🩷" data-tip-fast' : ''}>
               <div class="aspect-[16/9] w-full rounded-xl ${p.image ? '' : 'bg-sakura-light/65 '}flex items-center justify-center relative overflow-hidden">
                 ${sheet}
-                <div class="xp-img-btns absolute top-2 right-2 z-30 items-center gap-1">
+                ${!CAN_EDIT ? '' : `<div class="xp-img-btns absolute top-2 right-2 z-30 items-center gap-1">
                   <button type="button" data-xp-img="image" class="${BTN}">🖼️ 換圖</button>
                   <button type="button" data-xp-click="1" class="${BTN}" title="大家點這張圖時：打開燈箱，或前往連結">${clickBtnLabel(p)}</button>
                   ${clickInfo.mode === 'link' ? '' : `<button type="button" data-xp-lbtitle="1" class="${BTN}" title="點圖片放大時，上面顯示的標題">🔍 燈箱標題</button>`}
-                </div>
+                </div>`}
               </div>
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
                 <span data-xp-field="caption" class="font-black text-sm text-cocoa"${ed}>${escapeHtml(p.caption || '')}</span>
@@ -7649,11 +7538,11 @@ const CUSTOM_SITE_CONFIG = {
             </div>
             <div class="xp-chibi col-start-2 row-start-2${p.chibi ? '' : ' is-empty'}" style="--xp-chibi:${size}">
               ${chibi}
-              <div class="xp-img-btns absolute right-0 top-full mt-1 z-40 items-center gap-1 whitespace-nowrap">
+              ${!CAN_EDIT ? '' : `<div class="xp-img-btns absolute right-0 top-full mt-1 z-40 items-center gap-1 whitespace-nowrap">
                 <button type="button" data-xp-img="chibi" class="${BTN}">🖼️ 換圖</button>
                 <button type="button" data-xp-crop="1" class="${BTN}">✂️ 裁切</button>
                 <button type="button" data-xp-size="1" class="${BTN}">📏 大小</button>
-              </div>
+              </div>`}
             </div>
           </div>
         </div>`;
