@@ -214,6 +214,10 @@
     #bgp-preview-wrap { display: flex; justify-content: center; margin-top: .7rem; }
     #bgp-preview { position: relative; overflow: hidden; border: 2px solid #FFA8BE; border-radius: .6rem; background: #FFF1F7; }
     #bgp-preview i { position: absolute; inset: 0; background-repeat: no-repeat; }
+    #bg-panel .bgp-check { display: flex; align-items: flex-start; gap: .6rem; margin-top: .8rem; cursor: var(--cc-pointer); }
+    #bgp-softSize-row[hidden], #bg-panel .bgp-check[hidden] { display: none; }
+    #bg-panel .bgp-check input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: .05rem; accent-color: #E85A7F; }
+    #bg-panel .bgp-check small { display: block; margin-top: .1rem; font-size: .7rem; font-weight: 500; color: #7A5C65; }
     #bg-panel .bgp-tip { margin-top: .7rem; font-size: .7rem; font-weight: 500; line-height: 1.6; color: #7A5C65; }
     #bg-panel .bgp-msg:empty { display: none; }
     #bg-panel .bgp-msg { margin-top: .7rem; padding: .45rem .7rem; border-radius: .8rem; background: #FFE5EC; line-height: 1.5; }
@@ -2660,6 +2664,9 @@
         <div class="bgp-row"><input id="bgp-x" type="range" min="0" max="100" step="1"><span id="bgp-x-val" style="width:3rem;text-align:right"></span></div></div>
       <div class="bgp-sec"><label for="bgp-y">↕️ 上下位置</label>
         <div class="bgp-row"><input id="bgp-y" type="range" min="0" max="100" step="1"><span id="bgp-y-val" style="width:3rem;text-align:right"></span></div></div>
+      <label class="bgp-check" id="bgp-soft-row"><input id="bgp-soft" type="checkbox"><span>✨ 柔邊<small>背景縮小到蓋不滿畫面時，邊緣柔柔地淡出</small></span></label>
+      <div class="bgp-sec" id="bgp-softSize-row"><label for="bgp-softSize">柔邊程度（越大淡出越寬）</label>
+        <div class="bgp-row"><input id="bgp-softSize" type="range" min="2" max="50" step="1"><span id="bgp-softSize-val" style="width:3rem;text-align:right"></span></div></div>
       <div class="bgp-row" style="margin-top:.6rem"><button type="button" class="bgp-btn" id="bgp-view-reset">↺ 重設大小和位置</button></div>
     </div>
     <p class="bgp-all">以下是所有裝置共用</p>
@@ -2888,7 +2895,7 @@
       adsSettings: { aspect: '3/1', interval: 4500 },   // 橫幅比例、每則停留毫秒數
       magicCircleOn: false,     // 🔮 個人檔案右上角的魔法陣：true 開啟／false 關閉；在 ?edit 工具列「🔮 魔法陣」切換
       particlesOn: true,        // 🎈 背景漂浮物：true 開啟／false 關閉；在 ?edit 工具列「🎈 漂浮物」切換
-      pageBg: { image: '', tabletImage: '', mobileImage: '', view: {}, opacity: 60, blur: 0, mobileText: 65, fit: 'cover', position: 'center' },   // 🌄 網站背景圖；在 ?edit 工具列「🌄 設定背景」調整
+      pageBg: { image: '', tabletImage: '', mobileImage: '', view: {}, softEdge: true, softSize: 22, opacity: 60, blur: 0, mobileText: 65, fit: 'cover', position: 'center' },   // 🌄 網站背景圖；在 ?edit 工具列「🌄 設定背景」調整
       bgOpacity: 100,           // 區塊內白底透明度 0~100（全站）；在 ?edit 工具列「⬜ 白底透明度」調整
       blockBgOpacity: {},       // 各區塊個別的白底透明度，例如 { profile: 60 }；沒設定的區塊跟隨全站
       blockBorderOpacity: {},   // 各區塊個別的邊框透明度，例如 { profile: 40, videos: 0 }；沒設定的區塊跟隨全站設定
@@ -3257,7 +3264,7 @@ const CUSTOM_SITE_CONFIG = {
       "desktop": {
         "zoom": 94,
         "x": 50,
-        "y": 13
+        "y": 51
       },
       "mobile": {
         "zoom": 100,
@@ -3265,6 +3272,8 @@ const CUSTOM_SITE_CONFIG = {
         "y": 30
       }
     },
+    "softEdge": true,
+    "softSize": 22,
     "opacity": 45,
     "blur": 0,
     "mobileText": 35,
@@ -3615,6 +3624,7 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "schedules": {
     "this": {
+      "range": "12/14 – 12/20 2026",
       "days": [
         {
           "id": "csv-this-1",
@@ -3686,8 +3696,7 @@ const CUSTOM_SITE_CONFIG = {
           "highlight": false,
           "isRest": false
         }
-      ],
-      "range": "12/14 – 12/20 2026"
+      ]
     },
     "next": {
       "range": "11/30 – 12/06 <span class=\"text-sm font-bold opacity-90\">2026</span>",
@@ -4399,6 +4408,22 @@ const CUSTOM_SITE_CONFIG = {
       el.style.backgroundSize = (pic.w * r).toFixed(1) + 'px ' + (pic.h * r).toFixed(1) + 'px';
       el.style.backgroundRepeat = tile ? 'repeat' : 'no-repeat';
       el.style.backgroundPosition = v.x + '% ' + v.y + '%';
+      // ✨ 柔邊（只有電腦版）：圖片蓋不滿的那幾側，從圖片邊緣往內慢慢淡出；蓋滿的那側不處理
+      let mask = '';
+      if (dev === 'desktop' && !tile && (siteConfig.pageBg || {}).softEdge !== false) {
+        const soft = Math.min(50, Math.max(2, Number(siteConfig.pageBg.softSize) || 22));   // 淡出寬度：佔圖片的百分比
+        const side = (dir, box, size, pos) => {
+          const gap = box * k - size;
+          if (gap <= 1) return '';
+          const a = gap * pos / 100, b = a + size, f = size * soft / 100, px = n => n.toFixed(1) + 'px';
+          const inn = (at, d) => `rgba(0,0,0,0) ${px(at)}, rgba(0,0,0,.16) ${px(at + d * f * .25)}, rgba(0,0,0,.5) ${px(at + d * f * .5)}, rgba(0,0,0,.84) ${px(at + d * f * .75)}, #000 ${px(at + d * f)}`;
+          const out = `#000 ${px(b - f)}, rgba(0,0,0,.84) ${px(b - f * .75)}, rgba(0,0,0,.5) ${px(b - f * .5)}, rgba(0,0,0,.16) ${px(b - f * .25)}, rgba(0,0,0,0) ${px(b)}`;
+          return `linear-gradient(${dir}, ${a > .5 ? inn(a, 1) : '#000 0px'}, ${gap - a > .5 ? out : '#000 100%'})`;
+        };
+        mask = [side('to right', W, pic.w * r, v.x), side('to bottom', H, pic.h * r, v.y)].filter(Boolean).join(', ');
+      }
+      el.style.webkitMaskImage = mask; el.style.maskImage = mask;
+      el.style.webkitMaskComposite = mask ? 'source-in' : ''; el.style.maskComposite = mask ? 'intersect' : '';
     }
     // 圖片完整載入後才回傳；CDN 讀不到時改用原網址，都失敗就回傳 null
     function loadPageBg(url, done) {
@@ -4481,6 +4506,11 @@ const CUSTOM_SITE_CONFIG = {
       document.getElementById('bgp-url-label').textContent = name + '背景圖片' + (pageBgTab === 'desktop' ? '' : '（留空就用電腦版那張）');
       document.getElementById('bgp-url').value = c[PAGE_BG_KEYS[pageBgTab]] || '';
       ['zoom', 'x', 'y'].forEach(k => { document.getElementById('bgp-' + k).value = v[k]; document.getElementById('bgp-' + k + '-val').textContent = v[k] + '%'; });
+      document.getElementById('bgp-soft-row').hidden = pageBgTab !== 'desktop';
+      document.getElementById('bgp-soft').checked = c.softEdge !== false;
+      document.getElementById('bgp-softSize-row').hidden = pageBgTab !== 'desktop' || c.softEdge === false;
+      document.getElementById('bgp-softSize').value = c.softSize;
+      document.getElementById('bgp-softSize-val').textContent = c.softSize + '%';
       paintPageBgPreview();
       ['opacity', 'blur', 'mobileText', 'fit'].forEach(k => { document.getElementById('bgp-' + k).value = c[k]; });
       document.getElementById('bgp-opacity-val').textContent = c.opacity + '%';
@@ -4506,6 +4536,8 @@ const CUSTOM_SITE_CONFIG = {
       });
       const setView = v => updatePageBg({ view: Object.assign({}, siteConfig.pageBg.view, { [pageBgTab]: v }) });
       ['zoom', 'x', 'y'].forEach(k => $('bgp-' + k).addEventListener('input', e => setView(Object.assign(pageBgView(pageBgTab), { [k]: Number(e.target.value) }))));
+      $('bgp-softSize').addEventListener('input', e => updatePageBg({ softSize: Number(e.target.value) }));
+      $('bgp-soft').addEventListener('change', e => updatePageBg({ softEdge: e.target.checked }));
       $('bgp-view-reset').addEventListener('click', () => setView({ zoom: 100, x: 50, y: 50 }));
       $('bgp-opacity').addEventListener('input', e => updatePageBg({ opacity: Number(e.target.value) }));
       ['blur', 'mobileText'].forEach(k => $('bgp-' + k).addEventListener('input', e => updatePageBg({ [k]: Number(e.target.value) })));
