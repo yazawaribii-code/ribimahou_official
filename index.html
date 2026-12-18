@@ -1657,6 +1657,17 @@
       #yt-panel { left: 0; right: 0; width: auto; top: 4rem; }
       #nav-menu { order: 9; }
     }
+    /* 手機 ☰：改用跟鈴鐺同顏色、同粗細、同大小的線條，兩個圖示對齊成一組（打開變成 ✕） */
+    @media (max-width: 639px) {
+      #site-header #nav-toggle { position: relative; width: 2.6rem; height: 2.6rem; font-size: 0; color: #E85A7F; }
+      #nav-toggle::before, #nav-toggle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1.15rem; height: 2px; margin: -1px 0 0 -.575rem; border-radius: 2px; background: currentColor; transition: transform .25s ease, box-shadow .15s ease; }
+      #nav-toggle::before { transform: translateY(-.47rem); box-shadow: 0 .47rem 0 currentColor; }
+      #nav-toggle::after { transform: translateY(.47rem); }
+      #nav-toggle[aria-expanded="true"]::before { transform: rotate(45deg); box-shadow: none; }
+      #nav-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
+      #site-header > nav { column-gap: 0; }
+      #yt-wrap { margin-right: .45rem; }
+    }
     @media (prefers-reduced-motion: reduce) { #yt-btn.has-new svg, #yt-panel { animation: none; } }
     body.yt-open #float-mascot { opacity: 0 !important; pointer-events: none !important; }   /* 清單打開時，吉祥物先躲起來 */
     /* 後台設定視窗 */
@@ -10516,6 +10527,7 @@ document.addEventListener('input', e => {
       const want = MAIN + (on('ytVod') ? '+' + VOD : ''), c = store.get(KEY);
       const old = backup();
       real = c && c.want === want && Array.isArray(c.items) && c.items.length && !(c.items[0].at < old[0].at) ? c.items : old;
+      if (CAN_EDIT && real !== old && real[0].at) T().ytBackup = JSON.stringify(real.filter(v => v.at).slice(0, SHOW)).replace(/</g, '\\u003c');
       if (!force && c && c.want === want && Date.now() - c.time < TTL) return { ok: true };
       lastFetch = Date.now();
       const jobs = [loadChannel(MAIN, false)];
