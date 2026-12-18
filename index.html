@@ -1557,6 +1557,123 @@
     #site-header #nav-menu a.nav-cta { box-shadow: 0 4px 12px -2px rgba(255,127,166,.45); }
     @media (hover: hover) and (pointer: fine) { #site-header #nav-menu a.nav-cta:hover { transform: translateY(-1px); } }
   </style>
+  <!-- 🔔 YouTube 更新通知（鈴鐺） -->
+  <style id="yt-bell-css">
+    #site-header > nav { position: relative; }
+    #yt-wrap { position: relative; display: flex; align-items: center; margin-left: .2rem; }
+    #yt-wrap[hidden] { display: none; }
+    #yt-btn { position: relative; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; color: #E85A7F; cursor: pointer; }
+    #yt-btn svg { width: 1.5rem; height: 1.5rem; transform-origin: 50% 10%; }
+    #yt-btn:focus-visible, .yt-item:focus-visible, .yt-more:focus-visible { outline: 2.5px solid #E85A7F; outline-offset: -2px; border-radius: 6px; }
+    #yt-btn.has-new svg { animation: yt-ring 5s ease-in-out 1s 3; }
+    @keyframes yt-ring { 0%, 14%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(13deg); } 4%, 8%, 12% { transform: rotate(-13deg); } }
+    #yt-num { position: absolute; top: .05rem; right: 0; min-width: 1.1rem; height: 1.1rem; padding: 0 .25rem; border-radius: 9px; background: #E85A7F; color: #fff; font-size: .68rem; font-weight: 800; line-height: 1.1rem; text-align: center; box-shadow: 0 0 0 2px #FFF3F7; }
+    #yt-num:empty { display: none; }
+    #yt-panel { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 60; width: 24rem; border-radius: 12px; overflow: hidden; background: #FFFBFC; color: #5A3E46; text-align: left; box-shadow: 0 12px 34px -8px rgba(200, 70, 120, .35); animation: yt-in .22s ease-out; }
+    #yt-panel[hidden] { display: none; }
+    @keyframes yt-in { from { opacity: 0; transform: translateY(-6px); } }
+    #yt-panel:not([hidden]) { display: flex; flex-direction: column; max-height: min(76vh, 36rem); }
+    .yt-pins { border-bottom: 2px solid #FFC9D8; }
+    .yt-more { flex: none; }
+    .yt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #FFB3C6 transparent; }
+    .yt-item { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; transition: background-color .2s; }
+    .yt-item + .yt-item { border-top: 1px solid #FFE0E9; }
+    .yt-item.is-new { background: #FFF1F5; }
+    .yt-pic { flex: none; width: 7rem; height: 3.95rem; border-radius: 6px; overflow: hidden; background: #FFE3EB; }
+    .yt-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-pic.is-short { height: 5.2rem; background: none; display: flex; justify-content: center; }
+    .yt-pic.is-short img { width: 2.95rem; border-radius: 6px; }
+    .yt-txt { flex: 1; min-width: 0; }
+    .yt-msg { font-size: .78rem; font-weight: 800; color: #D6436F; line-height: 1.45; }
+    .yt-title { font-size: .92rem; font-weight: 900; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .yt-time { margin-top: .15rem; font-size: .75rem; color: #8A6672; }
+    .ann-check { display: flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 800; color: #5A3E46; cursor: pointer; }
+    .ann-check input { width: 1.05rem; height: 1.05rem; accent-color: #E85A7F; }
+    .pin-ic { flex: none; width: 1.05rem; height: 1.05rem; margin-right: -.15rem; color: #FF7FA6; transform: rotate(28deg); }
+    /* 跑馬燈關閉：電腦／平板保留原本的位置；手機只留一點點 */
+    #announce-bar.ann-off { visibility: hidden; }
+    @media (max-width: 639px) { #announce-bar.ann-off { height: .5rem; margin-top: 0; overflow: hidden; } }
+    /* 置頂公告 */
+    .yt-pin { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; background: #FFE9F0; transition: background-color .2s; }
+    .yt-pin + .yt-pin { border-top: 1px dashed #FFB9CC; }
+    .yt-pin > svg { flex: none; width: 1.25rem; height: 1.25rem; color: #FF7FA6; transform: rotate(28deg); }
+    button.yt-pin { width: 100%; text-align: left; color: inherit; cursor: pointer; }
+    .yt-pin-pic { position: relative; flex: none; width: 7rem; height: 3.95rem; border-radius: 6px; background: #FFDCE7; }
+    .yt-pin-img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; }
+    .yt-pin-pic > svg { position: absolute; left: -.45rem; top: -.45rem; width: 1.15rem; height: 1.15rem; color: #FF7FA6; transform: rotate(-24deg); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
+    .yt-pin .yt-title { display: block; }   /* 沒有內文的公告：完整顯示 */
+    button.yt-pin .yt-title { display: -webkit-box; -webkit-line-clamp: 3; }   /* 點得開的：最多三行 */
+    .yt-pin .yt-go { flex: none; color: #E85A7F; font-weight: 900; }
+    .yt-pin.is-new .yt-msg::after { content: 'NEW'; display: inline-block; margin-left: .45rem; padding: 0 .35rem; border-radius: 3px; background: #E85A7F; color: #fff; font-size: .62rem; line-height: 1.5; vertical-align: .08em; }
+    .yt-pin:focus-visible { outline: 2.5px solid #E85A7F; outline-offset: -2px; }
+    /* 公告視窗：電腦在中間、手機從下面滑上來 */
+    #ann-view { width: min(92vw, 36rem); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: #5A3E46; overflow: visible; }
+    #ann-view::backdrop { background: rgba(90, 62, 70, .6); }
+    #ann-view[open] { animation: av-in .26s ease-out; }
+    @keyframes av-in { from { opacity: 0; transform: translateY(18px); } }
+    .av-box { position: relative; display: flex; flex-direction: column; max-height: 88vh; max-height: 88dvh; border-radius: 12px; overflow: hidden; background: #FFFBFC; box-shadow: 0 20px 60px -12px rgba(120, 40, 70, .5); }
+    .av-scroll { overflow-y: auto; overscroll-behavior: contain; }
+    .av-pic { aspect-ratio: 16 / 9; background: #FFE3EB; }
+    .av-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .av-text { padding: 1.3rem 1.5rem 1.5rem; }
+    .av-text h2 { font-size: 1.15rem; font-weight: 900; line-height: 1.55; overflow-wrap: anywhere; }
+    .av-box > .av-scroll > .av-text:first-child { padding-right: 3.6rem; }
+    .av-body { margin-top: .8rem; font-size: .95rem; font-weight: 500; line-height: 1.85; white-space: pre-line; overflow-wrap: anywhere; }
+    .av-body a { color: #D6436F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .av-btn { flex: none; display: block; padding: .95rem; text-align: center; background: #E85A7F; color: #fff; font-weight: 900; transition: background-color .2s; }
+    .av-x { position: absolute; right: .6rem; top: .6rem; z-index: 2; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #E85A7F; font-weight: 900; cursor: pointer; }
+    .av-x:focus-visible, .av-btn:focus-visible { outline: 3px solid #FFB3C6; outline-offset: -3px; }
+    @media (hover: hover) { .av-btn:hover { background: #D94A71; } }
+    @media (max-width: 639px) {
+      #ann-view { width: 100%; margin: auto 0 0; }
+      #ann-view[open] { animation-name: av-up; }
+      .av-box { border-radius: 14px 14px 0 0; }
+      .av-btn { padding-bottom: calc(.95rem + env(safe-area-inset-bottom)); }
+    }
+    @keyframes av-up { from { transform: translateY(100%); } }
+    @media (prefers-reduced-motion: reduce) { #ann-view[open] { animation: none; } }
+    /* 後台：公告的選填欄位 */
+    .ann-more summary { cursor: pointer; font-size: .78rem; font-weight: 800; color: #E85A7F; }
+    .ann-more[open] > * + * { margin-top: .6rem; }
+    .ann-img-row { display: flex; gap: .7rem; align-items: center; }
+    .ann-img-row > div { flex: 1; min-width: 0; }
+    .ann-img-row small { font-size: .7rem; color: #7A5560; }
+    .ann-prev { flex: none; width: 7rem; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 6px; overflow: hidden; background: #FFE3EB; color: #C77A92; font-size: .75rem; font-weight: 800; }
+    .ann-prev img { width: 100%; height: 100%; object-fit: cover; }
+    .ann-more button { margin-top: .4rem; padding: .5rem .8rem; border: 1.5px solid #FFA8BE; border-radius: 6px; background: #fff; color: #E85A7F; font-size: .75rem; font-weight: 900; cursor: pointer; }
+    .ann-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
+    .ann-two label { font-size: .74rem; font-weight: 800; }
+    .yt-empty { padding: 1.6rem 1.2rem; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.7; }
+    .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: #FFEEF4; transition: background-color .2s; }
+    .yt-more:disabled { cursor: default; background: #FFF6F9; color: #9A6B7A; }
+    .yt-empty a { color: #D6436F; text-decoration: underline; text-underline-offset: 3px; }
+    @media (hover: hover) { .yt-more:disabled:hover { background: #FFF6F9; } .yt-item:hover { background: #FFE8EF; } a.yt-pin:hover, button.yt-pin:hover { background: #FFDCE7; } .yt-more:not(:disabled):hover { background: #FFDFE9; } #yt-btn:hover { color: #C73C6C; } }
+    @media (min-width: 640px) { #site-header #nav-menu { margin-left: auto; } #yt-wrap { order: 10; } }
+    /* 平板：選單自己一排，鈴鐺固定在右上角 */
+    @media (min-width: 640px) and (max-width: 1023px) { #yt-wrap { position: absolute; right: .25rem; top: .35rem; } }
+    /* 手機：鈴鐺放在 ☰ 左邊，清單跟畫面一樣寬 */
+    @media (max-width: 639px) {
+      #yt-wrap { position: static; margin: 0 .25rem 0 auto; }
+      #yt-panel { left: 0; right: 0; width: auto; top: 4rem; }
+      #nav-menu { order: 9; }
+    }
+    @media (prefers-reduced-motion: reduce) { #yt-btn.has-new svg, #yt-panel { animation: none; } }
+    body.yt-open #float-mascot { opacity: 0 !important; pointer-events: none !important; }   /* 清單打開時，吉祥物先躲起來 */
+    /* 後台設定視窗 */
+    #yt-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(90, 62, 70, .6); }
+    #yt-modal[hidden] { display: none; }
+    .yt-box { width: 100%; max-width: 32rem; max-height: 90vh; overflow-y: auto; padding: 1.3rem; border-radius: 14px; background: #FFF9FB; color: #5A3E46; font-size: .85rem; }
+    .yt-box h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 900; color: #E85A7F; }
+    .yt-box h4 { margin: 1.1rem 0 .4rem; font-weight: 900; color: #E85A7F; }
+    .yt-box label { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; font-weight: 700; }
+    .yt-box label > input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: #E85A7F; }
+    .yt-box label > input[type=text], .yt-box label > input[type=number] { flex: 1; min-width: 0; padding: .5rem .7rem; border: 1.5px solid #FFC9D8; border-radius: 6px; background: #fff; }
+    .yt-box label > input[type=number] { flex: none; width: 4.5rem; }
+    .yt-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .yt-box button { padding: .6rem .9rem; border: 1.5px solid #FFA8BE; border-radius: 6px; background: #fff; color: #E85A7F; font-size: .8rem; font-weight: 900; cursor: pointer; }
+    #yt-status { margin-top: .6rem; padding: .7rem .8rem; border-radius: 6px; background: #FFEEF4; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+    .yt-note { margin-top: .9rem; font-size: .75rem; line-height: 1.6; color: #7A5560; }
+  </style>
   <style id="sch-unified-css">
     /* 🎀 週表一體化「魔法卡匣」：7 天小卡直接收進粉色卡片裡（不另外加外框） */
     #block-schedule #schedule-grid { position: relative; z-index: 10; margin-top: 1rem; }
@@ -1840,6 +1957,7 @@
           <button id="btn-announce" type="button">
           📢 編輯公告
         </button>
+          <button id="btn-yt" type="button">🔔 YT 更新通知</button>
           <button id="btn-cw" type="button" data-cw-open="1">
           🎀 編輯合作實績
         </button>
@@ -1876,6 +1994,15 @@
           <img id="img-logo" alt="網站 LOGO" decoding="async" draggable="false" oncontextmenu="return false;" ondragstart="return false;" class="hidden object-contain">
         </div>
       </a>
+
+      <!-- 🔔 YouTube 更新通知：內容由最下面的 yt-bell-js 自動產生 -->
+      <div id="yt-wrap" hidden>
+        <button id="yt-btn" type="button" aria-label="通知" aria-expanded="false" aria-controls="yt-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4s2-1.500 2-6.500M10 19.500a2.200 2.200 0 0 0 4 0"/></svg>
+          <span id="yt-num"></span>
+        </button>
+        <div id="yt-panel" role="region" aria-label="通知" hidden></div>
+      </div>
 
       <button id="nav-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav-menu" class="sm:hidden w-10 h-10 -mr-1 flex items-center justify-center text-2xl leading-none text-cocoa hover:text-sakura-deep cursor-pointer select-none">☰</button>
 
@@ -2728,6 +2855,30 @@
   </div></template>
 
   <!-- 編輯公告 Modal -->
+  <!-- 🔔 YT 通知設定（只有 ?edit 會出現） -->
+  <template data-edit-only><div id="yt-modal" role="dialog" aria-modal="true" aria-label="YT 更新通知設定" hidden>
+    <div class="yt-box">
+      <h3>🔔 YT 更新通知 <button type="button" data-yt="close" aria-label="關閉">✕</button></h3>
+      <h4>設定</h4>
+      <label><input type="checkbox" data-yt-set="ytOn">顯示鈴鐺</label>
+      <label><input type="checkbox" data-yt-set="ytShorts">也通知 Shorts</label>
+      <label><input type="checkbox" data-yt-set="ytVod">也通知直播存檔（副頻道）</label>
+      <label>幾天內算新影片 <input type="number" min="1" max="30" data-yt-set="ytDays"> 天</label>
+      <label>新影片 <input type="text" data-yt-set="ytMsgVideo"></label>
+      <label>新 Shorts <input type="text" data-yt-set="ytMsgShort"></label>
+      <label>直播存檔 <input type="text" data-yt-set="ytMsgVod"></label>
+      <h4>測試（只有你看得到，不會發布出去）</h4>
+      <div class="yt-row">
+        <button type="button" data-yt="video">🧪 假裝有新影片</button>
+        <button type="button" data-yt="short">🧪 假裝有新 Shorts</button>
+        <button type="button" data-yt="vod">🧪 假裝有新存檔</button>
+        <button type="button" data-yt="reset">♻️ 清除測試＋重置已讀</button>
+        <button type="button" data-yt="check">🔄 立即檢查 YouTube</button>
+      </div>
+      <div id="yt-status" aria-live="polite">按「🔄 立即檢查 YouTube」看看現在抓到哪些影片</div>
+      <p class="yt-note">💡 設定改完會自動記在這台裝置，記得按「🚀 發布」訪客才會看到。新影片可能會晚一陣子才出現。</p>
+    </div>
+  </div></template>
   <template data-edit-panel><div id="announce-modal" role="dialog" aria-modal="true" aria-labelledby="announce-modal-title" class="hidden fixed inset-0 z-50 bg-cocoa/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="announce-panel" class="bg-cream border-2 border-sakura rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col p-5 sm:p-6 shadow-2xl gap-4">
       <div class="flex items-center justify-between">
@@ -2737,6 +2888,7 @@
       <p class="text-xs text-cocoa-light leading-relaxed">
         每則公告可以直接改文字，並選擇點擊後要跳到「網站內的區塊」或「外部網頁」。公告會依順序自動輪播。
       </p>
+      <label class="ann-check"><input id="announce-bar-on" type="checkbox"> 顯示上方的跑馬燈公告列（關掉後，只有置頂的公告會出現在鈴鐺裡）</label>
       <div id="announce-list" class="space-y-3 overflow-y-auto pr-1 min-h-[80px]"></div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button id="btn-add-announce" type="button" class="bg-white text-sakura-deep border border-sakura text-xs font-black px-4 py-2.5 rounded-full shadow-sm hover:opacity-90 transition cursor-pointer">➕ 新增一則公告</button>
@@ -3004,6 +3156,14 @@
         scheduleTimezoneNote: '台灣時間 UTC+8 • 00:00 為隔日午夜 • 每週六固定「無莉日」休息 💤',
         scheduleMascotBubble: '本週也請多指教！',
         scheduleMascotKaomoji: '٩(*\' \' *)✨',
+        announceBar: 'on',         // 上方跑馬燈公告列 on／off
+        ytOn: 'on',                // 🔔 YouTube 更新通知
+        ytShorts: 'on',
+        ytVod: 'off',              // 直播存檔副頻道
+        ytDays: '7',
+        ytMsgVideo: '莉比醬上傳新影片囉～快來看看！',
+        ytMsgShort: '莉比醬有新的 Shorts～快來看看！',
+        ytMsgVod: '莉比醬的直播存檔來囉～',
         supportTitle: '補充魔法能量',   // 💗 應援橫幅
         supportDesc: '你的支持會變成莉比醬直播和創作的魔力✨',
         supportUrl: 'https://nekolive.net/RibiMahou',
@@ -3295,12 +3455,23 @@ const CUSTOM_SITE_CONFIG = {
       "url": ""
     },
     {
+      "text": "2026年Vtuber百人跨年節目",
+      "url": "",
+      "pin": true,
+      "img": "https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/official/HYdhMy8bwAAdCPt-20261218-205245.webp",
+      "body": "第一梯次：12/31 晚上6:00-6:30\n介紹參加節目的Vtuber們！！！\n\n霜若/SHIMO #霜降臨 \n布蕾克 Blake #BlakeRoseLive \n花薇眠 #薇眠時刻 \n莉比Ribi #魔法少女莉比醬 \n艾茵莉思 #艾茵莉思\n\n節目頻道：\nhttps://www.youtube.com/channel/UC0asdlSa4Z-G0_axuU3_F3Q\n人偶・薩賓娜 Panenka Sabina ch.",
+      "until": "2027-01-02"
+    },
+    {
       "text": "莉比醬的2千追回饋限定桌布！點擊前往GANK免費下載！٩(*' ' *)✨要注意免費領取時間只到2027/1/16前喔！",
-      "url": "https://ganknow.com/services/122450-mo-fa-shao-nu-li-bi-jiang-2000zhui-jie-suo-hui-kui-li-bi-jiang-de-ji-nian-zhuo-bu"
+      "url": "https://ganknow.com/services/122450-mo-fa-shao-nu-li-bi-jiang-2000zhui-jie-suo-hui-kui-li-bi-jiang-de-ji-nian-zhuo-bu",
+      "pin": true,
+      "until": "2027-01-16"
     },
     {
       "text": "2千追回饋滑鼠游標～點擊前往GANK免費下載喔！٩(*' ' *)✨",
-      "url": "https://ganknow.com/services/115978-mo-fa-shao-nu-li-bi-jiang-2000zhui-da-cheng-ji-nian-li-bi-jiang-de-dong-tai-hua-shu-you-biao-hui-kui"
+      "url": "https://ganknow.com/services/115978-mo-fa-shao-nu-li-bi-jiang-2000zhui-da-cheng-ji-nian-li-bi-jiang-de-dong-tai-hua-shu-you-biao-hui-kui",
+      "pin": true
     },
     {
       "text": "想知道最新直播行程？往下看「莉比醬本週行程」喔！٩(*' ' *)✨",
@@ -3400,6 +3571,14 @@ const CUSTOM_SITE_CONFIG = {
     "scheduleTimezoneNote": "台灣時間UTC+8 • 週表可能在星期一才更新！",
     "scheduleMascotBubble": "這週也要一起加油！！！\n欸、欸、喔～～٩(*' ' *)✨",
     "scheduleMascotKaomoji": "插圖感謝--水波魔法少女",
+    "announceBar": "off",
+    "ytOn": "on",
+    "ytShorts": "on",
+    "ytVod": "off",
+    "ytDays": "7",
+    "ytMsgVideo": "莉比醬上傳新影片囉～快來看看！",
+    "ytMsgShort": "莉比醬有新的 Shorts～快來看看！",
+    "ytMsgVod": "莉比醬的直播存檔來囉～",
     "supportTitle": "發送魔法能量",
     "supportDesc": "你的支持會變成莉比醬創作的動力！",
     "supportUrl": "https://nekolive.net/RibiMahou",
@@ -3417,6 +3596,7 @@ const CUSTOM_SITE_CONFIG = {
     "footerFanartPrefix": "莉比的自發文會使用",
     "footerCopyright": "© 魔法少女莉比醬 VTuber・Illustrator",
     "footerHint": "Made with Claude•點擊右下角「排版與內容編輯模式」可移動卡片、刪除小區塊與編輯文字♡",
+    "ytBubble": "on",
     "supportBtn": "前往補充",
     "sheetClickMode": "link",
     "sheetLinkUrl": "https://drive.google.com/drive/folders/1y75PGZr_vC2po2_DguHSdFBBzbmGvM_4?usp=sharing"
@@ -6263,7 +6443,47 @@ const CUSTOM_SITE_CONFIG = {
     }
 
     function getAnnouncements() {
-      return (siteConfig.announcements || []).filter(a => a && String(a.text || '').trim());
+      return (siteConfig.announcements || []).filter(a => a && String(a.text || '').trim() && !annExpired(a));
+    }
+    // 到期日（台灣時間）當天結束後自動下架
+    function annExpired(a) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(a.until || '') && Date.now() > Date.parse(a.until + 'T23:59:59+08:00');
+    }
+    // 有內文，或只有宣傳圖沒有連結 → 點了打開公告視窗；其他照舊直接前往連結
+    function annHasDetail(a) {
+      return !!(String(a.body || '').trim() || (safeImageUrl(a.img) && !safeUrl(a.url)));
+    }
+    const annImg = (a, cls) => { const u = safeImageUrl(a.img); return u ? `<img class="${cls}" src="${escapeAttr(optimizeImageUrl(u))}" data-orig="${escapeAttr(u)}" alt="" decoding="async" draggable="false" onerror="if(this.dataset.orig&&this.src!==this.dataset.orig){this.src=this.dataset.orig}else{this.onerror=null;this.remove()}">` : ''; };
+    // 公告視窗：第一次點開才建立，平常完全不佔資源
+    function openAnnView(a) {
+      let d = document.getElementById('ann-view');
+      if (!d) {
+        d = document.createElement('dialog');
+        d.id = 'ann-view';
+        d.setAttribute('aria-labelledby', 'av-title');
+        document.body.appendChild(d);
+        d.addEventListener('click', e => {
+          const link = e.target.closest('a[href^="#"]');
+          if (link) {   // 站內區塊：先關視窗再捲過去
+            e.preventDefault(); d.close();
+            const to = document.getElementById(link.getAttribute('href').slice(1));
+            if (to) setTimeout(() => to.scrollIntoView({ behavior: 'smooth' }), 60);
+          } else if (e.target === d || e.target.closest('.av-x')) d.close();
+        });
+        d.addEventListener('close', () => { document.documentElement.style.overflow = ''; document.body.style.paddingRight = ''; d.innerHTML = ''; if (history.state && history.state.ann) history.back(); });
+        window.addEventListener('popstate', () => { if (d.open) d.close(); });   // 手機按返回＝關閉
+      }
+      const url = safeUrl(a.url), pic = annImg(a, 'av-img');
+      const body = escapeHtml(String(a.body || '').trim()).replace(/https?:\/\/[^\s<>"'，。！？、）」]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+      d.innerHTML = `<div class="av-box"><button type="button" class="av-x" aria-label="關閉">✕</button>
+        <div class="av-scroll">${pic ? `<div class="av-pic">${pic}</div>` : ''}
+        <div class="av-text"><h2 id="av-title">${escapeHtml(a.text)}</h2>${body ? `<p class="av-body">${body}</p>` : ''}</div></div>
+        ${url ? `<a class="av-btn" ${linkAttrs(url)}>${escapeHtml(String(a.btn || '').trim() || '前往看看')} <span aria-hidden="true">→</span></a>` : ''}</div>`;
+      const gap = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      if (gap > 0) document.body.style.paddingRight = gap + 'px';
+      history.pushState({ ann: 1 }, '');
+      d.showModal();
     }
 
     function paintAnnouncement(i) {
@@ -6275,7 +6495,12 @@ const CUSTOM_SITE_CONFIG = {
       holder.textContent = '';
       const url = safeUrl(it.url);
       let el;
-      if (url) {
+      if (annHasDetail(it)) {
+        el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'text-left font-bold cursor-pointer hover:underline hover:text-sakura-deep';
+        el.addEventListener('click', () => { if (!isEditMode) openAnnView(it); });
+      } else if (url) {
         el = document.createElement('a');
         el.href = url;
         if (!url.startsWith('#')) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
@@ -6303,6 +6528,10 @@ const CUSTOM_SITE_CONFIG = {
     function renderAnnouncements() {
       const bar = document.getElementById('announce-bar');
       if (announceTimer) { clearInterval(announceTimer); announceTimer = null; }
+      if (window.refreshBell) refreshBell();
+      const off = siteConfig.texts.announceBar === 'off';
+      bar.classList.toggle('ann-off', off);
+      if (off) { bar.classList.remove('hidden'); return; }   // 跑馬燈關閉：看不到、點不到，但位置留著，版面才不會往上跑
       const items = getAnnouncements();
       if (!items.length) {
         if (isEditMode) {
@@ -6394,6 +6623,21 @@ const CUSTOM_SITE_CONFIG = {
               </select>
               ${linkField}
             </div>
+            <label class="ann-check"><input type="checkbox" data-ann-pin${a.pin ? ' checked' : ''}> <svg class="pin-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 2h7.6c.9 0 1.3 1 .7 1.600L15.200 5v4.300l3 2.900c.9.9.3 2.300-.9 2.300H6.700c-1.200 0-1.800-1.400-.9-2.300l3-2.900V5L7.500 3.600C6.900 3 7.300 2 8.200 2z"/><path d="M12 14.500V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>置頂到鈴鐺通知</label>
+            <details class="ann-more"${a.open ? ' open' : ''}>
+              <summary>宣傳圖・內文・到期日${a.img || a.body || a.until ? `（${[a.img && '圖', a.body && '內文', a.until && (annExpired(a) ? '已到期' : '到期日')].filter(Boolean).join('・')}）` : '（選填）'}</summary>
+              <div class="ann-img-row">
+                <span class="ann-prev">${safeImageUrl(a.img) ? `<img src="${escapeAttr(a.preview || a.img)}" alt="">` : '16:9'}</span>
+                <div><input data-ann-x="img" type="text" inputmode="url" value="${escapeAttr(a.img)}" placeholder="宣傳圖網址，或按右邊上傳" aria-label="宣傳圖網址" class="${ROW_FIELD}">
+                <button type="button" data-ann-up>上傳宣傳圖</button> <small>建議 1280×720，會自動轉成小檔案</small></div>
+              </div>
+              <textarea data-ann-x="body" rows="4" placeholder="內文說明（可以換行，網址會自動變連結）。留空＝不會打開視窗" aria-label="內文說明" class="${ROW_FIELD}">${escapeHtml(a.body)}</textarea>
+              <div class="ann-two">
+                <label>按鈕文字<input data-ann-x="btn" type="text" value="${escapeAttr(a.btn)}" placeholder="前往看看" class="${ROW_FIELD}"></label>
+                <label>到期日（當天過後自動下架）<input data-ann-x="until" type="date" value="${escapeAttr(a.until)}" class="${ROW_FIELD}"></label>
+              </div>
+              <button type="button" data-ann-view>預覽這則公告</button>
+            </details>
           </div>`;
       }).join('');
     }
@@ -6402,9 +6646,10 @@ const CUSTOM_SITE_CONFIG = {
       const secs = sectionOptions();
       announceDraft = (siteConfig.announcements || []).map(a => {
         const type = announceTypeOf(a.url);
-        return { text: a.text || '', url: a.url || '', type: (type === 'section' && !secs.some(o => o.value === a.url)) ? 'web' : type };
+        return { text: a.text || '', url: a.url || '', pin: a.pin === true, img: a.img || '', body: a.body || '', btn: a.btn || '', until: a.until || '', type: (type === 'section' && !secs.some(o => o.value === a.url)) ? 'web' : type };
       });
       renderAnnounceList();
+      document.getElementById('announce-bar-on').checked = siteConfig.texts.announceBar !== 'off';
       document.getElementById('announce-modal').classList.remove('hidden');
     }
     function closeAnnounceModal() {
@@ -6422,7 +6667,11 @@ const CUSTOM_SITE_CONFIG = {
           url = normalizeWebUrl(a.url);
           if (!url) { showToast(`⚠️ 第 ${i + 1} 則公告：請輸入有效的網頁連結`); return; }
         }
-        list.push({ text, url });
+        const item = { text, url };
+        if (a.pin) item.pin = true;
+        ['img', 'body', 'btn', 'until'].forEach(k => { const v = String(a[k] || '').trim(); if (v) item[k] = v; });
+        if (item.img && !safeImageUrl(item.img)) { showToast(`⚠️ 第 ${i + 1} 則公告：宣傳圖網址不正確`); return; }
+        list.push(item);
       }
       siteConfig.announcements = list;
       persistConfig(false);
@@ -6831,6 +7080,37 @@ const CUSTOM_SITE_CONFIG = {
         if (last) { last.focus(); last.scrollIntoView({ block: 'nearest' }); }
       });
       const annList = document.getElementById('announce-list');
+      annList.addEventListener('change', (e) => {
+        const row = e.target.closest('.ann-row');
+        if (row && e.target.matches('[data-ann-pin]')) announceDraft[Number(row.dataset.annIdx)].pin = e.target.checked;
+      });
+      const annDraftOf = el => { const row = el.closest('.ann-row'); return row && announceDraft[Number(row.dataset.annIdx)]; };
+      annList.addEventListener('toggle', (e) => { if (e.target.matches('.ann-more')) { const a = annDraftOf(e.target); if (a) a.open = e.target.open; } }, true);
+      annList.addEventListener('input', (e) => { const k = e.target.dataset.annX, a = k && annDraftOf(e.target); if (a) { a[k] = e.target.value; if (k === 'img') a.preview = ''; } });
+      annList.addEventListener('change', (e) => { if (e.target.dataset.annX === 'img') renderAnnounceList(); });
+      annList.addEventListener('click', (e) => {
+        const a = annDraftOf(e.target);
+        if (a && e.target.closest('[data-ann-view]')) openAnnView({ text: a.text || '（公告標題）', body: a.body, btn: a.btn, img: a.preview || a.img, url: a.type === 'web' ? normalizeWebUrl(a.url) : a.type === 'section' ? a.url : '' });
+        const b = e.target.closest('[data-ann-up]');
+        if (!a || !b || !window.ribiUploadBg || !window.ribiUploadBg.ready()) return;
+        const pick = document.createElement('input');
+        pick.type = 'file'; pick.accept = 'image/*';
+        pick.onchange = async () => {
+          if (!pick.files[0]) return;
+          b.disabled = true; b.textContent = '上傳中…';
+          try {
+            const up = await window.ribiUploadBg(pick.files[0], 1280, 'news-');
+            a.img = up.url; a.preview = up.preview; showToast('✅ 宣傳圖上傳好了');
+          } catch (err) { showToast('⚠️ ' + err.message); }
+          renderAnnounceList();
+        };
+        pick.click();
+      });
+      document.getElementById('announce-bar-on').addEventListener('change', (e) => {
+        siteConfig.texts.announceBar = e.target.checked ? 'on' : 'off';
+        persistConfig(false);
+        renderAnnouncements();
+      });
       annList.addEventListener('input', (e) => {
         const row = e.target.closest('.ann-row'); if (!row) return;
         const a = announceDraft[Number(row.dataset.annIdx)]; if (!a) return;
@@ -9549,10 +9829,10 @@ const CUSTOM_SITE_CONFIG = {
     } catch (e) { status(e.message, 'err'); }
   }
   // 給「🌄 設定背景」用：固定縮到最長邊 2000px 後上傳，回傳網址
-  window.ribiUploadBg = async function (file) {
+  window.ribiUploadBg = async function (file, max = 2000, prefix = 'bg-') {
     if (!file.type.startsWith('image/')) throw new Error('請選擇圖片檔喔');
-    const { blob, ext } = await prepareImage(file, 2000);
-    const path = IMAGE_REPO.folder + '/' + makeFileName('bg-' + file.name, ext);
+    const { blob, ext } = await prepareImage(file, max);
+    const path = IMAGE_REPO.folder + '/' + makeFileName(prefix + file.name, ext);
     await putFile(IMAGE_REPO, path, bytesToBase64(new Uint8Array(await blob.arrayBuffer())), 'Add files via upload');
     return { url: 'https://raw.githubusercontent.com/' + IMAGE_REPO.owner + '/' + IMAGE_REPO.repo + '/' + IMAGE_REPO.branch + '/' + encPath(path), preview: URL.createObjectURL(blob) };
   };
@@ -10181,5 +10461,224 @@ document.addEventListener('input', e => {
     });
   }, TICK);
 }catch(e){}})();
+</script>
+<script id="yt-bell-js">
+  /* 🔔 YouTube 更新通知：自動讀頻道的公開更新清單，不用金鑰、也不用每次手動更新網站 */
+  (function () {
+    const MAIN = 'UCXQJrgBfTc9uVvHOi2eQSMg', VOD = 'UCT898tAtwev6QOHPMWJabOw';   // 主頻道、直播存檔副頻道
+    const MORE = 'https://www.youtube.com/@Ribi_Yazawa/videos';
+    const KEY = 'ribi-yt-cache', READ = 'ribi-yt-read', TTL = 20 * 60e3, SHOW = 10;
+    const $ = id => document.getElementById(id);
+    const wrap = $('yt-wrap'), btn = $('yt-btn'), num = $('yt-num'), panel = $('yt-panel');
+    if (!wrap) return;
+    const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+    const T = () => siteConfig.texts, on = k => T()[k] !== 'off';
+    const plain = s => new DOMParser().parseFromString(String(s || ''), 'text/html').documentElement.textContent.trim();
+    // 備用清單：讀不到 YouTube 時先顯示這些；之後每次在編輯模式發布，都會自動換成當時最新的
+    const BACKUP = [
+      {"id": "AYJXSU2YSCo", "title": "《Dressmaker┊針影裁夢》# 02 繼續來遊玩這款少女心的遊戲！┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker", "at": 1797453061000, "kind": "video"},
+      {"id": "1iAeQTZyEY0", "title": "《Dressmaker┊針影裁夢》# 01 少女們的夢想職業！！莉比醬要開始來當服裝設計師了～～┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker", "at": 1797224121000, "kind": "video"},
+      {"id": "rUz-Djwpoi4", "title": "《青鬼2》# 02 看我又會在同一個區塊迷路多久！也許有可能鬼轉遊戲喔！｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber", "at": 1797219245000, "kind": "video"},
+      {"id": "zLZIZee2jww", "title": "尷尬的...只有我嗎wwww🤣【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber #台v", "at": 1797047137000, "kind": "short"},
+      {"id": "mQWaz5CqscA", "title": "小さなてのひら🍡😭謝謝麻枝准老師帶給我們的感動...《CLANNAD ～AFTER STORY～》", "at": 1796855402000, "kind": "short"},
+      {"id": "jw41we9WRCQ", "title": "吃飯時間必看短片！！！👍【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber #台v", "at": 1796787904000, "kind": "short"},
+      {"id": "3x5GLCbgymk", "title": "《青鬼2》啊哈哈...又又又見面了😧⁉️｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber", "at": 1796558183000, "kind": "video"},
+      {"id": "vLuHMDNHTCk", "title": "【#紀念歌回】圖奇2千追紀念！好久沒有唱歌了～～✨٩(*' ' *)┊🔴圖奇雙開┊#台灣Vtuber #初見歡迎 #台v", "at": 1796251034000, "kind": "video"},
+      {"id": "tQ4yegBegbo", "title": "【首次挑戰#台詞回】圖奇2千追紀念！抽到什麼說什麼欸嘿～✨ ｜🔴圖奇雙開｜#台灣Vtuber #初見歡迎 #台v", "at": 1796020727000, "kind": "video"},
+      {"id": "-tpvj2YKvFA", "title": "這台詞真的可以嗎...⁉️#台灣vtuber #台v【台詞回剪輯 / 魔法少女莉比醬】", "at": 1796018291000, "kind": "short"}
+    ];
+    const backup = () => { try { const b = JSON.parse(T().ytBackup); if (Array.isArray(b) && b.length) return b; } catch (e) {} return BACKUP; };
+    let real = [], tests = [], lastFetch = 0;
+    let readIds = store.get(READ); if (!Array.isArray(readIds)) readIds = [];   // 已讀的影片
+
+    async function get(url) {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+      try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); }
+      finally { clearTimeout(t); }
+    }
+    async function loadChannel(id, vod) {
+      try {
+        const j = JSON.parse(await get('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=' + id)));
+        if (j.status !== 'ok' || !Array.isArray(j.items)) throw new Error(j.message || '讀取失敗');
+        return j.items.map(i => {
+          const m = /(?:v=|shorts\/|video:)([\w-]{11})/.exec(i.link + ' ' + i.guid);
+          const at = Date.parse(String(i.pubDate).replace(' ', 'T') + 'Z');
+          return m && { id: m[1], title: plain(i.title), at: at || 0, kind: vod ? 'vod' : /\/shorts\//.test(i.link) ? 'short' : 'video' };
+        }).filter(Boolean);
+      } catch (e) {
+        // 備援：只拿得到最新一支（沒有時間）
+        const m = /^(.*) - https:\/\/youtu\.be\/([\w-]{11})\s*$/s.exec(await get('https://decapi.me/youtube/latest_video?id=' + id));
+        if (!m) throw e;
+        return [{ id: m[2], title: plain(m[1]), at: 0, kind: vod ? 'vod' : 'video' }];
+      }
+    }
+    async function load(force) {
+      const want = MAIN + (on('ytVod') ? '+' + VOD : ''), c = store.get(KEY);
+      const old = backup();
+      real = c && c.want === want && Array.isArray(c.items) && c.items.length && !(c.items[0].at < old[0].at) ? c.items : old;
+      if (!force && c && c.want === want && Date.now() - c.time < TTL) return { ok: true };
+      lastFetch = Date.now();
+      const jobs = [loadChannel(MAIN, false)];
+      if (on('ytVod')) jobs.push(loadChannel(VOD, true));
+      const res = await Promise.allSettled(jobs), good = res.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
+      if (good.length) {
+        const dated = good.filter(v => v.at).sort((a, b) => b.at - a.at);
+        const extra = good.filter(v => !v.at && !real.some(o => o.id === v.id));   // 備援服務沒有時間：只補沒看過的
+        real = extra.concat(dated.length ? dated : real);
+        if (CAN_EDIT && dated.length) T().ytBackup = JSON.stringify(dated.slice(0, SHOW)).replace(/</g, '\\u003c');
+        store.set(KEY, { want, time: Date.now(), items: real });
+      }
+      return { ok: res.every(r => r.status === 'fulfilled'), got: good.length };
+    }
+
+    const list = () => tests.concat(real.filter(v => v.kind === 'short' ? on('ytShorts') : v.kind === 'vod' ? on('ytVod') : true)).slice(0, SHOW);
+    const isNew = v => v.test ? !v.read : !readIds.includes(v.id) && v.at > Date.now() - (Number(T().ytDays) || 7) * 864e5;
+    const message = v => T()[{ video: 'ytMsgVideo', short: 'ytMsgShort', vod: 'ytMsgVod' }[v.kind]] || '';
+    const label = { video: '影片', short: 'Shorts', vod: '直播存檔' };
+    const link = v => v.kind === 'short' ? 'https://www.youtube.com/shorts/' + v.id : 'https://www.youtube.com/watch?v=' + v.id;
+    // 影片用 16:9 縮圖；Shorts 取中間直的那一塊
+    const pic = v => 'https://i.ytimg.com/vi/' + v.id + (v.kind === 'short' ? '/hqdefault.jpg' : '/mqdefault.jpg');
+    function ago(t) {
+      if (!t) return '最新';
+      const m = Math.max(0, Math.round((Date.now() - t) / 6e4));
+      if (m < 1) return '剛剛';
+      if (m < 60) return m + ' 分鐘前';
+      if (m < 1440) return Math.floor(m / 60) + ' 小時前';
+      if (m < 10080) return Math.floor(m / 1440) + ' 天前';
+      if (m < 43200) return Math.floor(m / 10080) + ' 週前';
+      const d = new Date(t); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+    }
+    // 置頂公告：用文字當記號，改過內容就會重新算新的
+    let pinSeen = store.get('ribi-pin-seen'); if (!Array.isArray(pinSeen)) pinSeen = [];
+    const pins = () => getAnnouncements().filter(a => a.pin === true);
+    const pinNew = a => !pinSeen.includes(a.text);
+    const PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 2h7.6c.9 0 1.3 1 .7 1.600L15.200 5v4.300l3 2.900c.9.9.3 2.300-.9 2.300H6.700c-1.200 0-1.800-1.400-.9-2.300l3-2.900V5L7.500 3.600C6.900 3 7.300 2 8.200 2z"/><path d="M12 14.500V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    function pinHtml() {
+      return pins().map(a => {
+        const url = safeUrl(a.url), cls = 'yt-pin' + (pinNew(a) ? ' is-new' : '');
+        const pic = annImg(a, 'yt-pin-img');
+        const inner = (pic ? '<span class="yt-pin-pic">' + pic + PIN + '</span>' : PIN) + '<span class="yt-txt"><span class="yt-msg" style="display:block">公告</span><span class="yt-title">' + escapeHtml(a.text) + '</span></span>';
+        if (annHasDetail(a)) return `<button type="button" class="${cls}" data-ann-open>${inner}<i class="yt-go" aria-hidden="true" style="font-style:normal">›</i></button>`;
+        return url ? `<a class="${cls}" ${linkAttrs(url)}>${inner}<i class="yt-go" aria-hidden="true" style="font-style:normal">${url[0] === '#' ? '↓' : '↗'}</i></a>` : `<div class="${cls}">${inner}</div>`;
+      }).join('');
+    }
+    function badge() {
+      wrap.hidden = !on('ytOn');
+      const n = unread();
+      num.textContent = n ? (n > 9 ? '9+' : n) : '';
+      btn.classList.toggle('has-new', n > 0);
+      btn.setAttribute('aria-label', '通知' + (n ? '，有 ' + n + ' 則新的' : ''));
+    }
+    function drawPanel() {
+      const items = list();
+      const top = pinHtml();
+      panel.innerHTML = '<div class="yt-list">' + (top ? '<div class="yt-pins">' + top + '</div>' : '') + (items.length ? items.map(v => {
+        const fresh = isNew(v);
+        return `<a class="yt-item${fresh ? ' is-new' : ''}" href="${link(v)}" target="_blank" rel="noopener noreferrer">
+          <span class="yt-pic${v.kind === 'short' ? ' is-short' : ''}"><img src="${pic(v)}" alt="" decoding="async" draggable="false"></span>
+          <span class="yt-txt"><span class="yt-msg" style="display:block">${escapeHtml(fresh && message(v) || label[v.kind])}</span>
+          <span class="yt-title">${escapeHtml(v.title)}</span><span class="yt-time" style="display:block">${ago(v.at)}</span></span></a>`;
+      }).join('') : '<p class="yt-empty">現在讀不到影片清單，<br><a href="' + MORE + '" target="_blank" rel="noopener noreferrer">先到頻道逛逛吧～ ↗</a></p>') + '</div>'
+        + '<button type="button" class="yt-more"></button>';
+      drawMore();
+    }
+    const unread = () => list().filter(isNew).length + pins().filter(pinNew).length;
+    function drawMore() {
+      const b = panel.querySelector('.yt-more'), n = unread();
+      if (b) { b.disabled = !n; b.textContent = n ? '全部已讀' : '都看完囉～♡'; }
+    }
+    // 點過的那一則算已讀；按「全部已讀」就一次清掉
+    function markRead(items, notes) {
+      items.forEach(v => { if (v.test) v.read = true; else if (!readIds.includes(v.id)) readIds.push(v.id); });
+      notes.forEach(a => { if (!pinSeen.includes(a.text)) pinSeen.push(a.text); });
+      readIds = readIds.slice(-80); store.set(READ, readIds);
+      pinSeen = pinSeen.slice(-30); store.set('ribi-pin-seen', pinSeen);
+      badge(); drawMore();
+    }
+    function open(yes) {
+      if (yes === !panel.hidden) return;
+      if (yes) {
+        const hdr = $('site-header');
+        if (hdr.classList.contains('nav-open')) $('nav-toggle').click();
+        drawPanel();
+      }
+      panel.hidden = !yes;
+      document.body.classList.toggle('yt-open', yes);
+      if (!yes) panel.innerHTML = '';
+      btn.setAttribute('aria-expanded', String(yes));
+    }
+
+    window.refreshBell = () => { badge(); if (!panel.hidden) drawPanel(); };
+    panel.addEventListener('click', e => {
+      if (e.target.closest('.yt-more')) {
+        const box = panel.querySelector('.yt-list'), y = box ? box.scrollTop : 0;
+        markRead(list(), pins()); drawPanel();
+        if (box) panel.querySelector('.yt-list').scrollTop = y;
+        return;
+      }
+      const row = e.target.closest('.yt-item, .yt-pin');
+      if (!row) return;
+      const pin = row.classList.contains('yt-pin'), i = [...panel.querySelectorAll(pin ? '.yt-pin' : '.yt-item')].indexOf(row);
+      const note = pin && pins()[i];
+      markRead(pin ? [] : [list()[i]], pin ? [note] : []);
+      if (note && row.matches('[data-ann-open]')) { open(false); openAnnView(note); return; }
+      row.classList.remove('is-new');
+    });
+    panel.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) open(false); });
+    btn.addEventListener('click', () => open(panel.hidden));
+    document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) open(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+    window.addEventListener('scroll', () => { const h = $('site-header').classList; if (h.contains('hdr-float') && !h.contains('hdr-show')) open(false); }, { passive: true });
+
+    // 等網站本身都載好才去讀，不拖慢開場
+    const start = () => {
+      real = backup();
+      badge();
+      if (!on('ytOn')) return;
+      load().then(badge);
+    };
+    if (document.readyState === 'complete') setTimeout(start, 1500); else window.addEventListener('load', () => setTimeout(start, 1500));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && on('ytOn') && lastFetch && Date.now() - lastFetch > TTL) load().then(badge); });
+
+    // ---------- 後台 ----------
+    const modal = $('yt-modal');
+    if (!modal) return;
+    const say = s => { $('yt-status').textContent = s; };
+    $('btn-yt').addEventListener('click', () => {
+      openEditMenu('');
+      modal.querySelectorAll('[data-yt-set]').forEach(i => { if (i.type === 'checkbox') i.checked = on(i.dataset.ytSet); else i.value = T()[i.dataset.ytSet] || ''; });
+      modal.hidden = false;
+    });
+    modal.addEventListener('input', e => {
+      const k = e.target.dataset.ytSet;
+      if (!k) return;
+      T()[k] = e.target.type === 'checkbox' ? (e.target.checked ? 'on' : 'off') : e.target.value;
+      persistConfig(false);
+      badge();
+      if (k === 'ytVod' && e.target.checked) load().then(badge);
+    });
+    modal.addEventListener('click', async e => {
+      if (e.target === modal) { modal.hidden = true; return; }
+      const b = e.target.closest('[data-yt]'); if (!b) return;
+      const act = b.dataset.yt;
+      if (act === 'close') modal.hidden = true;
+      else if (act === 'check') {
+        say('讀取中…');
+        const r = await load(true).catch(() => ({ ok: false, got: 0 }));
+        badge();
+        say(r.got ? (r.ok ? '✅ 讀取成功' : '⚠️ 有一個頻道讀取失敗，其他正常') + '，抓到 ' + r.got + ' 支\n' + real.slice(0, 5).map(v => '・' + label[v.kind] + '｜' + ago(v.at) + '｜' + v.title).join('\n')
+          : '❌ 現在讀不到 YouTube，訪客會先看到備用清單，晚點再試試');
+      } else if (act === 'reset') {
+        tests = []; readIds = []; pinSeen = []; store.set('ribi-pin-seen', []); store.set(READ, []);
+        badge(); say('♻️ 測試資料清掉了，已讀紀錄也重置了（' + (Number(T().ytDays) || 7) + ' 天內的影片和置頂公告會重新變成新的）');
+      } else {
+        const same = real.find(v => v.kind === act) || real[0];
+        tests.unshift({ test: true, kind: act, id: same ? same.id : 'AYJXSU2YSCo', title: '【測試】' + (same ? same.title : '這是測試用的影片標題'), at: Date.now() });
+        modal.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        badge(); open(false);
+      }
+    });
+  })();
 </script>
 </body></html>
