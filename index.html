@@ -1564,6 +1564,8 @@
     #yt-wrap[hidden] { display: none; }
     #yt-btn { position: relative; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; color: #E85A7F; cursor: pointer; }
     #yt-btn svg { width: 1.5rem; height: 1.5rem; transform-origin: 50% 10%; }
+    /* 電腦版：滑鼠靠近就變色；手機寬度不套用，按下去才變 */
+    @media (hover: hover) and (min-width: 640px) { #yt-btn:not([aria-expanded="true"]):hover svg path { fill: #FFB3CB; } }
     /* 按下去縮一下；清單打開時鈴鐺變成實心深粉（手機、電腦都有） */
     #yt-btn, #nav-toggle { -webkit-tap-highlight-color: transparent; transition: color .2s, transform .2s cubic-bezier(.34, 1.56, .64, 1); }
     #yt-btn svg path { fill: transparent; transition: fill .2s; }
