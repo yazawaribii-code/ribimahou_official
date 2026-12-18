@@ -33,6 +33,100 @@
 </style>
 
   <meta charset="UTF-8">
+<script id="img-guard-js">
+  // 🔒 圖片保護（只對訪客，?edit 編輯模式不啟用）：
+  // <img> 標籤從一開始就只放透明圖，真正的圖在背後載好後用 CSS 背景畫上去，外觀和位置都不變。
+  // 閱讀模式、長按和「另存圖片」只會拿到透明圖。之後新增的圖片也會自動套用，不用另外設定。
+  // ⚠️ 截圖或開發者工具仍然拿得到，重要的圖請加浮水印。
+  (function () {
+    if (new URLSearchParams(location.search).has('edit') || !window.MutationObserver || !window.IntersectionObserver) return;
+    const P = HTMLImageElement.prototype, E = Element.prototype;
+    const nSrc = Object.getOwnPropertyDescriptor(P, 'src'), nDone = Object.getOwnPropertyDescriptor(P, 'complete'), nWide = Object.getOwnPropertyDescriptor(P, 'naturalWidth');
+    const nGet = E.getAttribute, nDel = E.removeAttribute;
+    const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#g';
+    const FIT = { cover: 'cover', contain: 'contain', 'scale-down': 'contain', none: 'auto', fill: '100% 100%' };
+    const all = new WeakMap(), urls = [];
+    const skip = u => !u || /^data:image\/(gif|svg)/i.test(u);   // 空白圖、內建的示意插圖不用保護
+    const put = (img, u) => nSrc.set.call(img, u);
+    // 跟原圖一樣大的透明圖，這樣版面完全不會動
+    const clear = (w, h) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>`) + '#g';
+    const look = img => img.className + '|' + img.style.objectFit + '|' + img.style.objectPosition;
+
+    function paint(img, s) {
+      const cs = getComputedStyle(img), st = img.style;
+      st.backgroundImage = 'url(' + JSON.stringify(s.shown) + ')';
+      st.backgroundSize = FIT[cs.objectFit] || '100% 100%';
+      st.backgroundPosition = cs.objectPosition;
+      st.backgroundRepeat = 'no-repeat';
+      st.backgroundOrigin = st.backgroundClip = 'content-box';
+      s.look = look(img);
+    }
+    function wipe(img, s) { s.shown = ''; s.keep = null; img.style.backgroundImage = ''; }
+
+    function set(img, s, u) {
+      s.job++; s.real = u; s.state = ''; near.unobserve(img);
+      if (skip(u)) { wipe(img, s); delete img.dataset.g; put(img, u); return; }
+      s.state = 'wait';
+      let i = urls.indexOf(u); if (i < 0) i = urls.push(u) - 1;
+      img.dataset.g = i;
+      // 備援網址也先收起來，載入失敗時才放回去
+      ['orig', 'fb'].forEach(k => { if (k in img.dataset) { s[k] = img.dataset[k]; delete img.dataset[k]; } });
+      if (!s.shown && nSrc.get.call(img) !== BLANK) put(img, BLANK);
+      if (img.loading === 'lazy') near.observe(img); else fetchPic(img, s);
+    }
+    function fetchPic(img, s) {
+      near.unobserve(img);
+      const job = ++s.job, im = new Image();
+      if (img.fetchPriority) im.fetchPriority = img.fetchPriority;
+      im.onload = () => {
+        const go = () => {
+          if (s.job !== job) return;
+          s.shown = im.src; s.keep = im; s.state = 'ok';
+          paint(img, s);
+          put(img, clear(im.naturalWidth, im.naturalHeight));   // 這時才會觸發原本的 load
+        };
+        im.decode ? im.decode().then(go, go) : go();
+      };
+      im.onerror = () => {
+        if (s.job !== job) return;
+        s.state = 'bad'; wipe(img, s);
+        ['orig', 'fb'].forEach(k => { if (s[k] != null) img.dataset[k] = s[k]; });
+        img.dispatchEvent(new Event('error'));
+      };
+      im.src = s.real;
+    }
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const s = all.get(e.target); if (s && s.state === 'wait') fetchPic(e.target, s); } }), { rootMargin: '1200px' });
+
+    // 讓網站其他程式看到的仍是原本的網址和載入狀態
+    function take(img) {
+      if (all.has(img) || img.closest('#magic-loader')) return;
+      const s = { job: 0, real: '', state: '', shown: '', keep: null };
+      const was = nGet.call(img, 'src'), copy = img.dataset.g;
+      all.set(img, s);
+      Object.defineProperties(img, {
+        src: { configurable: true, get: () => s.state ? new URL(s.real, document.baseURI).href : nSrc.get.call(img), set: v => set(img, s, String(v)) },
+        currentSrc: { configurable: true, get: () => img.src },
+        complete: { configurable: true, get: () => s.state === 'wait' ? false : s.state === 'bad' ? true : nDone.get.call(img) },
+        naturalWidth: { configurable: true, get: () => s.state === 'wait' || s.state === 'bad' ? 0 : nWide.get.call(img) },
+        getAttribute: { configurable: true, value: n => n === 'src' && s.state ? s.real : nGet.call(img, n) },
+        removeAttribute: { configurable: true, value: n => { if (n === 'src') { s.job++; s.real = s.state = ''; near.unobserve(img); wipe(img, s); delete img.dataset.g; } nDel.call(img, n); } }
+      });
+      attrs.observe(img, { attributes: true, attributeFilter: ['class', 'style'] });
+      if (copy != null && urls[copy]) { if (img.style.backgroundImage) s.shown = urls[copy]; set(img, s, urls[copy]); }   // 複製出來的卡片
+      else if (was && !skip(was)) set(img, s, was);
+    }
+    const attrs = new MutationObserver(ms => new Set(ms.map(m => m.target)).forEach(img => {
+      const s = all.get(img);
+      if (s && s.shown && s.state === 'ok' && (!img.style.backgroundImage || s.look !== look(img))) paint(img, s);
+    }));
+    new MutationObserver(ms => {
+      ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'IMG') take(n); else n.querySelectorAll('img').forEach(take); } }));
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    // 透明小點本身載入完成不算數
+    document.addEventListener('load', e => { const s = all.get(e.target); if (s && s.state === 'wait') e.stopImmediatePropagation(); }, true);
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => [...document.images].forEach(img => { const s = all.get(img); if (s && s.state === 'ok') paint(img, s); }), 120); });
+  })();
+</script>
   <!-- App 內建瀏覽器（IG／FB／Threads／LINE）效能比較弱 → 加上 .inapp，自動切換成省電模式 -->
   <script>(function(){try{if(/Instagram|FBAN|FBAV|FB_IAB|Barcelona|Threads|\bLine\//i.test(navigator.userAgent))document.documentElement.classList.add('inapp');}catch(e){}})();</script>
   <style>
@@ -5616,7 +5710,7 @@ const CUSTOM_SITE_CONFIG = {
       const thumbEl = document.getElementById('featured-video-thumb');
       if (!video) {
         stopFeaturedEmbed();
-        if (thumbEl) { thumbEl.removeAttribute('src'); thumbEl.dataset.key = ''; }
+        if (thumbEl) { thumbEl.removeAttribute('src'); thumbEl._key = ''; }
         document.getElementById('featured-video-title').textContent = '目前尚未選擇主打影片';
         document.getElementById('featured-video-desc').textContent = '可點擊下方精選影片卡片或還原已刪除卡片';
         document.getElementById('featured-side-title').textContent = '精選翻唱作品';
@@ -5630,8 +5724,8 @@ const CUSTOM_SITE_CONFIG = {
       if (thumbEl) {
         const vi = getVideoImage(video);
         const key = video.id + '|' + vi.src;
-        if (thumbEl.dataset.key !== key) {
-          thumbEl.dataset.key = key;
+        if (thumbEl._key !== key) {
+          thumbEl._key = key;
           thumbEl.dataset.orig = vi.src;
           thumbEl.dataset.fb = vi.fb;
           delete thumbEl.dataset.retried;
