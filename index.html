@@ -1564,6 +1564,13 @@
     #yt-wrap[hidden] { display: none; }
     #yt-btn { position: relative; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; color: #E85A7F; cursor: pointer; }
     #yt-btn svg { width: 1.5rem; height: 1.5rem; transform-origin: 50% 10%; }
+    /* 按下去縮一下；清單打開時鈴鐺變成實心深粉（手機、電腦都有） */
+    #yt-btn, #nav-toggle { -webkit-tap-highlight-color: transparent; transition: color .2s, transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+    #yt-btn svg path { fill: transparent; transition: fill .2s; }
+    #yt-btn:active, #site-header #nav-toggle:active { color: #FF7FA6; transform: scale(.84); }
+    #yt-btn[aria-expanded="true"], #site-header #nav-toggle[aria-expanded="true"] { color: #E85A7F; }
+    #yt-btn[aria-expanded="true"] svg { animation: none; }
+    #yt-btn[aria-expanded="true"] svg path { fill: currentColor; }
     #yt-btn:focus-visible, .yt-item:focus-visible, .yt-more:focus-visible { outline: 2.5px solid #E85A7F; outline-offset: -2px; border-radius: 6px; }
     #yt-btn.has-new svg { animation: yt-ring 5s ease-in-out 1s 3; }
     @keyframes yt-ring { 0%, 14%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(13deg); } 4%, 8%, 12% { transform: rotate(-13deg); } }
@@ -1647,7 +1654,7 @@
     .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: #FFEEF4; transition: background-color .2s; }
     .yt-more:disabled { cursor: default; background: #FFF6F9; color: #9A6B7A; }
     .yt-empty a { color: #D6436F; text-decoration: underline; text-underline-offset: 3px; }
-    @media (hover: hover) { .yt-more:disabled:hover { background: #FFF6F9; } .yt-item:hover { background: #FFE8EF; } a.yt-pin:hover, button.yt-pin:hover { background: #FFDCE7; } .yt-more:not(:disabled):hover { background: #FFDFE9; } #yt-btn:hover { color: #C73C6C; } }
+    @media (hover: hover) { .yt-more:disabled:hover { background: #FFF6F9; } .yt-item:hover { background: #FFE8EF; } a.yt-pin:hover, button.yt-pin:hover { background: #FFDCE7; } .yt-more:not(:disabled):hover { background: #FFDFE9; } }
     @media (min-width: 640px) { #site-header #nav-menu { margin-left: auto; } #yt-wrap { order: 10; } }
     /* 平板：選單自己一排，鈴鐺固定在右上角 */
     @media (min-width: 640px) and (max-width: 1023px) { #yt-wrap { position: absolute; right: .25rem; top: .35rem; } }
