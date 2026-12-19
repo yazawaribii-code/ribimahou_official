@@ -1594,8 +1594,6 @@
     }
     @keyframes yt-in { from { opacity: 0; transform: translateY(-6px); } }
     #yt-panel:not([hidden]) { display: flex; flex-direction: column; max-height: min(76vh, 36rem); }
-    .yt-pins { background: linear-gradient(100deg, rgba(255, 178, 203, .5), rgba(255, 208, 224, .5)); }   /* 置頂＝柔粉；下面的影片＝奶白 */
-    .yt-pin:not(:last-child)::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85) 15%, rgba(255, 255, 255, .85) 85%, transparent) !important; }
     .yt-more { flex: none; }
     .yt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     .yt-list::-webkit-scrollbar { width: 6px; }
@@ -1604,7 +1602,7 @@
     .yt-list::-webkit-scrollbar-button { display: none; }
     .yt-item { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; transition: background-color .2s; }
     .yt-item, .yt-pin { position: relative; }
-    .yt-item::after, .yt-pin:not(:last-child)::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 130, 165, .38) 15%, rgba(240, 130, 165, .38) 85%, transparent); }
+    .yt-item::after, .yt-pin::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 130, 165, .38) 15%, rgba(240, 130, 165, .38) 85%, transparent); }
     .yt-item:last-child::after { display: none; }
     .yt-pic { flex: none; width: 7rem; height: 3.95rem; border-radius: 6px; overflow: hidden; background: #FFE3EB; }
     .yt-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
