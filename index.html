@@ -1578,16 +1578,26 @@
     @keyframes yt-ring { 0%, 14%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(13deg); } 4%, 8%, 12% { transform: rotate(-13deg); } }
     #yt-num { position: absolute; top: .05rem; right: 0; min-width: 1.1rem; height: 1.1rem; padding: 0 .25rem; border-radius: 9px; background: #E85A7F; color: #fff; font-size: .68rem; font-weight: 800; line-height: 1.1rem; text-align: center; box-shadow: 0 0 0 2px #FFF3F7; }
     #yt-num:empty { display: none; }
-    #yt-panel { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 60; width: 24rem; border-radius: 12px; overflow: hidden; background: #FFFBFC; color: #5A3E46; text-align: left; box-shadow: 0 12px 34px -8px rgba(200, 70, 120, .35); animation: yt-in .22s ease-out; }
+    #yt-panel { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 60; width: 24rem; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, rgba(255, 250, 252, .97), rgba(255, 238, 245, .95)); color: #5A3E46; text-align: left; border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 14px 38px -10px rgba(200, 70, 120, .38), inset 0 1px 0 #fff; animation: yt-in .22s ease-out; }
     #yt-panel[hidden] { display: none; }
+    @media (min-width: 640px) {
+      @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        html:not(.inapp) #yt-panel { background: linear-gradient(170deg, rgba(255, 252, 253, .84), rgba(255, 240, 246, .76)); -webkit-backdrop-filter: blur(30px) saturate(1.1); backdrop-filter: blur(30px) saturate(1.1); }
+      }
+    }
     @keyframes yt-in { from { opacity: 0; transform: translateY(-6px); } }
     #yt-panel:not([hidden]) { display: flex; flex-direction: column; max-height: min(76vh, 36rem); }
-    .yt-pins { border-bottom: 2px solid #FFC9D8; }
+    .yt-pins { background: linear-gradient(180deg, rgba(255, 205, 222, .38), rgba(255, 205, 222, .12)); }
     .yt-more { flex: none; }
-    .yt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #FFB3C6 transparent; }
+    .yt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .yt-list::-webkit-scrollbar { width: 6px; }
+    .yt-list::-webkit-scrollbar-track { background: transparent; }
+    .yt-list::-webkit-scrollbar-thumb { background: rgba(240, 112, 154, .45); border: 0; border-radius: 6px; }
+    .yt-list::-webkit-scrollbar-button { display: none; }
     .yt-item { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; transition: background-color .2s; }
-    .yt-item + .yt-item { border-top: 1px solid #FFE0E9; }
-    .yt-item.is-new { background: #FFF1F5; }
+    .yt-item, .yt-pin { position: relative; }
+    .yt-item::after, .yt-pin:not(:last-child)::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 130, 165, .38) 15%, rgba(240, 130, 165, .38) 85%, transparent); }
+    .yt-item:last-child::after { display: none; }
     .yt-pic { flex: none; width: 7rem; height: 3.95rem; border-radius: 6px; overflow: hidden; background: #FFE3EB; }
     .yt-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .yt-pic.is-short { height: 5.2rem; background: none; display: flex; justify-content: center; }
@@ -1603,8 +1613,7 @@
     #announce-bar.ann-off { visibility: hidden; }
     @media (max-width: 639px) { #announce-bar.ann-off { height: .5rem; margin-top: 0; overflow: hidden; } }
     /* 置頂公告 */
-    .yt-pin { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; background: #FFE9F0; transition: background-color .2s; }
-    .yt-pin + .yt-pin { border-top: 1px dashed #FFB9CC; }
+    .yt-pin { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; transition: background-color .2s; }
     .yt-pin > svg { flex: none; width: 1.25rem; height: 1.25rem; color: #FF7FA6; transform: rotate(28deg); }
     button.yt-pin { width: 100%; text-align: left; color: inherit; cursor: pointer; }
     .yt-pin-pic { position: relative; flex: none; width: 7rem; height: 3.95rem; border-radius: 6px; background: #FFDCE7; }
@@ -1613,7 +1622,7 @@
     .yt-pin .yt-title { display: block; }   /* 沒有內文的公告：完整顯示 */
     button.yt-pin .yt-title { display: -webkit-box; -webkit-line-clamp: 3; }   /* 點得開的：最多三行 */
     .yt-pin .yt-go { flex: none; color: #E85A7F; font-weight: 900; }
-    .yt-pin.is-new .yt-msg::after { content: 'NEW'; display: inline-block; margin-left: .45rem; padding: 0 .35rem; border-radius: 3px; background: #E85A7F; color: #fff; font-size: .62rem; line-height: 1.5; vertical-align: .08em; }
+    .yt-pin.is-new .yt-msg::after { content: 'NEW'; display: inline-block; margin-left: .45rem; padding: 0 .35rem; border-radius: 3px; background: #FF7FA6; color: #fff; font-size: .62rem; line-height: 1.5; vertical-align: .08em; }
     .yt-pin:focus-visible { outline: 2.5px solid #E85A7F; outline-offset: -2px; }
     /* 公告視窗：電腦在中間、手機從下面滑上來 */
     #ann-view { width: min(92vw, 36rem); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: #5A3E46; overflow: visible; }
@@ -1653,10 +1662,10 @@
     .ann-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
     .ann-two label { font-size: .74rem; font-weight: 800; }
     .yt-empty { padding: 1.6rem 1.2rem; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.7; }
-    .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: #FFEEF4; transition: background-color .2s; }
-    .yt-more:disabled { cursor: default; background: #FFF6F9; color: #9A6B7A; }
+    .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: rgba(255, 255, 255, .45); box-shadow: 0 -1px 0 rgba(255, 190, 210, .55); transition: background-color .2s; }
+    .yt-more:disabled { cursor: default; background: rgba(255, 255, 255, .3); color: #9A6B7A; }
     .yt-empty a { color: #D6436F; text-decoration: underline; text-underline-offset: 3px; }
-    @media (hover: hover) { .yt-more:disabled:hover { background: #FFF6F9; } .yt-item:hover { background: #FFE8EF; } a.yt-pin:hover, button.yt-pin:hover { background: #FFDCE7; } .yt-more:not(:disabled):hover { background: #FFDFE9; } }
+    @media (hover: hover) { .yt-item:hover { background: rgba(255, 255, 255, .55); } a.yt-pin:hover, button.yt-pin:hover { background: rgba(255, 255, 255, .5); } .yt-more:not(:disabled):hover { background: rgba(255, 255, 255, .75); } }
     @media (min-width: 640px) { #site-header #nav-menu { margin-left: auto; } #yt-wrap { order: 10; } }
     /* 平板：選單自己一排，鈴鐺固定在右上角 */
     @media (min-width: 640px) and (max-width: 1023px) { #yt-wrap { position: absolute; right: .25rem; top: .35rem; } }
@@ -10657,11 +10666,34 @@ document.addEventListener('input', e => {
     window.addEventListener('scroll', () => { const h = $('site-header').classList; if (h.contains('hdr-float') && !h.contains('hdr-show')) open(false); }, { passive: true });
 
     // 等網站本身都載好才去讀，不拖慢開場
+    // 先在背景把清單的圖抓好，打開鈴鐺就能馬上看到：
+    // 一定等網站本身載完才開始、一張一張來、用最低優先順序，不跟畫面上的圖搶網路；粉絲開省流量模式時不預抓
+    const warmed = new Map();
+    let warming = false;
+    async function warm(now) {
+      const net = navigator.connection;
+      if (warming || !on('ytOn') || (!now && net && (net.saveData || /2g/.test(net.effectiveType || '')))) return;
+      warming = true;
+      const urls = pins().map(a => safeImageUrl(a.img)).filter(Boolean).map(u => optimizeImageUrl(u)).concat(list().slice(0, 6).map(pic));
+      for (const u of urls) {
+        if (warmed.has(u)) continue;
+        const im = new Image();
+        if (!now) im.fetchPriority = 'low';
+        warmed.set(u, im);   // 留著參考，瀏覽器才不會把解碼好的圖丟掉
+        const done = new Promise(ok => { im.onload = im.onerror = ok; });
+        im.src = u;
+        if (!now) await done;
+      }
+      warming = false;
+    }
+    const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 800);
+    // 還沒抓完就靠近／按下鈴鐺：立刻全部一起抓
+    ['pointerenter', 'pointerdown'].forEach(t => btn.addEventListener(t, () => { warming = false; warm(true); }));
     const start = () => {
       real = backup();
       badge();
       if (!on('ytOn')) return;
-      load().then(badge);
+      load().then(badge).finally(() => idle(() => warm()));
     };
     if (document.readyState === 'complete') setTimeout(start, 1500); else window.addEventListener('load', () => setTimeout(start, 1500));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && on('ytOn') && lastFetch && Date.now() - lastFetch > TTL) load().then(badge); });
