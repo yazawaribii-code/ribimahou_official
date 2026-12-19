@@ -1693,7 +1693,7 @@
       #yt-wrap { margin-right: .45rem; }
     }
     @media (prefers-reduced-motion: reduce) { #yt-btn.has-new svg, #yt-panel { animation: none; } }
-    body.yt-open #float-mascot { opacity: 0 !important; pointer-events: none !important; }   /* 清單打開時，吉祥物先躲起來 */
+    body.yt-open #float-mascot { z-index: 15 !important; }   /* 清單打開時，吉祥物飄到清單後面，不會擋住文字 */
     /* 後台設定視窗 */
     #yt-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(90, 62, 70, .6); }
     #yt-modal[hidden] { display: none; }
