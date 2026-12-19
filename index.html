@@ -1374,6 +1374,12 @@
     .msb-latest .ms-item::before { background: transparent; }
     /* 日期變成小膠囊 */
     .msb-latest .ms-date { background: #FFE0EA; padding: .05rem .5rem; border-radius: 999px; }
+    /* 最新莉程碑：三張統一成跟筆記本同色系的奶白卡、深棕文字；重要的用粉色日期標籤＋★ 區分，不再整行變紅 */
+    #block-collab .msb-latest .ms-item, #block-collab .msb-latest .ms-item:not(.is-big) { background: rgba(255, 252, 250, .86); border: 1px solid rgba(255, 205, 220, .75); box-shadow: 0 6px 16px -12px rgba(214, 90, 130, .45); }
+    #block-collab .msb-latest .ms-item .ms-text, #block-collab .msb-latest .ms-item.is-big .ms-text { color: #5A3E46; }
+    #block-collab .msb-latest .ms-item .ms-date { background: #FFE6EE; color: #D6557F; }
+    #block-collab .msb-latest .ms-item.is-big .ms-date { background: #FF8FB1; color: #fff; }
+    #block-collab .msb-latest .ms-item.is-big::before { color: #FF7FA6; }
     /* 筆記本：奶油紙＋粉色疊紙＋紙膠帶 */
     .msb-collab .cw-viewport { background: #FFFBF7;
       box-shadow: 3px 3px 0 -1px #FFF0F4, 3px 3px 0 1px #FFD6E0, 6px 6px 0 -1px #FFE5EC, 6px 6px 0 1px #FFC9DA; }
