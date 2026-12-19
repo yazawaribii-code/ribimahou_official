@@ -1571,11 +1571,12 @@
     #yt-btn { position: relative; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; color: #E85A7F; cursor: pointer; }
     #yt-btn svg { width: 1.5rem; height: 1.5rem; transform-origin: 50% 10%; }
     /* 電腦版：滑鼠靠近就變色；手機寬度不套用，按下去才變 */
-    @media (hover: hover) and (min-width: 640px) { #yt-btn:not([aria-expanded="true"]):hover svg path { fill: #FFB3CB; } }
+    @media (hover: hover) and (min-width: 640px) { #yt-btn:not([aria-expanded="true"]):hover { color: #FF9DBD; } #yt-btn:not([aria-expanded="true"]):hover svg path { fill: currentColor; } }
     /* 按下去縮一下；清單打開時鈴鐺變成實心深粉（手機、電腦都有） */
     #yt-btn, #nav-toggle { -webkit-tap-highlight-color: transparent; transition: color .2s, transform .2s cubic-bezier(.34, 1.56, .64, 1); }
     #yt-btn svg path { fill: transparent; transition: fill .2s; }
     #yt-btn:active, #site-header #nav-toggle:active { color: #FF7FA6; transform: scale(.84); }
+    #yt-btn:active svg path { fill: currentColor; }
     #yt-btn[aria-expanded="true"], #site-header #nav-toggle[aria-expanded="true"] { color: #E85A7F; }
     #yt-btn[aria-expanded="true"] svg { animation: none; }
     #yt-btn[aria-expanded="true"] svg path { fill: currentColor; }
@@ -1584,16 +1585,17 @@
     @keyframes yt-ring { 0%, 14%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(13deg); } 4%, 8%, 12% { transform: rotate(-13deg); } }
     #yt-num { position: absolute; top: .05rem; right: 0; min-width: 1.1rem; height: 1.1rem; padding: 0 .25rem; border-radius: 9px; background: #E85A7F; color: #fff; font-size: .68rem; font-weight: 800; line-height: 1.1rem; text-align: center; box-shadow: 0 0 0 2px #FFF3F7; }
     #yt-num:empty { display: none; }
-    #yt-panel { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 60; width: 24rem; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, rgba(255, 250, 252, .97), rgba(255, 238, 245, .95)); color: #5A3E46; text-align: left; border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 14px 38px -10px rgba(200, 70, 120, .38), inset 0 1px 0 #fff; animation: yt-in .22s ease-out; }
+    #yt-panel { position: absolute; right: 0; top: calc(100% + .7rem); z-index: 60; width: 24rem; border-radius: 12px; overflow: hidden; background: linear-gradient(170deg, rgba(255, 251, 253, .97), rgba(255, 250, 252, .97)); color: #5A3E46; text-align: left; box-shadow: 0 16px 40px -14px rgba(200, 70, 120, .36); animation: yt-in .22s ease-out; }
     #yt-panel[hidden] { display: none; }
     @media (min-width: 640px) {
       @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        html:not(.inapp) #yt-panel { background: linear-gradient(170deg, rgba(255, 252, 253, .84), rgba(255, 240, 246, .76)); -webkit-backdrop-filter: blur(30px) saturate(1.1); backdrop-filter: blur(30px) saturate(1.1); }
+        html:not(.inapp) #yt-panel { background: linear-gradient(170deg, rgba(255, 252, 253, .8), rgba(255, 250, 252, .8)); -webkit-backdrop-filter: blur(34px) brightness(1.05); backdrop-filter: blur(34px) brightness(1.05); }
       }
     }
     @keyframes yt-in { from { opacity: 0; transform: translateY(-6px); } }
     #yt-panel:not([hidden]) { display: flex; flex-direction: column; max-height: min(76vh, 36rem); }
-    .yt-pins { background: linear-gradient(180deg, rgba(255, 205, 222, .38), rgba(255, 205, 222, .12)); }
+    .yt-pins { background: linear-gradient(100deg, rgba(255, 178, 203, .5), rgba(255, 208, 224, .5)); }   /* 置頂＝柔粉；下面的影片＝奶白 */
+    .yt-pin:not(:last-child)::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85) 15%, rgba(255, 255, 255, .85) 85%, transparent) !important; }
     .yt-more { flex: none; }
     .yt-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     .yt-list::-webkit-scrollbar { width: 6px; }
@@ -1668,7 +1670,7 @@
     .ann-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .6rem; }
     .ann-two label { font-size: .74rem; font-weight: 800; }
     .yt-empty { padding: 1.6rem 1.2rem; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.7; }
-    .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: rgba(255, 255, 255, .45); box-shadow: 0 -1px 0 rgba(255, 190, 210, .55); transition: background-color .2s; }
+    .yt-more { display: block; width: 100%; cursor: pointer; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 900; color: #D6436F; background: rgba(255, 226, 236, .55); transition: background-color .2s; }
     .yt-more:disabled { cursor: default; background: rgba(255, 255, 255, .3); color: #9A6B7A; }
     .yt-empty a { color: #D6436F; text-decoration: underline; text-underline-offset: 3px; }
     @media (hover: hover) { .yt-item:hover { background: rgba(255, 255, 255, .55); } a.yt-pin:hover, button.yt-pin:hover { background: rgba(255, 255, 255, .5); } .yt-more:not(:disabled):hover { background: rgba(255, 255, 255, .75); } }
