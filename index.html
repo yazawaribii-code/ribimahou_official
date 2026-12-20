@@ -1871,6 +1871,7 @@
     .sch-cal:hover svg { transform: rotate(90deg) scale(1.2); }
     .sch-bubble-card .sch-cal { background: #fff; }
     .sch-bubble-card .sch-cal:hover { background: #D6336C; }
+    @media (hover: hover) and (pointer: fine) { .sch-cal { display: none; } }   /* 電腦版不顯示單日按鈕（手機、平板保留） */
     /* 🔔 週表下面的「訂閱行程」小膠囊 */
     #sch-sub { margin-top: .75rem; text-align: center; }
     #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #C93A66;
