@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ribimahou.com//schedule//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:莉比醬的直播行程
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:ribi-20261221-1@ribimahou.com
+DTSTAMP:20261220T162101Z
+DTSTART:20261221T073000Z
+DTEND:20261221T093000Z
+SUMMARY:莉比醬｜繪圖工作台
+DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
+ ttps://ribimahou.com/#block-schedule\n行程若有臨時變動，以推
+ 特與DC公告為準喔！
+URL:https://ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20261222-1@ribimahou.com
+DTSTAMP:20261220T162101Z
+DTSTART:20261222T063000Z
+DTEND:20261222T083000Z
+SUMMARY:莉比醬｜工作砸談台
+DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
+ ttps://ribimahou.com/#block-schedule\n行程若有臨時變動，以推
+ 特與DC公告為準喔！
+URL:https://ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20261224-1@ribimahou.com
+DTSTAMP:20261220T162101Z
+DTSTART:20261224T133000Z
+DTEND:20261224T153000Z
+SUMMARY:莉比醬｜同步視聽- CLANNAD ~AS~ 7~12集
+DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
+ ttps://ribimahou.com/#block-schedule\n行程若有臨時變動，以推
+ 特與DC公告為準喔！
+URL:https://ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20261226-1@ribimahou.com
+DTSTAMP:20261220T162101Z
+DTSTART:20261226T130000Z
+DTEND:20261226T150000Z
+SUMMARY:莉比醬｜聖誕歌回接力 -艾茵莉思的YT
+DESCRIPTION:平台：YouTube\n週表：https://ribimahou.com/#block-schedu
+ le\n行程若有臨時變動，以推特與DC公告為準喔！
+URL:https://ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20261227-1@ribimahou.com
+DTSTAMP:20261220T162101Z
+DTSTART:20261227T063000Z
+DTEND:20261227T083000Z
+SUMMARY:莉比醬｜PUKEY GODDESS SHOT TRICK 酒鬼女神的酒詭
+DESCRIPTION:平台：Twitch／YouTube\nhttps://www.twitch.tv/yazawaribii\n
+ 週表：https://ribimahou.com/#block-schedule\n行程若有臨時變動
+ ，以推特與DC公告為準喔！
+URL:https://ribimahou.com/
+END:VEVENT
+END:VCALENDAR

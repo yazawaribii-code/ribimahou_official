@@ -289,32 +289,32 @@
       background-repeat: no-repeat; background-size: cover; background-position: center;
     }
     /* 背景設定小視窗：不加深色遮罩，調整時可以直接看到效果 */
-    #bg-panel { display: none; position: fixed; right: 1rem; bottom: 5.5rem; z-index: 10000; width: min(340px, calc(100vw - 2rem));
+    :is(#bg-panel, #sb-panel) { display: none; position: fixed; right: 1rem; bottom: 5.5rem; z-index: 10000; width: min(340px, calc(100vw - 2rem));
       max-height: min(70vh, 560px); overflow-y: auto; padding: 1rem 1.1rem; border: 2px solid #FFA8BE; border-radius: 1.5rem;
       background: #FFF9FB; color: #5A3E46; box-shadow: 0 16px 40px -12px rgba(232, 90, 127, .5); font-size: .8rem; font-weight: 700; }
-    body.edit-mode-active #bg-panel.is-open { display: block; }
-    #bg-panel h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 900; color: #E85A7F; }
-    #bg-panel .bgp-x { width: 2rem; height: 2rem; border-radius: 999px; background: #FFE5EC; color: #E85A7F; }
-    #bg-panel .bgp-sec { margin-top: .8rem; }
-    #bg-panel .bgp-row { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; }
-    #bg-panel input[type="url"], #bg-panel input[type="text"], #bg-panel select { flex: 1; min-width: 0; width: 100%; padding: .45rem .7rem; border: 1.5px solid #FFC9D8; border-radius: .8rem; background: #fff; font-weight: 500; }
-    #bg-panel input[type="range"] { flex: 1; min-width: 0; accent-color: #E85A7F; }
-    #bg-panel .bgp-btn { flex-shrink: 0; padding: .45rem .8rem; border-radius: 999px; border: 1.5px solid #FFA8BE; background: #fff; color: #E85A7F; font-weight: 900; cursor: var(--cc-pointer); }
-    #bg-panel .bgp-btn:disabled { opacity: .5; }
-    #bg-panel .bgp-tabs { display: flex; gap: .35rem; margin-top: .8rem; }
-    #bg-panel .bgp-tabs button { flex: 1; padding: .5rem .2rem; border-radius: .8rem; background: #FFE5EC; color: #E85A7F; font-weight: 900; cursor: var(--cc-pointer); }
-    #bg-panel .bgp-tabs button[aria-pressed="true"] { background: #E85A7F; color: #fff; }
-    #bg-panel .bgp-all { margin-top: 1rem; padding-top: .8rem; border-top: 1.5px dashed #FFC9D8; color: #7A5C65; font-size: .72rem; }
+    body.edit-mode-active :is(#bg-panel, #sb-panel).is-open { display: block; }
+    :is(#bg-panel, #sb-panel) h3 { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 900; color: #E85A7F; }
+    :is(#bg-panel, #sb-panel) .bgp-x { width: 2rem; height: 2rem; border-radius: 999px; background: #FFE5EC; color: #E85A7F; }
+    :is(#bg-panel, #sb-panel) .bgp-sec { margin-top: .8rem; }
+    :is(#bg-panel, #sb-panel) .bgp-row { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; }
+    :is(#bg-panel, #sb-panel) input[type="url"], :is(#bg-panel, #sb-panel) input[type="text"], :is(#bg-panel, #sb-panel) select { flex: 1; min-width: 0; width: 100%; padding: .45rem .7rem; border: 1.5px solid #FFC9D8; border-radius: .8rem; background: #fff; font-weight: 500; }
+    :is(#bg-panel, #sb-panel) input[type="range"] { flex: 1; min-width: 0; accent-color: #E85A7F; }
+    :is(#bg-panel, #sb-panel) .bgp-btn { flex-shrink: 0; padding: .45rem .8rem; border-radius: 999px; border: 1.5px solid #FFA8BE; background: #fff; color: #E85A7F; font-weight: 900; cursor: var(--cc-pointer); }
+    :is(#bg-panel, #sb-panel) .bgp-btn:disabled { opacity: .5; }
+    :is(#bg-panel, #sb-panel) .bgp-tabs { display: flex; gap: .35rem; margin-top: .8rem; }
+    :is(#bg-panel, #sb-panel) .bgp-tabs button { flex: 1; padding: .5rem .2rem; border-radius: .8rem; background: #FFE5EC; color: #E85A7F; font-weight: 900; cursor: var(--cc-pointer); }
+    :is(#bg-panel, #sb-panel) .bgp-tabs button[aria-pressed="true"] { background: #E85A7F; color: #fff; }
+    :is(#bg-panel, #sb-panel) .bgp-all { margin-top: 1rem; padding-top: .8rem; border-top: 1.5px dashed #FFC9D8; color: #7A5C65; font-size: .72rem; }
     #bgp-preview-wrap { display: flex; justify-content: center; margin-top: .7rem; }
     #bgp-preview { position: relative; overflow: hidden; border: 2px solid #FFA8BE; border-radius: .6rem; background: #FFF1F7; }
     #bgp-preview i { position: absolute; inset: 0; background-repeat: no-repeat; }
-    #bg-panel .bgp-check { display: flex; align-items: flex-start; gap: .6rem; margin-top: .8rem; cursor: var(--cc-pointer); }
-    #bgp-softSize-row[hidden], #bg-panel .bgp-check[hidden] { display: none; }
-    #bg-panel .bgp-check input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: .05rem; accent-color: #E85A7F; }
-    #bg-panel .bgp-check small { display: block; margin-top: .1rem; font-size: .7rem; font-weight: 500; color: #7A5C65; }
-    #bg-panel .bgp-tip { margin-top: .7rem; font-size: .7rem; font-weight: 500; line-height: 1.6; color: #7A5C65; }
-    #bg-panel .bgp-msg:empty { display: none; }
-    #bg-panel .bgp-msg { margin-top: .7rem; padding: .45rem .7rem; border-radius: .8rem; background: #FFE5EC; line-height: 1.5; }
+    :is(#bg-panel, #sb-panel) .bgp-check { display: flex; align-items: flex-start; gap: .6rem; margin-top: .8rem; cursor: var(--cc-pointer); }
+    #bgp-softSize-row[hidden], :is(#bg-panel, #sb-panel) .bgp-check[hidden] { display: none; }
+    :is(#bg-panel, #sb-panel) .bgp-check input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: .05rem; accent-color: #E85A7F; }
+    :is(#bg-panel, #sb-panel) .bgp-check small { display: block; margin-top: .1rem; font-size: .7rem; font-weight: 500; color: #7A5C65; }
+    :is(#bg-panel, #sb-panel) .bgp-tip { margin-top: .7rem; font-size: .7rem; font-weight: 500; line-height: 1.6; color: #7A5C65; }
+    :is(#bg-panel, #sb-panel) .bgp-msg:empty { display: none; }
+    :is(#bg-panel, #sb-panel) .bgp-msg { margin-top: .7rem; padding: .45rem .7rem; border-radius: .8rem; background: #FFE5EC; line-height: 1.5; }
 
     /* 漂浮物的「畫布」：固定在畫面上，高度用不會變的 100lvh（手機網址列收合／展開時，裡面的漂浮物不會跟著跳動或被推上去） */
     #magic-particles-container {
@@ -1835,6 +1835,54 @@
       #block-schedule #schedule-grid { margin-top: -.45rem !important; }
     }
   </style>
+  <style id="sch-banner-css">
+    /* 🎀 週表橫幅背景＋亮晶晶（圖案、數量在 ?edit「背景 → 週表橫幅背景」調整） */
+    #sch-banner { position: absolute; left: 0; right: 0; top: 0; height: var(--sch-top, 100%); overflow: hidden; pointer-events: none; z-index: 0; }
+    #sch-banner[hidden] { display: none; }
+    #sch-banner.is-all { height: 100%; }
+    #sb-preview { position: relative; overflow: hidden; margin: .7rem auto 0; border-radius: .6rem; background: linear-gradient(90deg, #FF85A4, #FFC4D4); }
+    #sch-banner > .sb-img, #sch-banner > .sb-tint, #sch-banner > .sb-sparks, #sb-preview > i { position: absolute; inset: 0; display: block; }
+    #sch-banner > .sb-img, #sb-preview > .sb-img { background: center / cover no-repeat; opacity: 0; transition: opacity .5s ease; }
+    #sch-banner > .sb-tint, #sb-preview > .sb-tint { background: linear-gradient(90deg, rgba(240, 84, 128, calc(var(--veil) * 1.15)), rgba(255, 133, 164, var(--veil)) 45%, rgba(255, 168, 190, calc(var(--veil) * .6))); }
+    .sb-sparks > i { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: var(--o); transform: rotate(var(--r));
+      background: center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .85)); }
+    .sb-twinkle > i { animation: sbTwinkle var(--d) ease-in-out var(--w) infinite; }
+    @keyframes sbTwinkle { 0%, 100% { opacity: var(--o); transform: rotate(var(--r)) scale(1); } 50% { opacity: .12; transform: rotate(var(--r)) scale(.6); } }
+    #sch-banner.is-paused .sb-sparks > i, html.modal-open .sb-sparks > i { animation-play-state: paused; }
+    html.inapp .sb-sparks > i { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .sb-sparks > i { animation: none; } }
+    @media (max-width: 639px) { .sb-sparks > i:nth-child(n+15) { display: none; } .sb-sparks > i { filter: none; } }
+    /* 有圖片時，標題加一點柔柔的深粉色影子，字才清楚 */
+    #block-schedule .has-sch-banner > .z-10 :is([data-editable-field="scheduleTitle"], #schedule-date-range, [data-editable-field="scheduleTimezoneNote"], [data-editable-field="scheduleMascotBubble"], [data-editable-field="scheduleMascotKaomoji"]) {
+      text-shadow: 0 1px 2px rgba(176, 36, 82, .55), 0 0 10px rgba(200, 50, 98, .45) !important; }
+    .sb-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+    .sb-chips button { padding: .35rem .7rem; border-radius: 999px; background: #FFE5EC; color: #E85A7F; font-weight: 900; cursor: var(--cc-pointer); }
+    .sb-chips button[aria-pressed="true"] { background: #E85A7F; color: #fff; }
+    #sb-custom-list button { width: 2.6rem; height: 2.6rem; padding: 0; border-radius: .7rem; background: #FFA8BE center / 70% no-repeat; font-size: .7rem; text-align: right; vertical-align: top; color: #fff; }
+    #sb-custom-list button::after { content: '✕'; display: block; margin: -1.2rem .25rem 0 0; }
+  </style>
+  <style id="sch-cal-css">
+    /* 📅 每天小卡片的「收進行事曆」 */
+    .sch-cal { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2rem; margin-top: .5rem; border-radius: 999px;
+      background: #FFE9F0; color: #C93A66; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: var(--cc-pointer); transition: background-color .2s, color .2s; }
+    #schedule-grid .sch-time-row:has(+ .sch-cal) { margin-top: auto; }   /* 時間靠著按鈕，每張卡片都對齊 */
+    .sch-cal svg { width: 11px; height: 11px; fill: currentColor; flex: 0 0 auto; transition: transform .3s; }
+    .sch-cal:hover, .sch-cal:focus-visible { background: #D6336C; color: #fff; }
+    .sch-cal:hover svg { transform: rotate(90deg) scale(1.2); }
+    .sch-bubble-card .sch-cal { background: #fff; }
+    .sch-bubble-card .sch-cal:hover { background: #D6336C; }
+    /* 🔔 週表下面的「訂閱行程」小膠囊 */
+    #sch-sub { margin-top: .75rem; text-align: center; }
+    #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #C93A66;
+      font-size: .8rem; font-weight: 900; cursor: var(--cc-pointer); transition: background-color .2s; }
+    #sch-sub-btn:hover { background: #fff; }
+    #sch-sub-btn svg { width: 14px; height: 14px; fill: #FF8DAA; }
+    #sch-sub-box { width: fit-content; max-width: 25rem; margin: .6rem auto 0; padding: .9rem 1rem; border-radius: 1.1rem; background: #FFF9FB; }
+    #sch-sub-box[hidden], #sch-sub[hidden] { display: none; }
+    #sch-sub-box .ss-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+    #sch-sub-box a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem 1.1rem; border-radius: 999px; background: #D6336C; color: #fff; font-size: .8rem; font-weight: 900; cursor: var(--cc-pointer); }
+    #sch-sub-box p { margin-top: .6rem; font-size: .75rem; line-height: 1.6; color: #7A5560; }
+  </style>
   <style id="about-tablet-css">
     /* 📱 平板（640–1023px）：「關於莉比醬／莉息」排成跟電腦版一樣——左邊三視圖、右邊小檔案；小檔案裡文字在左、立繪在右 */
     @media (min-width: 640px) and (max-width: 1023px) {
@@ -1979,6 +2027,7 @@
           <button id="btn-page-bg" type="button">
           🌄 設定背景
         </button>
+          <button id="btn-sch-banner" type="button">🎀 週表橫幅背景</button>
           <button id="btn-circle-toggle" type="button" aria-pressed="false">🔮 魔法陣：關閉</button>
           <button id="btn-particles-toggle" type="button" aria-pressed="true">🎈 漂浮物：開啟</button>
           <button id="btn-particles" type="button">
@@ -2464,6 +2513,8 @@
 
       <div class="space-y-5">
         <div class="rounded-[28px] bg-gradient-to-r from-[#FF85A4] via-[#FFA8BE] to-[#FFC4D4] p-4 sm:p-8 text-white shadow-kawaii relative overflow-hidden border-2 border-white">
+          <!-- 🎀 橫幅背景：霧化圖片＋粉色濾鏡＋亮晶晶 -->
+          <div id="sch-banner" aria-hidden="true" hidden><i class="sb-img"></i><i class="sb-tint"></i><div class="sb-sparks"></div></div>
           <!-- 背景旋轉魔法陣（白線） -->
           <svg class="animate-spin-slow absolute -left-16 -top-24 sm:-left-12 sm:-top-28 w-72 h-72 sm:w-96 sm:h-96 text-white/40 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
             <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"></circle>
@@ -2647,6 +2698,14 @@
         </div>
 
         <p data-editable-field="scheduleDisclaimer" class="text-xs text-cocoa-light pl-1" contenteditable="true" spellcheck="false">※ 行程若有臨時變動，以莉比醬的推特與DC公告為準喔！</p>
+        <!-- 📅 訂閱整份週表（讀網站上的 schedule.ics；檔案還沒上傳時不會顯示） -->
+        <div id="sch-sub" hidden>
+          <button type="button" id="sch-sub-btn" aria-expanded="false" aria-controls="sch-sub-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg><span>開台前想被提醒嗎？訂閱莉比的行程</span></button>
+          <div id="sch-sub-box" hidden>
+            <div class="ss-links"><a id="sch-sub-google" target="_blank" rel="noopener noreferrer">Google 行事曆</a><a id="sch-sub-apple">iPhone／Mac 行事曆</a></div>
+            <p>Google 行事曆請用電腦訂閱，之後手機也會同步。行程更新可能會晚一天左右才出現喔！</p>
+          </div>
+        </div>
       </div>
     </section><section id="block-videos" class="modular-block" data-block-id="videos" data-block-name="YouTube 主打影片">
       <template data-edit-only><div class="block-edit-controls absolute -top-4 right-4 z-30 bg-sakura-deep text-white px-3 py-1.5 rounded-full shadow-lg items-center gap-2 text-xs font-bold">
@@ -2887,6 +2946,40 @@
     <div class="bgp-row" style="margin-top:.8rem"><button type="button" class="bgp-btn" id="bgp-clear">↺ 還原原本的粉色背景</button></div>
     <p class="bgp-tip">100% 最清楚，數字越小越淡、越看得到粉色底。調好後記得「🚀 發布到網站」或匯出，訪客才看得到喔！</p>
     <input id="bgp-file" type="file" accept="image/*" class="hidden">
+  </div></template>
+
+  <!-- 🎀 週表橫幅背景設定（編輯模式專用） -->
+  <template data-edit-panel><div id="sb-panel" role="dialog" aria-labelledby="sb-panel-title">
+    <h3><span id="sb-panel-title">🎀 週表橫幅背景</span><button type="button" class="bgp-x" id="sb-close" aria-label="關閉週表橫幅設定">✕</button></h3>
+    <label class="bgp-check"><input id="sb-on" type="checkbox"><span>使用圖片背景<small>關掉就是原本的粉色漸層</small></span></label>
+    <div class="bgp-sec"><label for="sb-image">🖼️ 背景圖片（留空＝自動用週表吉祥物那張）</label>
+      <div class="bgp-row"><input id="sb-image" type="text" placeholder="貼上圖片網址" autocomplete="off" spellcheck="false"><button type="button" class="bgp-btn" data-sb-up="image">上傳</button></div></div>
+    <div class="bgp-sec bgp-row"><select id="sb-area" aria-label="圖片範圍"><option value="top">只鋪上面的橫幅</option><option value="all">鋪滿整張週表</option></select></div>
+    <div class="bgp-sec"><label for="sb-blur">🌫️ 模糊霧化</label><div class="bgp-row"><input id="sb-blur" data-sb="blur" type="range" min="0" max="40" step="1"><span id="sb-blur-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-sec"><label for="sb-opacity">圖片透明度</label><div class="bgp-row"><input id="sb-opacity" data-sb="opacity" type="range" min="0" max="100" step="5"><span id="sb-opacity-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-sec"><label for="sb-veil">🌸 粉色濾鏡（越高字越清楚）</label><div class="bgp-row"><input id="sb-veil" data-sb="veil" type="range" min="0" max="90" step="5"><span id="sb-veil-val" style="width:3rem;text-align:right"></span></div></div>
+    <p class="bgp-all">📐 圖片大小和位置（每種裝置分開調）</p>
+    <div class="bgp-tabs" role="group" aria-label="選擇要調整的裝置"><button type="button" data-sb-dev="desktop">💻 電腦</button><button type="button" data-sb-dev="tablet">📔 iPad</button><button type="button" data-sb-dev="mobile">📱 手機</button></div>
+    <div id="sb-preview" role="img" aria-label="橫幅背景預覽"><i class="sb-img"></i><i class="sb-tint"></i></div>
+    <div class="bgp-sec"><label for="sb-zoom">🔍 圖片大小</label><div class="bgp-row"><input id="sb-zoom" data-sb-view="zoom" type="range" min="100" max="400" step="5"><span id="sb-zoom-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-sec"><label for="sb-x">↔️ 左右位置</label><div class="bgp-row"><input id="sb-x" data-sb-view="x" type="range" min="0" max="100" step="1"><span id="sb-x-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-sec"><label for="sb-y">↕️ 上下位置</label><div class="bgp-row"><input id="sb-y" data-sb-view="y" type="range" min="0" max="100" step="1"><span id="sb-y-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-row" id="sb-same-row" style="margin-top:.6rem"><button type="button" class="bgp-btn" id="sb-same">↺ 跟電腦版一樣</button></div>
+    <p class="bgp-all">✨ 亮晶晶圖案（可以選很多個）</p>
+    <div id="sb-shapes" class="sb-chips" role="group" aria-label="亮晶晶圖案"><button type="button" data-sb-shape="star" aria-pressed="false">✦ 星光</button><button type="button" data-sb-shape="starline" aria-pressed="false">☆ 星星</button><button type="button" data-sb-shape="heart" aria-pressed="false">♥ 愛心</button><button type="button" data-sb-shape="heartline" aria-pressed="false">♡ 線條愛心</button><button type="button" data-sb-shape="dot" aria-pressed="false">● 光點</button><button type="button" data-sb-shape="petal" aria-pressed="false">❀ 花瓣</button><button type="button" data-sb-shape="snow" aria-pressed="false">❄ 雪花</button></div>
+    <div class="bgp-sec"><label for="sb-custom">自己的圖案（去背圖片，最多 6 張）</label>
+      <div class="bgp-row"><input id="sb-custom" type="text" placeholder="貼上圖案網址" autocomplete="off" spellcheck="false"><button type="button" class="bgp-btn" id="sb-custom-add">加入</button><button type="button" class="bgp-btn" data-sb-up="custom">上傳</button></div>
+      <div id="sb-custom-list" class="sb-chips"></div></div>
+    <div class="bgp-sec"><label for="sb-count">數量（手機最多顯示 14 個）</label><div class="bgp-row"><input id="sb-count" data-sb="count" type="range" min="0" max="50" step="1"><span id="sb-count-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-sec"><label for="sb-size">圖案大小</label><div class="bgp-row"><input id="sb-size" data-sb="size" type="range" min="40" max="250" step="5"><span id="sb-size-val" style="width:3rem;text-align:right"></span></div></div>
+    <label class="bgp-check"><input id="sb-twinkle" type="checkbox"><span>一閃一閃<small>關掉就是靜止的圖案</small></span></label>
+    <div class="bgp-row" style="margin-top:.6rem"><button type="button" class="bgp-btn" id="sb-shuffle">🎲 換一組位置</button></div>
+    <p class="bgp-all">📅 行事曆</p>
+    <div class="bgp-sec"><label for="sb-hours">沒寫結束時間時，預設開台幾小時</label><div class="bgp-row"><input id="sb-hours" data-sb="hours" type="range" min="1" max="8" step="0.5"><span id="sb-hours-val" style="width:3rem;text-align:right"></span></div></div>
+    <div class="bgp-msg" id="sb-msg" role="status"></div>
+    <div class="bgp-row" style="margin-top:.8rem"><button type="button" class="bgp-btn" id="sb-reset">↺ 還原預設效果</button></div>
+    <p class="bgp-tip">調好後記得「🚀 發布到網站」，訪客才看得到喔！</p>
+    <input id="sb-file" type="file" accept="image/*" class="hidden">
   </div></template>
 
   <!-- 編輯公告 Modal -->
@@ -3143,6 +3236,7 @@
       magicCircleOn: false,     // 🔮 個人檔案右上角的魔法陣：true 開啟／false 關閉；在 ?edit 工具列「🔮 魔法陣」切換
       particlesOn: true,        // 🎈 背景漂浮物：true 開啟／false 關閉；在 ?edit 工具列「🎈 漂浮物」切換
       pageBg: { image: '', tabletImage: '', mobileImage: '', view: {}, softEdge: true, softSize: 22, opacity: 60, blur: 0, mobileText: 65, fit: 'cover', position: 'center' },   // 🌄 網站背景圖；在 ?edit 工具列「🌄 設定背景」調整
+      schBanner: { on: true, image: '', area: 'top', blur: 14, zoom: 170, x: 70, y: 35, view: {}, opacity: 100, veil: 30, shapes: ['star', 'heartline', 'dot'], customShapes: [], count: 32, size: 120, twinkle: true, seed: 7, hours: 2 },   // 🎀 週表橫幅背景＋亮晶晶；image 留空＝自動用週表吉祥物那張圖。在 ?edit「背景 → 週表橫幅背景」調整
       bgOpacity: 100,           // 區塊內白底透明度 0~100（全站）；在 ?edit 工具列「⬜ 白底透明度」調整
       blockBgOpacity: {},       // 各區塊個別的白底透明度，例如 { profile: 60 }；沒設定的區塊跟隨全站
       blockBorderOpacity: {},   // 各區塊個別的邊框透明度，例如 { profile: 40, videos: 0 }；沒設定的區塊跟隨全站設定
@@ -3553,6 +3647,35 @@ const CUSTOM_SITE_CONFIG = {
     "position": "left",
     "glass": 0
   },
+  "schBanner": {
+    "on": true,
+    "image": "",
+    "area": "all",
+    "blur": 0,
+    "zoom": 100,
+    "x": 70,
+    "y": 34,
+    "view": {
+      "mobile": {
+        "zoom": 100,
+        "x": 100,
+        "y": 34
+      }
+    },
+    "opacity": 100,
+    "veil": 45,
+    "shapes": [
+      "star",
+      "heartline",
+      "dot"
+    ],
+    "customShapes": [],
+    "count": 32,
+    "size": 120,
+    "twinkle": true,
+    "seed": 7,
+    "hours": 3
+  },
   "bgOpacity": 100,
   "blockBgOpacity": {
     "videos": 80,
@@ -3912,6 +4035,7 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "schedules": {
     "this": {
+      "range": "12/21 – 12/27 2026",
       "days": [
         {
           "id": "csv-this-1",
@@ -3983,8 +4107,7 @@ const CUSTOM_SITE_CONFIG = {
           "highlight": false,
           "isRest": false
         }
-      ],
-      "range": "12/21 – 12/27 2026"
+      ]
     },
     "next": {
       "range": "11/30 – 12/06 <span class=\"text-sm font-bold opacity-90\">2026</span>",
@@ -4859,6 +4982,255 @@ const CUSTOM_SITE_CONFIG = {
       });
     }
 
+    // =========================================================================
+    // 🎀 週表橫幅背景（霧化圖片＋亮晶晶）
+    // =========================================================================
+    const SB_SHAPES = (() => {
+      const svg = b => `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' + b + '</svg>')}")`;
+      const heart = 'M12 20.5s-8-4.9-9.4-9.6C1.5 7.1 4 4.5 7 4.5c2.3 0 4 1.3 5 3 1-1.7 2.7-3 5-3 3 0 5.5 2.6 4.4 6.4C20 15.6 12 20.5 12 20.5z';
+      const line = 'fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+      const petal = [0, 72, 144, 216, 288].map(a => `<ellipse cx="12" cy="6.5" rx="3.2" ry="4.8" transform="rotate(${a} 12 12)"/>`).join('');
+      const snow = [0, 60, 120].map(a => `<path d="M12 2v20M9.5 4l2.5 2.5L14.5 4M9.5 20l2.5-2.5 2.5 2.5" transform="rotate(${a} 12 12)"/>`).join('');
+      return {
+        star: svg('<path fill="#fff" d="M12 0c.8 8 4 11.2 12 12-8 .8-11.2 4-12 12-.8-8-4-11.2-12-12 8-.8 11.2-4 12-12z"/>'),
+        starline: svg(`<path ${line} d="M12 2.5l2.9 6.2 6.8.9-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.9z"/>`),
+        heart: svg(`<path fill="#fff" d="${heart}"/>`), heartline: svg(`<path ${line} d="${heart}"/>`),
+        dot: svg('<circle cx="12" cy="12" r="4.5" fill="#fff"/>'),
+        petal: svg(`<g fill="#fff">${petal}</g>`), snow: svg(`<g ${line}>${snow}</g>`)
+      };
+    })();
+    let sbShown = '', sbJob = 0, sbSparkKey = '';
+    const sbNum = (v, d, lo, hi) => (v === '' || v === null || !isFinite(Number(v))) ? d : Math.min(hi, Math.max(lo, Number(v)));
+    const sbCfg = () => Object.assign({}, DEFAULT_SITE_CONFIG.schBanner, siteConfig.schBanner);
+    let sbTab = 'desktop';
+    // 各裝置的大小與位置：iPad／手機沒調過就跟電腦版一樣
+    function sbView(dev) {
+      const c = sbCfg(), v = Object.assign({ zoom: c.zoom, x: c.x, y: c.y }, dev === 'desktop' ? null : (c.view || {})[dev]);
+      return { zoom: sbNum(v.zoom, 170, 100, 400), x: sbNum(v.x, 50, 0, 100), y: sbNum(v.y, 50, 0, 100) };
+    }
+    // 把模糊、大小、位置套到圖片上；k 是縮小比例（給小預覽用）
+    function paintSbImg(img, dev, k) {
+      const v = sbView(dev), zoom = v.zoom / 100, blur = sbNum(sbCfg().blur, 14, 0, 40) / zoom * k;
+      img.style.inset = -Math.ceil(blur * 2.5) + 'px';   // 往外多鋪一點，模糊的邊緣才不會變淡
+      img.style.filter = (blur ? 'blur(' + blur.toFixed(1) + 'px) ' : '') + 'saturate(1.25) brightness(1.1)';   // 霧化後顏色會變灰，補一點鮮豔和亮度
+      img.style.backgroundPosition = img.style.transformOrigin = v.x + '% ' + v.y + '%';
+      img.style.transform = 'scale(' + zoom + ')';
+    }
+    // 小預覽：外框比例照各裝置實際的橫幅；正在用的那種裝置就直接量畫面
+    function paintSbPreview() {
+      const box = document.getElementById('sb-preview'), real = document.getElementById('sch-banner'), c = sbCfg(), dev = sbTab;
+      let [W, H] = ({ desktop: [1116, 225], tablet: [784, 330], mobile: [354, 520] })[dev];
+      if (c.area === 'all') H = ({ desktop: 506, tablet: 860, mobile: 520 })[dev];
+      if (dev === pageBgDevice() && real.clientWidth) { W = real.clientWidth; H = real.clientHeight; }
+      const k = Math.min(290 / W, 190 / H), img = box.firstElementChild;
+      box.style.width = Math.round(W * k) + 'px'; box.style.height = Math.round(H * k) + 'px';
+      box.style.setProperty('--veil', String(sbNum(c.veil, 30, 0, 90) / 100));
+      paintSbImg(img, dev, k);
+      const url = safeImageUrl(c.image) || safeImageUrl(getImageUrl('scheduleMascot')) || '';
+      if (!c.on || !url) { img.style.opacity = '0'; return; }
+      loadPageBg(url, pic => { img.style.backgroundImage = pic ? 'url(' + JSON.stringify(pic.src) + ')' : ''; img.style.opacity = String(sbNum(sbCfg().opacity, 100, 0, 100) / 100); });
+    }
+    [PAGE_BG_MOBILE, PAGE_BG_TABLET].forEach(m => { if (m.addEventListener) m.addEventListener('change', applySchBanner); });
+    function applySchBanner() {
+      const box = document.getElementById('sch-banner');
+      if (!box) return;
+      const c = sbCfg(), img = box.querySelector('.sb-img'), job = ++sbJob;
+      const url = c.on ? (safeImageUrl(c.image) || safeImageUrl(getImageUrl('scheduleMascot')) || '') : '';
+      box.hidden = !c.on;
+      box.parentElement.classList.toggle('has-sch-banner', !!c.on);
+      if (!c.on) return;
+      box.classList.toggle('is-all', c.area === 'all');
+      box.style.setProperty('--veil', String(sbNum(c.veil, 30, 0, 90) / 100));
+      paintSbImg(img, pageBgDevice(), 1);
+      renderSparks(box.querySelector('.sb-sparks'), c);
+      const show = () => { img.style.opacity = String(sbNum(c.opacity, 100, 0, 100) / 100); };
+      if (!url) { sbShown = ''; img.style.backgroundImage = ''; return; }
+      if (url === sbShown) { show(); return; }
+      loadPageBg(url, pic => {
+        if (job !== sbJob) return;
+        if (!pic) { sbShown = ''; img.style.backgroundImage = ''; setSbMsg('⚠️ 這張圖片讀不到，請確認是圖片直連網址'); return; }
+        sbShown = url; img.style.backgroundImage = 'url(' + JSON.stringify(pic.src) + ')'; show();
+      });
+    }
+    // 位置用「種子」算出來：每次打開都一樣，按 🎲 才會換
+    function renderSparks(el, c) {
+      const pool = (Array.isArray(c.shapes) ? c.shapes : []).map(k => SB_SHAPES[k]).filter(Boolean)
+        .concat((Array.isArray(c.customShapes) ? c.customShapes : []).map(u => safeImageUrl(u)).filter(Boolean).map(u => 'url(' + JSON.stringify(pageBgPreviews[u] || optimizeImageUrl(u)) + ')'));
+      const n = pool.length ? Math.round(sbNum(c.count, 32, 0, 50)) : 0, size = sbNum(c.size, 120, 40, 250) / 100;
+      const key = JSON.stringify([pool, n, size, c.seed, c.twinkle]);
+      if (key === sbSparkKey) return;
+      sbSparkKey = key;
+      let a = (Number(c.seed) || 1) * 7919;
+      const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const pts = [];
+      el.textContent = '';
+      for (let i = 0; i < n; i++) {
+        let best = null, far = -1;
+        for (let k = 0; k < 12; k++) {   // 挑離其他圖案最遠的位置，才不會擠成一團
+          const p = [2 + rnd() * 96, 5 + rnd() * 90];
+          const d = pts.reduce((m, q) => Math.min(m, Math.hypot((p[0] - q[0]) * 3, p[1] - q[1])), 1e9);
+          if (d > far) { far = d; best = p; }
+        }
+        pts.push(best);
+        const s = document.createElement('i'), big = rnd();
+        s.style.cssText = `left:${best[0].toFixed(1)}%;top:${best[1].toFixed(1)}%;--s:${((9 + big * big * 27) * size).toFixed(1)}px;--o:${(.72 + rnd() * .28).toFixed(2)};--r:${(rnd() * 36 - 18).toFixed(0)}deg;--d:${(2.4 + rnd() * 3).toFixed(1)}s;--w:${(-rnd() * 5).toFixed(1)}s`;
+        s.style.backgroundImage = pool[i % pool.length];
+        el.appendChild(s);
+      }
+      el.classList.toggle('sb-twinkle', c.twinkle !== false);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.target.firstElementChild.classList.toggle('is-paused', !e.isIntersecting))).observe(document.getElementById('sch-banner').parentElement);
+    function setSbMsg(t) { const m = document.getElementById('sb-msg'); if (m && CAN_EDIT) m.textContent = t; }
+    function syncSchBannerPanel() {
+      const c = sbCfg(), $ = id => document.getElementById(id);
+      $('sb-on').checked = !!c.on; $('sb-twinkle').checked = c.twinkle !== false;
+      $('sb-image').value = c.image || ''; $('sb-area').value = c.area;
+      const unit = { blur: 'px', count: '個', hours: '時' };
+      document.querySelectorAll('#sb-panel [data-sb]').forEach(r => { const k = r.dataset.sb; r.value = c[k]; $('sb-' + k + '-val').textContent = c[k] + (unit[k] || '%'); });
+      const v = sbView(sbTab);
+      document.querySelectorAll('[data-sb-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sbDev === sbTab)));
+      document.querySelectorAll('[data-sb-view]').forEach(r => { const k = r.dataset.sbView; r.value = v[k]; $('sb-' + k + '-val').textContent = v[k] + '%'; });
+      $('sb-same-row').style.display = sbTab !== 'desktop' && (c.view || {})[sbTab] ? '' : 'none';
+      paintSbPreview();
+      document.querySelectorAll('[data-sb-shape]').forEach(b => b.setAttribute('aria-pressed', String(c.shapes.includes(b.dataset.sbShape))));
+      $('sb-custom-list').innerHTML = c.customShapes.map((u, i) => `<button type="button" data-sb-del="${i}" title="移除這個圖案" aria-label="移除第 ${i + 1} 個自己的圖案"></button>`).join('');
+      $('sb-custom-list').querySelectorAll('button').forEach((b, i) => { const u = c.customShapes[i]; b.style.backgroundImage = 'url(' + JSON.stringify(pageBgPreviews[u] || optimizeImageUrl(u)) + ')'; });
+    }
+    function updateSchBanner(patch) {
+      siteConfig.schBanner = Object.assign(sbCfg(), patch);
+      persistConfig(false);
+      setSbMsg('');
+      syncSchBannerPanel();
+      applySchBanner();
+      if ('hours' in patch) renderScheduleGrid(activeWeekKey);
+    }
+    function bindSchBannerPanel() {
+      const $ = id => document.getElementById(id), panel = $('sb-panel');
+      const close = () => panel.classList.remove('is-open');
+      $('btn-page-bg').addEventListener('click', close);
+      $('btn-sch-banner').addEventListener('click', () => {
+        $('bg-panel').classList.remove('is-open'); sbTab = pageBgDevice(); syncSchBannerPanel(); panel.classList.toggle('is-open');
+        if (panel.classList.contains('is-open')) $('block-schedule').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      $('sb-close').addEventListener('click', close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      panel.querySelectorAll('[data-sb]').forEach(r => r.addEventListener('input', () => updateSchBanner({ [r.dataset.sb]: Number(r.value) })));
+      panel.querySelectorAll('[data-sb-dev]').forEach(b => b.addEventListener('click', () => { sbTab = b.dataset.sbDev; syncSchBannerPanel(); }));
+      panel.querySelectorAll('[data-sb-view]').forEach(r => r.addEventListener('input', () => {
+        const v = Object.assign(sbView(sbTab), { [r.dataset.sbView]: Number(r.value) });
+        updateSchBanner(sbTab === 'desktop' ? v : { view: Object.assign({}, sbCfg().view, { [sbTab]: v }) });
+      }));
+      $('sb-same').addEventListener('click', () => { const view = Object.assign({}, sbCfg().view); delete view[sbTab]; updateSchBanner({ view }); });
+      ['on', 'twinkle'].forEach(k => $('sb-' + k).addEventListener('change', e => updateSchBanner({ [k]: e.target.checked })));
+      $('sb-area').addEventListener('change', e => updateSchBanner({ area: e.target.value }));
+      const bad = '⚠️ 圖片網址需以 https:// 開頭，或使用相對路徑';
+      $('sb-image').addEventListener('change', e => { const u = safeImageUrl(e.target.value); if (u === null) setSbMsg(bad); else updateSchBanner({ image: u }); });
+      $('sb-shapes').addEventListener('click', e => {
+        const b = e.target.closest('[data-sb-shape]'); if (!b) return;
+        const k = b.dataset.sbShape, cur = sbCfg().shapes;
+        updateSchBanner({ shapes: cur.includes(k) ? cur.filter(x => x !== k) : cur.concat(k) });
+      });
+      const addCustom = u => {
+        const cur = sbCfg().customShapes;
+        if (cur.length >= 6) { setSbMsg('⚠️ 最多 6 張，先點圖案移除一張吧'); return false; }
+        updateSchBanner({ customShapes: cur.concat(u) }); return true;
+      };
+      $('sb-custom-add').addEventListener('click', () => { const u = safeImageUrl($('sb-custom').value); if (u === null) setSbMsg(bad); else if (u && addCustom(u)) $('sb-custom').value = ''; });
+      $('sb-custom-list').addEventListener('click', e => { const b = e.target.closest('[data-sb-del]'); if (b) updateSchBanner({ customShapes: sbCfg().customShapes.filter((_, i) => i !== Number(b.dataset.sbDel)) }); });
+      $('sb-shuffle').addEventListener('click', () => updateSchBanner({ seed: 1 + Math.floor(Math.random() * 99999) }));
+      $('sb-reset').addEventListener('click', () => updateSchBanner(JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG.schBanner))));
+      let slot = 'image';
+      const ups = [...panel.querySelectorAll('[data-sb-up]')];
+      ups.forEach(b => b.addEventListener('click', () => {
+        if (!window.ribiUploadBg || !window.ribiUploadBg.ready()) return;
+        slot = b.dataset.sbUp; $('sb-file').click();
+      }));
+      $('sb-file').addEventListener('change', async e => {
+        const file = e.target.files[0]; e.target.value = '';
+        if (!file) return;
+        const target = slot;
+        ups.forEach(b => { b.disabled = true; });
+        setSbMsg('上傳中，請等一下下…');
+        try {
+          const r = await window.ribiUploadBg(file, target === 'image' ? 1600 : 240, target === 'image' ? 'sch-bg-' : 'sch-spark-');
+          pageBgPreviews[r.url] = r.preview;
+          if (target === 'image') { updateSchBanner({ image: r.url }); setSbMsg('✅ 上傳好了！'); }
+          else if (addCustom(r.url)) setSbMsg('✅ 上傳好了！');
+        } catch (err) { setSbMsg('⚠️ ' + err.message); }
+        ups.forEach(b => { b.disabled = false; });
+      });
+    }
+
+    // =========================================================================
+    // 📅 行事曆：單日加入 Google 行事曆，以及給大家訂閱的 schedule.ics
+    // =========================================================================
+    const SITE_URL = 'https://ribimahou.com/';
+    const calPad = n => String(n).padStart(2, '0');
+    const calStamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    // 把「12/24」「21:30」「20:30 - 23:00」換成真正的時間（台灣時間）；看不懂的時間回傳 null，不顯示按鈕
+    function calEventOf(item) {
+      const md = String(item.date || '').match(/(\d{1,2})\s*[\/.\-月]\s*(\d{1,2})/);
+      if (item.isRest || !md) return null;
+      const times = [...String(item.time || '').replace(/：/g, ':').matchAll(/(凌晨|早上|上午|中午|下午|晚上|am|pm)?\s*(\d{1,2}):(\d{2})\s*(am|pm)?/gi)].map(m => {
+        const ap = (m[1] || m[4] || '').toLowerCase(); let h = Number(m[2]);
+        if (/中午|下午|晚上|pm/.test(ap) && h < 12) h += 12;
+        if (/凌晨|早上|上午|am/.test(ap) && h === 12) h = 0;
+        return h * 60 + Number(m[3]);
+      });
+      if (!times.length) return null;
+      let from = times[0];
+      if (from < 60 && /00:00\s*為隔日/.test((siteConfig.texts || {}).scheduleTimezoneNote || '')) from += 1440;   // 備註寫「00:00 為隔日午夜」時照備註算
+      // 年份：挑離今天最近的那一年，跨年那週也不會算錯
+      const at = y => Date.UTC(y, md[1] - 1, md[2]) - 8 * 3600e3 + from * 60e3, y0 = new Date().getFullYear();
+      const start = [y0 - 1, y0, y0 + 1].map(at).sort((p, q) => Math.abs(p - Date.now()) - Math.abs(q - Date.now()))[0];
+      let len = times.length > 1 ? times[1] - times[0] : sbNum(sbCfg().hours, 2, .5, 12) * 60;
+      if (len <= 0) len += 1440;
+      const tag = String(item.tag || '').toLowerCase(), tw = /twitch|圖奇|(^|[^a-z])tw([^a-z]|$)/.test(tag), yt = /youtube|油管|(^|[^a-z])yt([^a-z]|$)/.test(tag);
+      const place = [tw && 'Twitch', yt && 'YouTube'].filter(Boolean).join('／') || String(item.tag || '').trim();
+      return {
+        start: new Date(start), end: new Date(start + len * 60e3),
+        title: '莉比醬｜' + String(item.title || '直播').replace(/\s*\n\s*/g, ' ').trim(),
+        details: [place && '平台：' + place, tw && 'https://www.twitch.tv/yazawaribii', '週表：' + SITE_URL + '#block-schedule', '行程若有臨時變動，以推特與DC公告為準喔！'].filter(Boolean).join('\n')
+      };
+    }
+    function calButtonHtml(item) {
+      const ev = calEventOf(item);
+      if (!ev || ev.end < new Date()) return '';   // 已經結束的就不顯示
+      const url = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: ev.title, dates: calStamp(ev.start) + '/' + calStamp(ev.end), ctz: 'Asia/Taipei', details: ev.details });
+      return `<a class="sch-cal" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr('把「' + ev.title + '」加入 Google 行事曆')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 8 4 11.2 12 12-8 .8-11.2 4-12 12-.8-8-4-11.2-12-12 8-.8 11.2-4 12-12z"/></svg>收進行事曆</a>`;
+    }
+    // 由行程產生 .ics；oldIcs 是網站上原本那份，以前的行程會保留，不會從大家的行事曆消失
+    function buildScheduleIcs(schedules, oldIcs) {
+      const esc = t => String(t).replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
+      const fold = l => {   // 規格：一行最多 75 bytes
+        const enc = new TextEncoder(); let out = '', n = 0;
+        for (const ch of l) { const b = enc.encode(ch).length; if (n + b > 74) { out += '\r\n '; n = 1; } out += ch; n += b; }
+        return out;
+      };
+      const now = calStamp(new Date()), used = {}, fresh = [], dayKeys = [];
+      ['this', 'next'].forEach(k => ((schedules[k] && schedules[k].days) || []).forEach(item => {
+        const any = calEventOf(Object.assign({}, item, { isRest: false, time: '12:00' }));
+        if (any) dayKeys.push(calStamp(any.start).slice(0, 8));
+        const ev = calEventOf(item); if (!ev || !any) return;
+        const day = calStamp(any.start).slice(0, 8); used[day] = (used[day] || 0) + 1;
+        fresh.push(['BEGIN:VEVENT', 'UID:ribi-' + day + '-' + used[day] + '@ribimahou.com', 'DTSTAMP:' + now, 'DTSTART:' + calStamp(ev.start), 'DTEND:' + calStamp(ev.end),
+          'SUMMARY:' + esc(ev.title), 'DESCRIPTION:' + esc(ev.details), 'URL:' + SITE_URL, 'END:VEVENT'].map(fold).join('\r\n'));
+      }));
+      const first = dayKeys.sort()[0] || '99999999';
+      const past = (String(oldIcs || '').match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || []).filter(b => { const m = b.match(/UID:ribi-(\d{8})/); return m && m[1] < first; }).slice(-150).map(b => b.replace(/\r?\n/g, '\r\n'));
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ribimahou.com//schedule//ZH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:莉比醬的直播行程', 'X-WR-TIMEZONE:Asia/Taipei',
+        'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H', ...past, ...fresh, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+    }
+    window.addEventListener('load', async () => {
+      const box = document.getElementById('sch-sub'), btn = document.getElementById('sch-sub-btn'), pop = document.getElementById('sch-sub-box');
+      const feed = 'webcal://' + SITE_URL.replace(/^https?:\/\//, '') + 'schedule.ics';
+      document.getElementById('sch-sub-google').href = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(feed);
+      document.getElementById('sch-sub-apple').href = feed;
+      btn.addEventListener('click', () => { pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+      if (location.protocol === 'file:') { box.hidden = false; return; }   // 本機預覽
+      try { box.hidden = !(await fetch('./schedule.ics', { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { /* 讀不到就不顯示 */ }
+    });
+
     function applySiteImages() {
       applyMagicCircle();
       const faviconEl = document.getElementById('dynamic-favicon');
@@ -4872,6 +5244,7 @@ const CUSTOM_SITE_CONFIG = {
 
       applyLogo();
       afterAvatar(applyPageBg);
+      afterAvatar(applySchBanner);
       bindImageWithFallback('img-avatar', getImageUrl('avatar'), FALLBACK_IMAGES.avatar);
       afterAvatar(() => {   // 其他圖片等大頭貼先出來再開始下載（手機網路慢時，大頭貼不會被搶頻寬）
         bindImageWithFallback(
@@ -5317,6 +5690,7 @@ const CUSTOM_SITE_CONFIG = {
         magicCircleOn: raw.magicCircleOn === true,
         particlesOn: raw.particlesOn !== false,
         pageBg: Object.assign({}, base.pageBg, (raw.pageBg && typeof raw.pageBg === 'object') ? raw.pageBg : {}),
+        schBanner: Object.assign({}, base.schBanner, (raw.schBanner && typeof raw.schBanner === 'object') ? raw.schBanner : {}),
         bgOpacity: (raw.bgOpacity !== undefined && raw.bgOpacity !== '' && isFinite(Number(raw.bgOpacity))) ? Math.min(100, Math.max(0, Number(raw.bgOpacity))) : base.bgOpacity,
         blockBgOpacity: (raw.blockBgOpacity && typeof raw.blockBgOpacity === 'object' && !Array.isArray(raw.blockBgOpacity)) ? raw.blockBgOpacity : {},
         blockBorderOpacity: (raw.blockBorderOpacity && typeof raw.blockBorderOpacity === 'object' && !Array.isArray(raw.blockBorderOpacity)) ? raw.blockBorderOpacity : {},
@@ -5395,6 +5769,7 @@ const CUSTOM_SITE_CONFIG = {
       activeVideoId = siteConfig.videos[0] ? siteConfig.videos[0].id : null;
       applySiteImages();
       syncPageBgPanel();
+      syncSchBannerPanel();
       createMagicParticles();
       renderAll();
       renderAnnouncements();
@@ -5527,7 +5902,7 @@ const CUSTOM_SITE_CONFIG = {
     // 訪客：把編輯面板裡的文字清空，手機的「閱讀模式」才不會把它們當成文章內容
     function clearEditTextForVisitors() {
       if (CAN_EDIT) return;
-      document.querySelectorAll('#edit-toolbar, #bg-panel, #announce-modal, #export-modal, #img-adjust-modal, #cw-modal, #toggle-edit-btn, #ghp-modal, .xp-tools, .chibi-placeholder, [data-editable-field="footerHint"], #toast-message').forEach(box => {
+      document.querySelectorAll('#edit-toolbar, #bg-panel, #sb-panel, #announce-modal, #export-modal, #img-adjust-modal, #cw-modal, #toggle-edit-btn, #ghp-modal, .xp-tools, .chibi-placeholder, [data-editable-field="footerHint"], #toast-message').forEach(box => {
         const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), list = [];
         while (w.nextNode()) list.push(w.currentNode);
         list.forEach(n => { n.nodeValue = ''; });
@@ -6032,6 +6407,7 @@ const CUSTOM_SITE_CONFIG = {
               <span class="sch-clock">⏰</span>
               <span${editableAttr('scheduleDays', item.id, 'time', weekKey)}>${escapeHtml(item.time)}</span>
             </div>
+            ${calButtonHtml(item)}
           </div>
         `;
       }).join('');
@@ -7067,6 +7443,7 @@ const CUSTOM_SITE_CONFIG = {
     function bindEvents() {
       bindAdsEvents();
       bindPageBgPanel();
+      bindSchBannerPanel();
       document.getElementById('edit-toolbar').addEventListener('click', e => {
         const m = e.target.closest('[data-et-menu]');
         if (m) { openEditMenu(m.dataset.etMenu); return; }
@@ -9964,8 +10341,19 @@ const CUSTOM_SITE_CONFIG = {
           status('上傳' + conf.name + ' CSV 中…');
           const stamp = new Date().toLocaleString('zh-TW', { hour12: false });
           await putFile(SITE_REPO, conf.path, bytesToBase64(buf), 'Update ' + conf.path, sha);
+          let calNote = '';
+          if (kind === 'schedule') {   // 📅 大家訂閱的行事曆也一起更新
+            try {
+              status('更新大家訂閱的行事曆…');
+              const ir = await fetch(api(SITE_REPO) + '/contents/schedule.ics?ref=' + SITE_REPO.branch, { headers: headers(), cache: 'no-store' });
+              let icsSha = null, oldIcs = '';
+              if (ir.ok) { const ij = await ir.json(); icsSha = ij.sha; oldIcs = new TextDecoder().decode(Uint8Array.from(atob((ij.content || '').replace(/\n/g, '')), c => c.charCodeAt(0))); }
+              else if (ir.status !== 404) throw new Error(friendlyError(ir.status, SITE_REPO.repo));
+              await putFile(SITE_REPO, 'schedule.ics', bytesToBase64(new TextEncoder().encode(buildScheduleIcs(csvToSchedules(text), oldIcs))), 'Update schedule.ics', icsSha);
+            } catch (err) { calNote = '<br><small>⚠️ 但訂閱用的行事曆沒更新成功：' + esc(err.message) + '</small>'; }
+          }
           confirmBox.innerHTML = '';
-          status('✅ ' + conf.name + ' CSV 已更新（共 ' + newN + ' 筆）！大約 1～2 分鐘後大家就會看到新內容 🎉', 'ok');
+          status('✅ ' + conf.name + ' CSV 已更新（共 ' + newN + ' 筆）！大約 1～2 分鐘後大家就會看到新內容 🎉' + calNote, calNote ? 'warn' : 'ok');
           if (typeof showToast === 'function') showToast('📅 ' + conf.name + ' CSV 已上傳！');
         } catch (err) {
           status(err.message, 'err');
@@ -10299,7 +10687,7 @@ document.addEventListener('input', e => {
   <style id="mobile-edit-css">
     /* 📱 手機版編輯模式：工具列收成一條、控制列排進版面裡，不再蓋住文字 */
     @media (max-width: 639px) {
-      #bg-panel { left: .75rem; right: .75rem; bottom: .75rem; width: auto; max-height: 50vh; }
+      :is(#bg-panel, #sb-panel) { left: .75rem; right: .75rem; bottom: .75rem; width: auto; max-height: 50vh; }
 
       body.edit-mode-active .block-edit-controls { position: static; max-width: none; justify-content: center; gap: .35rem; margin: 0 0 .9rem; padding: .55rem .6rem; border-radius: 1.1rem; }
       body.edit-mode-active .block-edit-controls > span:has(input) { flex: 1 1 100%; padding: .3rem .7rem; }
