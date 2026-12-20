@@ -1871,7 +1871,7 @@
     .sch-cal:hover svg { transform: rotate(90deg) scale(1.2); }
     .sch-bubble-card .sch-cal { background: #fff; }
     .sch-bubble-card .sch-cal:hover { background: #D6336C; }
-    @media (hover: hover) and (pointer: fine) { .sch-cal { display: none; } }   /* 電腦版不顯示單日按鈕（手機、平板保留） */
+    @media (hover: hover) and (pointer: fine), (min-width: 640px) and (min-height: 480px) { .sch-cal { display: none; } }   /* 電腦、平板不顯示單日按鈕（只留手機） */
     /* 🔔 週表下面的「訂閱行程」小膠囊 */
     #sch-sub { margin-top: .75rem; text-align: center; }
     #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #C93A66;
@@ -5227,6 +5227,10 @@ const CUSTOM_SITE_CONFIG = {
       const feed = 'webcal://' + SITE_URL.replace(/^https?:\/\//, '') + 'schedule.ics';
       document.getElementById('sch-sub-google').href = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(feed);
       document.getElementById('sch-sub-apple').href = feed;
+      if (/Android/i.test(navigator.userAgent)) {   // 🤖 安卓打不開 iPhone／Mac 行事曆的連結：不顯示那顆，說明也換成用得到的
+        document.getElementById('sch-sub-apple').style.display = 'none';
+        pop.querySelector('p').textContent = '請用電腦訂閱，之後手機和平板都會同步，行程更新可能會晚一天左右才出現。' + (matchMedia('(min-width: 640px) and (min-height: 480px)').matches ? '' : '只想加某一場的話，按小卡片上的「收進行事曆」就可以喔！');
+      }
       btn.addEventListener('click', () => { pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
       if (location.protocol === 'file:') { box.hidden = false; return; }   // 本機預覽
       try { box.hidden = !(await fetch('./schedule.ics', { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { /* 讀不到就不顯示 */ }
