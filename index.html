@@ -2704,7 +2704,7 @@
           <button type="button" id="sch-sub-btn" aria-expanded="false" aria-controls="sch-sub-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></svg><span>一鍵收藏莉比醬的行程吧♡</span></button>
           <div id="sch-sub-box" hidden>
             <div class="ss-links"><a id="sch-sub-google" target="_blank" rel="noopener noreferrer">Google 行事曆</a><a id="sch-sub-apple">iPhone／Mac 行事曆</a></div>
-            <p>Google 行事曆請用電腦訂閱，之後手機也會同步。行程更新可能會晚一天左右才出現喔！</p>
+            <p>Google 行事曆請用電腦訂閱，之後手機也會同步。<br>行程更新可能會晚一天左右才出現喔！</p>
           </div>
         </div>
       </div>
@@ -5229,7 +5229,7 @@ const CUSTOM_SITE_CONFIG = {
       document.getElementById('sch-sub-apple').href = feed;
       if (/Android/i.test(navigator.userAgent)) {   // 🤖 安卓打不開 iPhone／Mac 行事曆的連結：不顯示那顆，說明也換成用得到的
         document.getElementById('sch-sub-apple').style.display = 'none';
-        pop.querySelector('p').textContent = '請用電腦訂閱，之後手機和平板都會同步，行程更新可能會晚一天左右才出現。' + (matchMedia('(min-width: 640px) and (min-height: 480px)').matches ? '' : '只想加某一場的話，按小卡片上的「收進行事曆」就可以喔！');
+        pop.querySelector('p').innerText = '請用電腦訂閱，之後手機和平板都會同步。\n行程更新可能會晚一天左右才出現喔！' + (matchMedia('(min-width: 640px) and (min-height: 480px)').matches ? '' : '\n只想加某一場，就按小卡片的「收進行事曆」');
       }
       btn.addEventListener('click', () => { pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
       if (location.protocol === 'file:') { box.hidden = false; return; }   // 本機預覽
