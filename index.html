@@ -1835,6 +1835,34 @@
       #block-schedule #schedule-grid { margin-top: -.45rem !important; }
     }
   </style>
+  <style id="announce-badge-css">
+    /* 💌 公告列：圓角卡片外框＋可愛膠囊標籤＋愛心輪播點 */
+    #announce-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .8rem .3rem .65rem; border-radius: 999px;
+      background: #FF7FA6; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
+    #announce-badge svg { width: 15px; height: 15px; flex: none; transform-origin: 50% 60%; animation: annMail 4s ease-in-out infinite; }
+    @keyframes annMail { 0%, 82%, 100% { transform: none; } 87% { transform: rotate(-12deg) scale(1.1); } 92% { transform: rotate(10deg) scale(1.1); } }
+    @media (min-width: 640px) { #announce-badge { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { #announce-badge svg { animation: none; } }
+    html.inapp #announce-badge svg { animation: none; }
+    .ann-heart { width: 14px; height: 14px; padding: 0; cursor: var(--cc-pointer); background: #FFC4D4; transition: background-color .2s, transform .2s;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8.5-5.2-10-10.2C1 7.2 3.6 4.5 6.8 4.5c2.3 0 4 1.3 5.2 3 1.2-1.7 2.9-3 5.2-3 3.2 0 5.8 2.7 4.8 6.3C20.5 15.8 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8.5-5.2-10-10.2C1 7.2 3.6 4.5 6.8 4.5c2.3 0 4 1.3 5.2 3 1.2-1.7 2.9-3 5.2-3 3.2 0 5.8 2.7 4.8 6.3C20.5 15.8 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .ann-heart:hover { background: #FFA8BE; }
+    .ann-heart.is-on { background: #FF7FA6; transform: scale(1.15); }
+    /* 📱 手機：愛心掛在卡片下緣，標題可以用滿整行 */
+    @media (max-width: 639px) {
+      #announce-bar:not(.ann-off) { margin-bottom: .5rem; }
+      #announce-bar > div { position: relative; }
+      #announce-dots { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); gap: 4px; padding: 2px 7px; border-radius: 999px;
+        background: #fff; border: 1.5px solid rgba(255, 168, 190, .6); }
+      #announce-dots:empty { display: none; }
+      #announce-dots .ann-heart { width: 11px; height: 11px; }
+    }
+    .ann-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 800; color: #5A3E46; }
+    .ann-badge-row input { width: 9rem; padding: .4rem .8rem; border-radius: 999px; border: 1.5px solid #FFC4D4; background: #fff; font-size: .85rem; font-weight: 800; color: #5A3E46; }
+    .ann-badge-row input:focus { outline: none; border-color: #FF7FA6; box-shadow: 0 0 0 3px rgba(255, 127, 166, .2); }
+    .ann-badge-row small { font-size: .7rem; font-weight: 700; color: #8A6672; }
+  </style>
   <style id="sch-banner-css">
     /* 🎀 週表橫幅背景＋亮晶晶（圖案、數量在 ?edit「背景 → 週表橫幅背景」調整） */
     #sch-banner { position: absolute; left: 0; right: 0; top: 0; height: var(--sch-top, 100%); overflow: hidden; pointer-events: none; z-index: 0; }
@@ -2046,7 +2074,7 @@
         <button type="button" class="et-btn" data-et-menu="content" aria-expanded="false" aria-controls="et-content"><span>📝</span>內容</button>
         <div class="et-pop" id="et-content">
           <button id="btn-announce" type="button">
-          📢 編輯公告
+          💌 編輯公告
         </button>
           <button id="btn-yt" type="button">🔔 YT 更新通知</button>
           <button id="btn-cw" type="button" data-cw-open="1">
@@ -2111,10 +2139,10 @@
     </nav>
   </header>
 
-  <!-- 活動公告列：自動輪播，內容可在 ?edit 編輯模式按「📢 編輯公告」修改 -->
+  <!-- 活動公告列：自動輪播，內容可在 ?edit 編輯模式按「💌 編輯公告」修改 -->
   <div id="announce-bar" class="hidden relative z-10 max-w-6xl mx-auto px-4 mt-2" role="region" aria-label="最新公告">
-    <div class="flex items-center gap-3 rounded-full bg-gradient-to-r from-sakura-light via-white to-sakura-light border-2 border-sakura/60 shadow-pill pl-2 pr-4 py-1.5 min-h-[44px]">
-      <span class="shrink-0 inline-flex items-center gap-1 bg-sakura-deep text-white text-[11px] sm:text-xs font-black px-3 py-1 rounded-full">📢 公告</span>
+    <div class="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-sakura-light via-white to-sakura-light border-2 border-sakura/60 shadow-pill pl-2 pr-4 py-1.5 min-h-[44px]">
+      <span id="announce-badge" class="shrink-0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7l8.5 6.2L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 19.6s-3.4-2-3.9-4c-.3-1.2.6-2.1 1.6-2.1.9 0 1.6.6 2.3 1.4.7-.8 1.4-1.4 2.3-1.4 1 0 1.9.9 1.6 2.1-.5 2-3.9 4-3.9 4z" fill="currentColor" stroke="#FF7FA6" stroke-width="1.2"/></svg><span id="announce-badge-text">魔法來信</span></span>
       <div class="flex-1 min-w-0 flex items-end gap-1">
         <div id="announce-text" class="flex-1 min-w-0 text-xs sm:text-sm font-bold text-cocoa leading-snug line-clamp-1"></div>
         <button id="announce-more" type="button" aria-expanded="false" class="hidden shrink-0 text-xs sm:text-sm font-black text-sakura-deep leading-snug hover:underline cursor-pointer whitespace-nowrap">更多</button>
@@ -3017,13 +3045,14 @@
   <template data-edit-panel><div id="announce-modal" role="dialog" aria-modal="true" aria-labelledby="announce-modal-title" class="hidden fixed inset-0 z-50 bg-cocoa/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="announce-panel" class="bg-cream border-2 border-sakura rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col p-5 sm:p-6 shadow-2xl gap-4">
       <div class="flex items-center justify-between">
-        <h3 id="announce-modal-title" class="text-lg font-black text-sakura-deep">📢 編輯活動公告</h3>
+        <h3 id="announce-modal-title" class="text-lg font-black text-sakura-deep">💌 編輯活動公告</h3>
         <button id="btn-close-announce" type="button" aria-label="關閉" class="w-8 h-8 rounded-full bg-sakura-light text-sakura-deep font-black cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-cocoa-light leading-relaxed">
         每則公告可以直接改文字，並選擇點擊後要跳到「網站內的區塊」或「外部網頁」。公告會依順序自動輪播。
       </p>
       <label class="ann-check"><input id="announce-bar-on" type="checkbox"> 顯示上方的跑馬燈公告列（關掉後，只有置頂的公告會出現在鈴鐺裡）</label>
+      <div class="ann-badge-row"><label for="announce-badge-input">💌 左邊標籤文字</label><input id="announce-badge-input" type="text" maxlength="8" placeholder="魔法來信" autocomplete="off"><small>最多 8 個字，留空＝魔法來信</small></div>
       <div id="announce-list" class="space-y-3 overflow-y-auto pr-1 min-h-[80px]"></div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button id="btn-add-announce" type="button" class="bg-white text-sakura-deep border border-sakura text-xs font-black px-4 py-2.5 rounded-full shadow-sm hover:opacity-90 transition cursor-pointer">➕ 新增一則公告</button>
@@ -3293,6 +3322,7 @@
         scheduleMascotBubble: '本週也請多指教！',
         scheduleMascotKaomoji: '٩(*\' \' *)✨',
         announceBar: 'on',         // 上方跑馬燈公告列 on／off
+        announceBadge: '魔法來信',  // 公告列左邊泡泡標籤的文字（?edit「編輯公告」裡可以改）
         ytOn: 'on',                // 🔔 YouTube 更新通知
         ytShorts: 'on',
         ytVod: 'off',              // 直播存檔副頻道
@@ -3736,7 +3766,8 @@ const CUSTOM_SITE_CONFIG = {
     "scheduleTimezoneNote": "台灣時間UTC+8 • 週表可能在星期一才更新！",
     "scheduleMascotBubble": "聖誕節要好好的玩喔～～٩(*' ' *)✨",
     "scheduleMascotKaomoji": "插圖感謝--黛克蘿斯 ",
-    "announceBar": "off",
+    "announceBar": "on",
+    "announceBadge": "公告",
     "ytOn": "on",
     "ytShorts": "on",
     "ytVod": "off",
@@ -4042,6 +4073,7 @@ const CUSTOM_SITE_CONFIG = {
   ],
   "schedules": {
     "this": {
+      "range": "12/21 – 12/27 2026",
       "days": [
         {
           "id": "csv-this-1",
@@ -4113,8 +4145,7 @@ const CUSTOM_SITE_CONFIG = {
           "highlight": false,
           "isRest": false
         }
-      ],
-      "range": "12/21 – 12/27 2026"
+      ]
     },
     "next": {
       "range": "11/30 – 12/06 <span class=\"text-sm font-bold opacity-90\">2026</span>",
@@ -6953,7 +6984,7 @@ const CUSTOM_SITE_CONFIG = {
       setAnnounceExpanded(false);
       checkAnnounceOverflow();
       document.querySelectorAll('#announce-dots button').forEach((d, idx) => {
-        d.className = 'w-2 h-2 rounded-full cursor-pointer transition ' + (idx === i ? 'bg-sakura-deep' : 'bg-sakura/50 hover:bg-sakura-medium');
+        d.className = 'ann-heart' + (idx === i ? ' is-on' : '');
         d.setAttribute('aria-current', idx === i ? 'true' : 'false');
       });
     }
@@ -6969,6 +7000,7 @@ const CUSTOM_SITE_CONFIG = {
       const bar = document.getElementById('announce-bar');
       if (announceTimer) { clearInterval(announceTimer); announceTimer = null; }
       if (window.refreshBell) refreshBell();
+      document.getElementById('announce-badge-text').textContent = String(siteConfig.texts.announceBadge || '').trim() || '魔法來信';
       const off = siteConfig.texts.announceBar === 'off';
       bar.classList.toggle('ann-off', off);
       if (off) { bar.classList.remove('hidden'); return; }   // 跑馬燈關閉：看不到、點不到，但位置留著，版面才不會往上跑
@@ -7090,6 +7122,7 @@ const CUSTOM_SITE_CONFIG = {
       });
       renderAnnounceList();
       document.getElementById('announce-bar-on').checked = siteConfig.texts.announceBar !== 'off';
+      document.getElementById('announce-badge-input').value = siteConfig.texts.announceBadge || '';
       document.getElementById('announce-modal').classList.remove('hidden');
     }
     function closeAnnounceModal() {
@@ -7117,7 +7150,7 @@ const CUSTOM_SITE_CONFIG = {
       persistConfig(false);
       renderAnnouncements();
       closeAnnounceModal();
-      showToast(list.length ? `📢 已更新 ${list.length} 則公告（記得匯出才會讓所有訪客看到）` : '📢 已清空公告，公告列會隱藏');
+      showToast(list.length ? `💌 已更新 ${list.length} 則公告（記得匯出才會讓所有訪客看到）` : '💌 已清空公告，公告列會隱藏');
     }
 
     // =========================================================================
@@ -7546,6 +7579,11 @@ const CUSTOM_SITE_CONFIG = {
           renderAnnounceList();
         };
         pick.click();
+      });
+      document.getElementById('announce-badge-input').addEventListener('input', (e) => {
+        siteConfig.texts.announceBadge = e.target.value.trim();
+        persistConfig(false);
+        document.getElementById('announce-badge-text').textContent = siteConfig.texts.announceBadge || '魔法來信';
       });
       document.getElementById('announce-bar-on').addEventListener('change', (e) => {
         siteConfig.texts.announceBar = e.target.checked ? 'on' : 'off';
