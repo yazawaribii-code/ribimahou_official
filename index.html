@@ -1900,28 +1900,30 @@
   <style id="sch-cal-css">
     /* 📅 每天小卡片的「收進行事曆」 */
     .sch-cal { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2rem; margin-top: .5rem; border-radius: 999px;
-      background: #FFE9F0; color: #C93A66; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: var(--cc-pointer); transition: background-color .2s, color .2s; }
+      background: #FFE9F0; color: #E85A7F; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: var(--cc-pointer); transition: background-color .2s, color .2s; }
     #schedule-grid .sch-time-row:has(+ .sch-cal) { margin-top: auto; }   /* 時間靠著按鈕，每張卡片都對齊 */
     .sch-cal svg { width: 11px; height: 11px; fill: currentColor; flex: 0 0 auto; transition: transform .3s; }
-    .sch-cal:hover, .sch-cal:focus-visible { background: #D6336C; color: #fff; }
+    .sch-cal:hover, .sch-cal:focus-visible { background: linear-gradient(90deg, #FFA8BE, #E85A7F); color: #fff; }
     .sch-cal:hover svg { transform: rotate(90deg) scale(1.2); }
     .sch-bubble-card .sch-cal { background: #fff; }
-    .sch-bubble-card .sch-cal:hover { background: #D6336C; }
+    .sch-bubble-card .sch-cal:hover { background: linear-gradient(90deg, #FFA8BE, #E85A7F); }
     @media (hover: hover) and (pointer: fine), (min-width: 640px) and (min-height: 480px) { .sch-cal { display: none; } }   /* 電腦、平板不顯示單日按鈕（只留手機） */
     /* ✏️ 編輯模式：週表小卡片上方那排按鈕縮在卡片寬度裡，不會疊到隔壁的卡片 */
     #schedule-grid .subcard-controls { left: .3rem; right: .3rem; justify-content: space-between; gap: 0; padding: .1rem .25rem; font-size: 10px; }
     #schedule-grid .subcard-controls > button { padding: .1rem .15rem; }
     /* 🔔 週表下面的「訂閱行程」小膠囊 */
     #sch-sub { margin-top: .75rem; text-align: center; }
-    #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #C93A66;
+    #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #E85A7F;
       font-size: .8rem; font-weight: 900; cursor: var(--cc-pointer); transition: background-color .2s; }
     #sch-sub-btn:hover { background: #fff; }
-    #sch-sub-btn svg { width: 14px; height: 14px; fill: #FF8DAA; }
+    #sch-sub-btn svg { width: 14px; height: 14px; fill: #FF7FA6; }
     #sch-sub-box { width: fit-content; max-width: 25rem; margin: .6rem auto 0; padding: .9rem 1rem; border-radius: 1.1rem; background: #FFF9FB; }
     #sch-sub-box[hidden], #sch-sub[hidden] { display: none; }
     #sch-sub-box .ss-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-    #sch-sub-box a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem 1.1rem; border-radius: 999px; background: #D6336C; color: #fff; font-size: .8rem; font-weight: 900; cursor: var(--cc-pointer); }
-    #sch-sub-box p { margin-top: .6rem; font-size: .75rem; line-height: 1.6; color: #7A5560; }
+    #sch-sub-box a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem 1.2rem; border-radius: 999px; background: linear-gradient(90deg, #FFA8BE, #E85A7F);
+      color: #fff; font-size: .8rem; font-weight: 900; box-shadow: 0 4px 12px -3px rgba(232, 90, 127, .45); cursor: var(--cc-pointer); transition: transform .2s, box-shadow .2s, opacity .2s; }
+    #sch-sub-box a:hover { opacity: .95; transform: translateY(-1px); box-shadow: 0 6px 14px -3px rgba(232, 90, 127, .5); }
+    #sch-sub-box p { margin-top: .6rem; font-size: .75rem; line-height: 1.6; color: #8A6672; }
   </style>
   <style id="about-tablet-css">
     /* 📱 平板（640–1023px）：「關於莉比醬／莉息」排成跟電腦版一樣——左邊三視圖、右邊小檔案；小檔案裡文字在左、立繪在右 */
