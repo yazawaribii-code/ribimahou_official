@@ -1849,6 +1849,9 @@
     .sb-twinkle > i { animation: sbTwinkle var(--d) ease-in-out var(--w) infinite; }
     @keyframes sbTwinkle { 0%, 100% { opacity: var(--o); transform: rotate(var(--r)) scale(1); } 50% { opacity: .12; transform: rotate(var(--r)) scale(.6); } }
     #sch-banner.is-paused .sb-sparks > i, html.modal-open .sb-sparks > i { animation-play-state: paused; }
+    /* 📱 滑動時先暫停亮晶晶和魔法陣，停下來就繼續，手機捲動比較順 */
+    #sch-banner { contain: paint; }
+    .has-sch-banner.is-scrolling .sb-sparks > i, .has-sch-banner.is-scrolling > .animate-spin-slow { animation-play-state: paused; }
     html.inapp .sb-sparks > i { animation: none; }
     @media (prefers-reduced-motion: reduce) { .sb-sparks > i { animation: none; } }
     @media (max-width: 639px) { .sb-sparks > i:nth-child(n+15) { display: none; } .sb-sparks > i { filter: none; } }
@@ -5084,6 +5087,18 @@ const CUSTOM_SITE_CONFIG = {
       el.classList.toggle('sb-twinkle', c.twinkle !== false);
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.target.firstElementChild.classList.toggle('is-paused', !e.isIntersecting))).observe(document.getElementById('sch-banner').parentElement);
+    (() => {   // 📱 滑動中（上下捲動或左右滑週表）暫停動畫，停下 0.2 秒後恢復
+      const head = document.getElementById('sch-banner').parentElement, banner = head.firstElementChild;
+      let t = 0;
+      const moving = () => {
+        if (banner.classList.contains('is-paused') && !t) return;   // 週表不在畫面上就不用管
+        if (!t) head.classList.add('is-scrolling');
+        clearTimeout(t);
+        t = setTimeout(() => { head.classList.remove('is-scrolling'); t = 0; }, 200);
+      };
+      window.addEventListener('scroll', moving, { passive: true });
+      document.getElementById('schedule-grid').addEventListener('scroll', moving, { passive: true });
+    })();
     function setSbMsg(t) { const m = document.getElementById('sb-msg'); if (m && CAN_EDIT) m.textContent = t; }
     function syncSchBannerPanel() {
       const c = sbCfg(), $ = id => document.getElementById(id);
