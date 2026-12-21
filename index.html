@@ -10780,6 +10780,32 @@ document.addEventListener('input', e => {
       html.page-mtext #block-schedule [data-editable-field="scheduleDisclaimer"], html.page-mtext #block-collab.bg-clear .msb-latest .ms-state { color: #7A5560; }
     }
   </style>
+  <style id="mobile-light-css">
+    /* 📱 手機首頁減壓：只留公告列一個框，其他膠囊改成純文字（電腦／平板、編輯模式的小卡片都不變） */
+    @media (max-width: 639px) {
+      /* 公告列：變薄、變透，標籤拿掉粉色實心膠囊 */
+      #announce-bar > div { min-height: 36px; padding: .3rem .9rem; gap: .6rem; border-radius: 999px;
+        background: rgba(255, 255, 255, .55); border-color: transparent; box-shadow: none; }
+      #announce-bar > div.has-expanded { background: rgba(255, 255, 255, .85); padding-top: .55rem; padding-bottom: .55rem; }
+      #announce-badge { padding: 0; background: none; color: #E0527A; }
+      #announce-badge svg path:last-child { stroke: #FFF3F7; }
+      /* 愛心輪播點：拿掉白色小膠囊，縮小放在公告列下面 */
+      #announce-bar:not(.ann-off) { margin-bottom: .75rem; }
+      #announce-dots { bottom: -15px; padding: 0; gap: 5px; background: none; border: 0; }
+      #announce-dots .ann-heart { width: 9px; height: 9px; background: rgba(255, 127, 166, .45); }
+      #announce-dots .ann-heart.is-on { background: #F0608C; }
+      /* 身分膠囊（繪圖系VTuber • 莉比Ribi）：變成標題上方的一行小字 */
+      #block-profile .pf-left > .role-badge { padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; margin-bottom: -.55rem;
+        text-shadow: 0 0 3px #fff, 0 0 7px rgba(255, 255, 255, .95); }
+      #block-profile .role-badge > span:nth-child(2) { color: inherit; opacity: .6; }
+      /* 四張小資訊卡：拿掉底色，合成一排，中間用細線隔開 */
+      body:not(.edit-mode-active) #profile-mini-cards-container { gap: 0; }
+      body:not(.edit-mode-active) #profile-mini-cards-container > .subcard-item { padding: .1rem .15rem; border-radius: 0;
+        background: none !important; border: 0 !important; box-shadow: none !important; }
+      body:not(.edit-mode-active) #profile-mini-cards-container > .subcard-item:not(:nth-child(4n+1)) { border-left: 1px solid rgba(232, 90, 127, .28) !important; }
+      body:not(.edit-mode-active) #profile-mini-cards-container > .subcard-item:nth-child(n+5) { margin-top: .6rem; }
+    }
+  </style>
   <style id="edit-toolbar-css">
     /* ✨ 編輯工具列：四個選單＋儲存＋發布 */
     .et-bar { display: flex; align-items: center; gap: .5rem; max-width: 72rem; margin: 0 auto; padding: .6rem 1rem; }
