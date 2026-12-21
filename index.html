@@ -1872,6 +1872,9 @@
     .sch-bubble-card .sch-cal { background: #fff; }
     .sch-bubble-card .sch-cal:hover { background: #D6336C; }
     @media (hover: hover) and (pointer: fine), (min-width: 640px) and (min-height: 480px) { .sch-cal { display: none; } }   /* 電腦、平板不顯示單日按鈕（只留手機） */
+    /* ✏️ 編輯模式：週表小卡片上方那排按鈕縮在卡片寬度裡，不會疊到隔壁的卡片 */
+    #schedule-grid .subcard-controls { left: .3rem; right: .3rem; justify-content: space-between; gap: 0; padding: .1rem .25rem; font-size: 10px; }
+    #schedule-grid .subcard-controls > button { padding: .1rem .15rem; }
     /* 🔔 週表下面的「訂閱行程」小膠囊 */
     #sch-sub { margin-top: .75rem; text-align: center; }
     #sch-sub-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .4rem 1.2rem; border-radius: 999px; background: rgba(255, 249, 251, .9); color: #C93A66;
@@ -6213,7 +6216,7 @@ const CUSTOM_SITE_CONFIG = {
           <button type="button" data-subcard-move="${listName}" data-item-id="${itemId}" data-dir="-1"${wk} title="上移" class="${b}">⬆️</button>
           <button type="button" data-subcard-move="${listName}" data-item-id="${itemId}" data-dir="1"${wk} title="下移" class="${b}">⬇️</button>
           <button type="button" data-subcard-dup="${listName}" data-item-id="${itemId}"${wk} title="複製這張小卡片" class="${b}">📄</button>
-          ${listName === 'scheduleDays' ? `<button type="button" data-subcard-rest="${itemId}"${wk} title="切換「全天休息」樣式（再按一次恢復）" class="${b}">😴</button>` : ''}
+          ${listName === 'scheduleDays' ? `<button type="button" data-subcard-rest="${itemId}"${wk} title="切換「全天休息」樣式（再按一次恢復）" class="${b}">😴</button><button type="button" data-subcard-special="${itemId}"${wk} title="切換「特別日」（再按一次取消）" class="${b}">✨</button>` : ''}
           ${hasUrl ? `<button type="button" data-subcard-link="${listName}" data-item-id="${itemId}" title="編輯連結" class="${b}">🔗</button>` : ''}
           ${['socialPills', 'sideChannels'].includes(listName) ? `<button type="button" data-subcard-icon="${listName}" data-item-id="${itemId}" title="更換圖示（Font Awesome iconClass）" class="${b}">🎨</button>` : ''}
           <button type="button" data-subcard-delete="${itemId}" title="刪除小卡片" class="hover:bg-red-500/80 px-1.5 py-0.5 rounded-full cursor-pointer">🗑️</button>
@@ -7633,6 +7636,20 @@ const CUSTOM_SITE_CONFIG = {
           return;
         }
 
+        const spBtn = e.target.closest('[data-subcard-special]');
+        if (spBtn) {   // ✨ 特別日：卡片變粉紅並加上 SPECIAL 標籤，發布時也會寫進 CSV 的「重點」欄
+          e.preventDefault(); e.stopPropagation();
+          const wkKey = spBtn.dataset.weekKey || null, arr = getArrayRefByName('scheduleDays', wkKey);
+          const item = arr && arr.find(x => x.id === spBtn.dataset.subcardSpecial);
+          if (item) {
+            item.highlight = !item.highlight;
+            showToast(item.highlight ? '✨ 已設為特別日' : '已取消特別日');
+            persistConfig(false);
+            renderScheduleGrid(wkKey || activeWeekKey);
+          }
+          return;
+        }
+
         const restBtn = e.target.closest('[data-subcard-rest]');
         if (restBtn) {
           e.preventDefault(); e.stopPropagation();
@@ -7903,6 +7920,19 @@ const CUSTOM_SITE_CONFIG = {
       return weeks;
     }
 
+    // 把畫面上的行程轉回 CSV（欄位跟原本的 schedule.csv 一樣），網站上改字後發布時用
+    function schedulesToCsv(sch, withNext) {
+      const q = v => { v = String(v == null ? '' : v).replace(/\r\n?/g, '\n'); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      const rows = [['週別', '星期', '日期', '標籤', '標題', '時間', '重點', '休息']];
+      [['this', '本週'], ['next', '下週']].filter(([k]) => k === 'this' || withNext !== false).forEach(([k, name]) => ((sch && sch[k] && sch[k].days) || []).forEach(d =>
+        rows.push([name, d.day, d.date, d.tag, d.title, d.time, d.highlight ? '是' : '', d.isRest ? '是' : ''])));
+      return '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+    }
+    // 下週：CSV 本來有寫，或你在網站上改過下週，才寫進 CSV（不會把程式碼裡的範例行程寫進去）
+    window.ribiSchedulesToCsv = () => schedulesToCsv(siteConfig.schedules, window.ribiSchHadNext || JSON.stringify(siteConfig.schedules.next.days) !== window.ribiSchNextBase);
+    window.ribiNormCsv = t => schedulesToCsv(csvToSchedules(t));
+    window.ribiScheduleIcs = old => buildScheduleIcs(siteConfig.schedules, old);
+
     function applyScheduleCsvText(text) {
       const weeks = csvToSchedules(text);
       let applied = 0;
@@ -7967,7 +7997,11 @@ const CUSTOM_SITE_CONFIG = {
         const url = SCHEDULE_CSV_URL + (SCHEDULE_CSV_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        applyScheduleCsvText(await res.text());
+        const csvText = await res.text();
+        applyScheduleCsvText(csvText);
+        window.ribiSchHadNext = csvToSchedules(csvText).next.days.length > 0;
+        window.ribiSchNextBase = JSON.stringify(siteConfig.schedules.next.days);
+        window.ribiSchCsvSnap = schedulesToCsv(csvToSchedules(csvText));   // 記住網站上的 CSV，發布時比對有沒有改過行程
         if (CAN_EDIT) showToast('📅 已從 CSV 讀取最新行程！');
       } catch (err) {
         console.warn('[行程 CSV] 讀取失敗，改用程式碼內的行程：', err);
@@ -10175,11 +10209,31 @@ const CUSTOM_SITE_CONFIG = {
       let html;
       try { html = injectConfigIntoHtml(text); }
       catch (e) { throw new Error('GitHub 上的 ' + SITE_REPO.path + ' 裡找不到 CUSTOM_SITE_CONFIG，請確認檔案是官網的 index.html'); }
-      if (html === text) { status('目前的內容跟網站上一模一樣，不用發布喔 ✨', 'ok'); return; }
+      // 📅 在網站上改過行程小卡片的話，順便更新 schedule.csv 和大家訂閱的行事曆
+      let schNote = '';
+      const csvNow = window.ribiSchedulesToCsv ? window.ribiSchedulesToCsv() : '';
+      if (csvNow && window.ribiSchCsvSnap && csvNow !== window.ribiSchCsvSnap) {
+        status('更新行程 CSV 和大家訂閱的行事曆…');
+        const sha64 = async p => {
+          const r = await fetch(api(SITE_REPO) + '/contents/' + p + '?ref=' + SITE_REPO.branch, { headers: headers(), cache: 'no-store' });
+          if (r.status === 404) return { sha: null, text: '' };
+          if (!r.ok) throw new Error(friendlyError(r.status, SITE_REPO.repo));
+          const j = await r.json();
+          return { sha: j.sha, text: new TextDecoder().decode(Uint8Array.from(atob((j.content || '').replace(/\n/g, '')), c => c.charCodeAt(0))) };
+        };
+        const c = await sha64('schedule.csv');
+        if (c.text && window.ribiNormCsv(c.text) !== window.ribiSchCsvSnap && !confirm('GitHub 上的行程 CSV 在你打開網頁之後被改過了，要用畫面上的行程蓋掉它嗎？')) throw new Error('已取消，沒有發布任何東西 👌');
+        await putFile(SITE_REPO, 'schedule.csv', bytesToBase64(new TextEncoder().encode(csvNow)), 'Update schedule.csv', c.sha);
+        window.ribiSchCsvSnap = csvNow; window.ribiSchHadNext = window.ribiNormCsv(csvNow).includes('\r\n下週,');
+        try { const ic = await sha64('schedule.ics'); await putFile(SITE_REPO, 'schedule.ics', bytesToBase64(new TextEncoder().encode(window.ribiScheduleIcs(ic.text))), 'Update schedule.ics', ic.sha); }
+        catch (err) { schNote = '<br><small>⚠️ 但訂閱用的行事曆沒更新成功：' + err.message + '</small>'; }
+        schNote = '<br>📅 行程 CSV 也一起更新了！' + schNote;
+      } else if (csvNow && !window.ribiSchCsvSnap) schNote = '<br><small>⚠️ 這次打開時讀不到行程 CSV，為了安全沒有更新行程，請重新整理再試一次</small>';
+      if (html === text) { status((schNote ? '網站內容不用改' + schNote : '目前的內容跟網站上一模一樣，不用發布喔 ✨'), schNote.includes('⚠️') ? 'warn' : 'ok'); return; }
       status('發布中…（檔案比較大，請稍等幾秒）');
       const stamp = new Date().toLocaleString('zh-TW', { hour12: false });
       await putFile(SITE_REPO, SITE_REPO.path, bytesToBase64(new TextEncoder().encode(html)), 'Update ' + SITE_REPO.path, sha);
-      status('發布成功 🎉 大約 1～2 分鐘後，所有人都會看到新版官網！<br><small>（看起來還是舊的話，重新整理一下就好）</small>', 'ok');
+      status('發布成功 🎉 大約 1～2 分鐘後，所有人都會看到新版官網！' + schNote + '<br><small>（看起來還是舊的話，重新整理一下就好）</small>', schNote.includes('⚠️') ? 'warn' : 'ok');
       if (typeof showToast === 'function') showToast('🚀 已發布到網站！');
     } catch (e) {
       status(e.message, 'err');
