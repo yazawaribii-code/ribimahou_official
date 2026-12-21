@@ -342,6 +342,9 @@
     /* 公告太長：先顯示兩行，按「查看完整」展開 */
     #announce-text.is-expanded { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
     #announce-text { overflow-wrap: anywhere; }
+    /* 有內文的公告是一顆按鈕：按鈕自己也只顯示一行，按「更多」才展開（不然會整段撐開） */
+    #announce-text > button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; width: 100%; }
+    #announce-text.is-expanded > button { display: block; -webkit-line-clamp: unset; overflow: visible; }
     #announce-bar > div.has-expanded { border-radius: 1.25rem; }
     /* LOGO 大小：由 siteConfig.logoSize（px，電腦版高度）控制，手機版自動縮成 70% */
     #img-logo { height: calc(var(--logo-size, 72) * .7px); width: auto; max-width: 70vw; }
@@ -6913,7 +6916,9 @@ const CUSTOM_SITE_CONFIG = {
       const holder = document.getElementById('announce-text');
       const btn = document.getElementById('announce-more');
       if (announceExpanded) { btn.classList.remove('hidden'); return; }
-      btn.classList.toggle('hidden', holder.scrollHeight <= holder.clientHeight + 1);
+      const inner = holder.firstElementChild;   // 按鈕型的公告：看按鈕本身有沒有被截斷
+      const cut = holder.scrollHeight > holder.clientHeight + 1 || (!!inner && inner.tagName === 'BUTTON' && inner.scrollHeight > inner.clientHeight + 1);
+      btn.classList.toggle('hidden', !cut);
     }
 
     function getAnnouncements() {
