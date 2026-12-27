@@ -8,10 +8,21 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ribi-20261221-1@ribimahou.com
-DTSTAMP:20261221T060546Z
-DTSTART:20261221T073000Z
-DTEND:20261221T103000Z
+UID:ribi-20261228-1@ribimahou.com
+DTSTAMP:20261227T152408Z
+DTSTART:20261228T120000Z
+DTEND:20261228T150000Z
+SUMMARY:莉比醬｜聯動- Dub Night Live
+DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
+ ttps://vtuber.ribimahou.com/#block-schedule\n行程若有臨時變動，
+ 以推特與DC公告為準喔！
+URL:https://vtuber.ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20261229-1@ribimahou.com
+DTSTAMP:20261227T152408Z
+DTSTART:20261229T063000Z
+DTEND:20261229T093000Z
 SUMMARY:莉比醬｜繪圖工作台
 DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
  ttps://vtuber.ribimahou.com/#block-schedule\n行程若有臨時變動，
@@ -19,46 +30,25 @@ DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
 URL:https://vtuber.ribimahou.com/
 END:VEVENT
 BEGIN:VEVENT
-UID:ribi-20261222-1@ribimahou.com
-DTSTAMP:20261221T060546Z
-DTSTART:20261222T063000Z
-DTEND:20261222T093000Z
-SUMMARY:莉比醬｜工作砸談台
+UID:ribi-20261231-1@ribimahou.com
+DTSTAMP:20261227T152408Z
+DTSTART:20261231T100000Z
+DTEND:20261231T130000Z
+SUMMARY:莉比醬｜Vtuber 百人跨年節目 -第一梯次-
+DESCRIPTION:平台：—人偶・薩賓娜\n週表：https://vtuber.ribima
+ hou.com/#block-schedule\n行程若有臨時變動，以推特與DC公告
+ 為準喔！
+URL:https://vtuber.ribimahou.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ribi-20270101-1@ribimahou.com
+DTSTAMP:20261227T152408Z
+DTSTART:20270101T133000Z
+DTEND:20270101T163000Z
+SUMMARY:莉比醬｜同步視聽- CLANNAD ~AS~ 13~18集
 DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
  ttps://vtuber.ribimahou.com/#block-schedule\n行程若有臨時變動，
  以推特與DC公告為準喔！
-URL:https://vtuber.ribimahou.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ribi-20261224-1@ribimahou.com
-DTSTAMP:20261221T060546Z
-DTSTART:20261224T133000Z
-DTEND:20261224T163000Z
-SUMMARY:莉比醬｜同步視聽- CLANNAD ~AS~ 7~12集
-DESCRIPTION:平台：Twitch\nhttps://www.twitch.tv/yazawaribii\n週表：h
- ttps://vtuber.ribimahou.com/#block-schedule\n行程若有臨時變動，
- 以推特與DC公告為準喔！
-URL:https://vtuber.ribimahou.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ribi-20261226-1@ribimahou.com
-DTSTAMP:20261221T060546Z
-DTSTART:20261226T130000Z
-DTEND:20261226T160000Z
-SUMMARY:莉比醬｜聖誕歌回接力 -艾茵莉思的YT
-DESCRIPTION:平台：YouTube\n週表：https://vtuber.ribimahou.com/#block
- -schedule\n行程若有臨時變動，以推特與DC公告為準喔！
-URL:https://vtuber.ribimahou.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:ribi-20261227-1@ribimahou.com
-DTSTAMP:20261221T060546Z
-DTSTART:20261227T063000Z
-DTEND:20261227T093000Z
-SUMMARY:莉比醬｜PUKEY GODDESS SHOT TRICK -感謝木夢贈送
-DESCRIPTION:平台：Twitch／YouTube\nhttps://www.twitch.tv/yazawaribii\n
- 週表：https://vtuber.ribimahou.com/#block-schedule\n行程若有臨時
- 變動，以推特與DC公告為準喔！
 URL:https://vtuber.ribimahou.com/
 END:VEVENT
 END:VCALENDAR
