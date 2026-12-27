@@ -1897,6 +1897,16 @@
     #sb-custom-list button { width: 2.6rem; height: 2.6rem; padding: 0; border-radius: .7rem; background: #FFA8BE center / 70% no-repeat; font-size: .7rem; text-align: right; vertical-align: top; color: #fff; }
     #sb-custom-list button::after { content: '✕'; display: block; margin: -1.2rem .25rem 0 0; }
   </style>
+  <style id="sch-multi-css">
+    /* 🎀 同一天多場直播：卡片內上下分段 */
+    .sch-day-multi .sch-session { display: flex; flex-direction: column; align-items: stretch; margin-top: .6rem; }
+    .sch-day-multi .sch-session + .sch-session { border-top: 2px dashed #F4A6BF; padding-top: .6rem; }
+    .sch-day-multi .sch-session-tag { align-self: flex-start; background: #FFE9F0; color: #C9466C; font-size: 11px; font-weight: 900; padding: .1rem .6rem; border-radius: 999px; }
+    .sch-day-multi .sch-session-title { margin: .4rem 0; }
+    #schedule-grid .sch-day-multi .sch-time-row:has(+ .sch-cal) { margin-top: 0; }
+    .sch-session-tools { display: flex; justify-content: space-between; background: #E85A7F; border-radius: 999px; padding: .15rem .3rem; margin-bottom: .4rem; font-size: 11px; }
+    .sch-session-tools button { cursor: pointer; padding: 0 .1rem; }
+  </style>
   <style id="sch-cal-css">
     /* 📅 每天小卡片的「收進行事曆」 */
     .sch-cal { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2rem; margin-top: .5rem; border-radius: 999px;
@@ -3808,7 +3818,7 @@ const CUSTOM_SITE_CONFIG = {
     "supportBtn": "前往補充",
     "sheetClickMode": "link",
     "sheetLinkUrl": "https://drive.google.com/drive/folders/1y75PGZr_vC2po2_DguHSdFBBzbmGvM_4?usp=sharing",
-    "ytBackup": "[{\"id\":\"ZHwAgfxd_pk\",\"title\":\"又到了雪色光暈的季節～Snow halation❄️ #台灣vtuber #vtuber #歌ってみた\",\"at\":1797978635000,\"kind\":\"short\"},{\"id\":\"AYJXSU2YSCo\",\"title\":\"《Dressmaker┊針影裁夢》# 02 繼續來遊玩這款少女心的遊戲！┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker\",\"at\":1797453061000,\"kind\":\"video\"},{\"id\":\"1iAeQTZyEY0\",\"title\":\"《Dressmaker┊針影裁夢》# 01 少女們的夢想職業！！莉比醬要開始來當服裝設計師了～～┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker\",\"at\":1797224121000,\"kind\":\"video\"},{\"id\":\"rUz-Djwpoi4\",\"title\":\"《青鬼2》# 02 看我又會在同一個區塊迷路多久！也許有可能鬼轉遊戲喔！｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber\",\"at\":1797219245000,\"kind\":\"video\"},{\"id\":\"zLZIZee2jww\",\"title\":\"尷尬的...只有我嗎wwww🤣【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber  #台v\",\"at\":1797047137000,\"kind\":\"short\"},{\"id\":\"mQWaz5CqscA\",\"title\":\"小さなてのひら🍡😭謝謝麻枝准老師帶給我們的感動...《CLANNAD ～AFTER STORY～》\",\"at\":1796855402000,\"kind\":\"short\"},{\"id\":\"jw41we9WRCQ\",\"title\":\"吃飯時間必看短片！！！👍【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber  #台v\",\"at\":1796787904000,\"kind\":\"short\"},{\"id\":\"3x5GLCbgymk\",\"title\":\"《青鬼2》啊哈哈...又又又見面了😧⁉️｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber\",\"at\":1796558183000,\"kind\":\"video\"},{\"id\":\"vLuHMDNHTCk\",\"title\":\"【#紀念歌回】圖奇2千追紀念！好久沒有唱歌了～～✨٩(*' ' *)┊🔴圖奇雙開┊#台灣Vtuber #初見歡迎 #台v\",\"at\":1796251034000,\"kind\":\"video\"},{\"id\":\"tQ4yegBegbo\",\"title\":\"【首次挑戰#台詞回】圖奇2千追紀念！抽到什麼說什麼欸嘿～✨ ｜🔴圖奇雙開｜#台灣Vtuber #初見歡迎 #台v\",\"at\":1796020727000,\"kind\":\"video\"}]"
+    "ytBackup": "[{\"id\":\"ipNTXkXW5ao\",\"title\":\"【酒鬼女神的酒詭】今天要玩點刺激的～～我只能喝草莓貓貓果汁！(嗯？！！｜🔴圖奇雙開｜#初見歡迎 #台灣vtuber\",\"at\":1798259642000,\"kind\":\"video\"},{\"id\":\"a5U6b6fxqOs\",\"title\":\"Chu♡Chu♡Chu ┊ 畫了幾張莉比醬版本的啾啾啾！ #台灣vtuber #vtuber\",\"at\":1798084808000,\"kind\":\"short\"},{\"id\":\"ZHwAgfxd_pk\",\"title\":\"又到了雪色光暈的季節～Snow halation❄️ #台灣vtuber #vtuber #歌ってみた\",\"at\":1797978635000,\"kind\":\"short\"},{\"id\":\"AYJXSU2YSCo\",\"title\":\"《Dressmaker┊針影裁夢》# 02 繼續來遊玩這款少女心的遊戲！┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker\",\"at\":1797453061000,\"kind\":\"video\"},{\"id\":\"1iAeQTZyEY0\",\"title\":\"《Dressmaker┊針影裁夢》# 01 少女們的夢想職業！！莉比醬要開始來當服裝設計師了～～┊圖奇雙開｜#初見歡迎 #台灣vtuber #dressmaker\",\"at\":1797224121000,\"kind\":\"video\"},{\"id\":\"rUz-Djwpoi4\",\"title\":\"《青鬼2》# 02 看我又會在同一個區塊迷路多久！也許有可能鬼轉遊戲喔！｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber\",\"at\":1797219245000,\"kind\":\"video\"},{\"id\":\"zLZIZee2jww\",\"title\":\"尷尬的...只有我嗎wwww🤣【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber  #台v\",\"at\":1797047137000,\"kind\":\"short\"},{\"id\":\"mQWaz5CqscA\",\"title\":\"小さなてのひら🍡😭謝謝麻枝准老師帶給我們的感動...《CLANNAD ～AFTER STORY～》\",\"at\":1796855402000,\"kind\":\"short\"},{\"id\":\"jw41we9WRCQ\",\"title\":\"吃飯時間必看短片！！！👍【魔法少女莉比醬/搞笑精華】┊ #台灣vtuber #vtuber  #台v\",\"at\":1796787904000,\"kind\":\"short\"},{\"id\":\"3x5GLCbgymk\",\"title\":\"《青鬼2》啊哈哈...又又又見面了😧⁉️｜🔴圖奇雙開｜#青鬼 #初見歡迎 #台灣vtuber\",\"at\":1796558183000,\"kind\":\"video\"}]"
   },
   "images": {
     "favicon": "https://github.com/yazawaribii-code/RibiPortfolio/blob/main/portfolio/Favicon.png?raw=true",
@@ -5270,7 +5280,7 @@ const CUSTOM_SITE_CONFIG = {
         return out;
       };
       const now = calStamp(new Date()), used = {}, fresh = [], dayKeys = [];
-      ['this', 'next'].forEach(k => ((schedules[k] && schedules[k].days) || []).forEach(item => {
+      ['this', 'next'].forEach(k => ((schedules[k] && schedules[k].days) || []).filter(d => !isItemDeleted(d.id)).forEach(item => {
         const any = calEventOf(Object.assign({}, item, { isRest: false, time: '12:00' }));
         if (any) dayKeys.push(calStamp(any.start).slice(0, 8));
         const ev = calEventOf(item); if (!ev || !any) return;
@@ -6273,7 +6283,7 @@ const CUSTOM_SITE_CONFIG = {
         <div class="subcard-controls absolute -top-2.5 right-2 z-30 bg-sakura-deep text-white rounded-full shadow-md px-1.5 py-0.5 items-center gap-1 text-[11px] font-bold">
           <button type="button" data-subcard-move="${listName}" data-item-id="${itemId}" data-dir="-1"${wk} title="上移" class="${b}">⬆️</button>
           <button type="button" data-subcard-move="${listName}" data-item-id="${itemId}" data-dir="1"${wk} title="下移" class="${b}">⬇️</button>
-          <button type="button" data-subcard-dup="${listName}" data-item-id="${itemId}"${wk} title="複製這張小卡片" class="${b}">📄</button>
+          <button type="button" data-subcard-dup="${listName}" data-item-id="${itemId}"${wk} title="${listName === 'scheduleDays' ? '同一天再加一場' : '複製這張小卡片'}" class="${b}">📄</button>
           ${listName === 'scheduleDays' ? `<button type="button" data-subcard-rest="${itemId}"${wk} title="切換「全天休息」樣式（再按一次恢復）" class="${b}">😴</button><button type="button" data-subcard-special="${itemId}"${wk} title="切換「特別日」（再按一次取消）" class="${b}">✨</button>` : ''}
           ${hasUrl ? `<button type="button" data-subcard-link="${listName}" data-item-id="${itemId}" title="編輯連結" class="${b}">🔗</button>` : ''}
           ${['socialPills', 'sideChannels'].includes(listName) ? `<button type="button" data-subcard-icon="${listName}" data-item-id="${itemId}" title="更換圖示（Font Awesome iconClass）" class="${b}">🎨</button>` : ''}
@@ -6413,6 +6423,66 @@ const CUSTOM_SITE_CONFIG = {
       return `<span class="sch-pf">${ytI}<span class="sch-pf-text">YouTube</span></span>`;
     }
 
+    // 同一天有兩場以上：一張卡片裡上下分段，依開始時間排序（看不懂時間的排後面）
+    function multiSessionCardHtml(items, weekKey) {
+      const startOf = d => { const ev = calEventOf(d); return ev ? ev.start.getTime() : Number.MAX_SAFE_INTEGER; };
+      const list = items.slice().sort((a, b) => startOf(a) - startOf(b));
+      const special = list.some(d => d.highlight && !d.isRest);
+      const attr = (d, f) => editableAttr('scheduleDays', d.id, f, weekKey);
+      const ids = list.map(d => d.id).join('|');
+      const head = f => isEditMode ? ` contenteditable="true" spellcheck="false" data-sch-group="${escapeAttr(ids)}" data-sch-field="${f}" data-sch-week="${weekKey}"` : '';
+      const tool = (attrs, label, tip) => `<button type="button" ${attrs} data-week-key="${weekKey}" title="${tip}">${label}</button>`;
+      const tools = d => !(CAN_EDIT && isEditMode) ? '' : `<div class="sch-session-tools">
+        ${tool(`data-subcard-dup="scheduleDays" data-item-id="${d.id}"`, '➕', '同一天再加一場')}
+        ${tool(`data-subcard-rest="${d.id}"`, '😴', '切換休息')}
+        ${tool(`data-subcard-special="${d.id}"`, '✨', '切換特別日')}
+        ${tool(`data-subcard-delete="${d.id}"`, '🗑️', '刪除這一場')}
+      </div>`;
+      const sessions = list.map(d => `
+        <div class="sch-session">
+          ${tools(d)}
+          <span${attr(d, 'tag')} class="sch-session-tag">${scheduleTagHtml(d.tag)}</span>
+          <p${attr(d, 'title')} class="sch-session-title text-xs sm:text-sm font-bold text-cocoa leading-snug">${escapeHtml(d.title)}</p>
+          <div class="sch-time-row text-xs font-black text-sakura-deep flex items-center gap-1">
+            ${d.isRest ? '' : '<span class="sch-clock">⏰</span>'}
+            <span${attr(d, 'time')}>${escapeHtml(d.time)}</span>
+          </div>
+          ${calButtonHtml(d)}
+        </div>`).join('');
+      return `
+        <div class="subcard-item sch-day-multi rounded-2xl ${special ? 'sch-bubble-card' : 'bg-white/95 border-sakura/60'} border-2 p-3 sm:p-4 flex flex-col w-[136px] shrink-0 snap-start sm:w-auto sm:shrink shadow-sm">
+          ${special ? '<span class="sch-bubbles" aria-hidden="true"></span><span class="sch-bubble-badge" aria-hidden="true">✨ SPECIAL</span>' : ''}
+          <div class="flex items-center justify-between gap-1">
+            <span${head('day')} class="font-black text-base text-cocoa">${escapeHtml(list[0].day)}</span>
+            <span${head('date')} class="text-xs font-bold text-cocoa-light">${escapeHtml(list[0].date)}</span>
+          </div>
+          ${sessions}
+        </div>`;
+    }
+
+    // 有合併卡片時：其他天不要跟著被拉長，但彼此仍維持一樣高
+    function levelScheduleCards() {
+      const grid = document.getElementById('schedule-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.children);
+      grid.style.alignItems = '';
+      cards.forEach(c => { c.style.minHeight = ''; });
+      if (!grid.querySelector('.sch-day-multi')) return;
+      grid.style.alignItems = 'flex-start';
+      const singles = cards.filter(c => !c.classList.contains('sch-day-multi'));
+      const h = Math.max(0, ...singles.map(c => c.offsetHeight));
+      if (h) singles.forEach(c => { c.style.minHeight = h + 'px'; });
+    }
+    (() => {   // 寬度改變、字型載入完成時重新量
+      const grid = document.getElementById('schedule-grid');
+      let lastW = 0;
+      if (grid && 'ResizeObserver' in window) new ResizeObserver(() => {
+        if (grid.clientWidth !== lastW) { lastW = grid.clientWidth; requestAnimationFrame(levelScheduleCards); }
+      }).observe(grid);
+      window.addEventListener('load', levelScheduleCards);
+      if (document.fonts) { document.fonts.ready.then(levelScheduleCards); document.fonts.addEventListener('loadingdone', levelScheduleCards); }
+    })();
+
     function renderScheduleGrid(weekKey = activeWeekKey) {
       activeWeekKey = weekKey;
       const weekData = siteConfig.schedules[weekKey];
@@ -6433,7 +6503,17 @@ const CUSTOM_SITE_CONFIG = {
 
       const days = weekData.days.filter(d => !isItemDeleted(d.id));
       const prevScroll = grid.scrollLeft;
-      grid.innerHTML = days.map(item => {
+      // 同一個日期的行程合併成一張卡（一般瀏覽和編輯模式都一樣）
+      const groups = [], byDate = new Map();
+      days.forEach(d => {
+        const md = String(d.date || '').match(/(\d{1,2})\s*[\/.\-月]\s*(\d{1,2})/);
+        const key = md ? Number(md[1]) + '/' + Number(md[2]) : null;
+        if (key && byDate.has(key)) return byDate.get(key).push(d);
+        const g = [d]; groups.push(g); if (key) byDate.set(key, g);
+      });
+      grid.innerHTML = groups.map(g => {
+        if (g.length > 1) return multiSessionCardHtml(g, weekKey);
+        const item = g[0];
         if (item.isRest) {
           return `
             <div class="subcard-item rounded-2xl bg-sakura-light/90 border-2 border-dashed border-sakura p-3 sm:p-4 flex flex-col justify-between min-h-[120px] sm:min-h-[168px] w-[136px] shrink-0 snap-start sm:w-auto sm:shrink text-cocoa">
@@ -6477,13 +6557,14 @@ const CUSTOM_SITE_CONFIG = {
           </div>
         `;
       }).join('');
+      levelScheduleCards();
 
       // 手機版橫向滑動：編輯時維持原位置；一般瀏覽時自動把「今天」那天捲到視線內
       if (isEditMode) {
         grid.scrollLeft = prevScroll;
       } else if (weekKey === 'this' && grid.scrollWidth > grid.clientWidth + 4) {
         const now = new Date();
-        const idx = days.findIndex(d => {
+        const idx = groups.findIndex(([d]) => {
           const [m, dd] = String(d.date || '').split('/').map(Number);
           return m === now.getMonth() + 1 && dd === now.getDate();
         });
@@ -7805,6 +7886,13 @@ const CUSTOM_SITE_CONFIG = {
       document.getElementById('contact').addEventListener('click', (e) => { if (isEditMode && e.target.closest('a')) e.preventDefault(); }, true);
       document.addEventListener('input', (e) => { if (e.target.closest('#contact-email')) updateContactMail(); });
 
+      // 合併卡片上的星期／日期：同一天的每一場一起改
+      document.addEventListener('input', (e) => {
+        const el = e.target.closest && e.target.closest('[data-sch-group]');
+        if (!el) return;
+        el.dataset.schGroup.split('|').forEach(id => updateItemField('scheduleDays', id, el.dataset.schField, readText(el), el.dataset.schWeek));
+      });
+
       // 監聽全站可編輯文字輸入
       document.addEventListener('input', (e) => {
         const rangeField = e.target.closest('#schedule-date-range');
@@ -7970,8 +8058,11 @@ const CUSTOM_SITE_CONFIG = {
         const key = /^(next|下週|下周|下一週)$/.test(w) ? 'next' : 'this';
         const wk = weeks[key];
         if (!wk.range && get(r, 'range')) wk.range = get(r, 'range');
+        let h = 0; for (const ch of JSON.stringify(r)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+        let id = 'csv-' + key + '-' + h.toString(36);
+        while (wk.days.some(d => d.id === id)) id += 'x';
         wk.days.push({
-          id: 'csv-' + key + '-' + (wk.days.length + 1),
+          id,
           day: get(r, 'day'), date: get(r, 'date'), tag: get(r, 'tag'),
           title: get(r, 'title'), time: get(r, 'time'),
           highlight: yes(get(r, 'highlight')), isRest: yes(get(r, 'isRest'))
@@ -7989,15 +8080,15 @@ const CUSTOM_SITE_CONFIG = {
     }
 
     // 把畫面上的行程轉回 CSV（欄位跟原本的 schedule.csv 一樣），網站上改字後發布時用
-    function schedulesToCsv(sch, withNext) {
+    function schedulesToCsv(sch, withNext, skipDeleted) {
       const q = v => { v = String(v == null ? '' : v).replace(/\r\n?/g, '\n'); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
       const rows = [['週別', '星期', '日期', '標籤', '標題', '時間', '重點', '休息']];
-      [['this', '本週'], ['next', '下週']].filter(([k]) => k === 'this' || withNext !== false).forEach(([k, name]) => ((sch && sch[k] && sch[k].days) || []).forEach(d =>
+      [['this', '本週'], ['next', '下週']].filter(([k]) => k === 'this' || withNext !== false).forEach(([k, name]) => ((sch && sch[k] && sch[k].days) || []).filter(d => !(skipDeleted && isItemDeleted(d.id))).forEach(d =>
         rows.push([name, d.day, d.date, d.tag, d.title, d.time, d.highlight ? '是' : '', d.isRest ? '是' : ''])));
       return '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
     }
     // 下週：CSV 本來有寫，或你在網站上改過下週，才寫進 CSV（不會把程式碼裡的範例行程寫進去）
-    window.ribiSchedulesToCsv = () => schedulesToCsv(siteConfig.schedules, window.ribiSchHadNext || JSON.stringify(siteConfig.schedules.next.days) !== window.ribiSchNextBase);
+    window.ribiSchedulesToCsv = () => schedulesToCsv(siteConfig.schedules, window.ribiSchHadNext || JSON.stringify(siteConfig.schedules.next.days) !== window.ribiSchNextBase, true);
     window.ribiNormCsv = t => schedulesToCsv(csvToSchedules(t));
     window.ribiScheduleIcs = old => buildScheduleIcs(siteConfig.schedules, old);
 
